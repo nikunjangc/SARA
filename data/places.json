@@ -1,0 +1,14 @@
+[
+  {"id":"thamel","name":"Thamel","lat":27.7154,"lon":85.3123},
+  {"id":"maharajgunj","name":"Maharajgunj","lat":27.7370,"lon":85.3330},
+  {"id":"balaju","name":"Balaju","lat":27.7290,"lon":85.3030},
+  {"id":"chabahil","name":"Chabahil","lat":27.7173,"lon":85.3466},
+  {"id":"boudha","name":"Boudha","lat":27.7215,"lon":85.3620},
+  {"id":"baneshwor","name":"Baneshwor","lat":27.6915,"lon":85.3390},
+  {"id":"koteshwor","name":"Koteshwor","lat":27.6780,"lon":85.3490},
+  {"id":"kalanki","name":"Kalanki","lat":27.6934,"lon":85.2817},
+  {"id":"jhamsikhel","name":"Jhamsikhel","lat":27.6780,"lon":85.3085},
+  {"id":"patan","name":"Patan","lat":27.6700,"lon":85.3250},
+  {"id":"kirtipur","name":"Kirtipur","lat":27.6780,"lon":85.2770},
+  {"id":"bhaktapur","name":"Bhaktapur","lat":27.6720,"lon":85.4280}
+]

@@ -1,99 +1,140 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<title></title>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, inital-scale=1">
-
-	<!-- stylesheet -->
-	<link rel="stylesheet" href="assets/css/style.css">
-	<link rel="stylesheet" href="assets/css/responsive.css">
-
-	<!-- font awesome -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="shortcut icon" href="/assets/img/fav.png">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalRaksi: compare drink prices at shops near you in Kathmandu Valley</title>
+<meta name="description" content="Compare beer, whisky, rum, vodka and wine prices across shops in your part of Kathmandu Valley. For people aged 21 and over.">
+<meta name="rating" content="adult">
+<meta name="theme-color" content="#0F5F4A">
+<link rel="canonical" href="https://www.localraksi.com/">
+<meta property="og:title" content="LocalRaksi: compare drink prices near you">
+<meta property="og:description" content="Beer, whisky, rum, vodka and wine prices across shops in Kathmandu Valley. 21+ only.">
+<meta property="og:image" content="https://www.localraksi.com/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(localStorage.getItem('lr-age')==='ok')document.documentElement.classList.add('of-age')}catch(e){}</script>
 </head>
 <body>
-	<!-- for header -->
-	<div class="header">
-		<div class="container">
-			<!-- for menu -->
-			<div class="menu">
-				<nav>
-				  	<ul> 
-				    	<li class="activemenu"><a href="index.html"><i class="fa fa-home"></i> Home</a></li>
-				    	<li><a href="#">Course</a>
-				      		<ul class="dropdown">
-				        		<li><a target="_blank" href="https://learn.zybooks.com/zybook/CUNYCSCI355TeitelmanSpring2019"> Zybook</a></li>
-                                <li><a target="_blank" href="https://app.tophat.com/">TopHat</a></li>
-                                <li><a target="_blank" href="https://www.onlc.com/g-suite-training-classes.htm?gclid=CjwKCAjwmtDpBRAQEiwAC6lm42Y8rDlMjDSaM8VNZmMka7wVqZaoyVisdz0hsxEsye4YDh4Z-BLBChoCTq4QAvD_BwE">Course Google Drive</a></li>
-                                <li><a target="_blank" href="https://www.w3schools.com/">W3Schools</a></li>
 
-				      		</ul>
-				    	</li>
-			   		 	<li><a href="#">Search</a>
-				    		<ul class="dropdown">
-				        		<li><a href="fixed-list.html">Fixed List</a></li>
-				        		<li><a href="from-file.html">Form File</a></li>
-                                <li><a href="google-api.html">Google API</a></li>
-				      		</ul>
-			      		</li>
-			      		
-				      	<li><a href="#">Browse</a>
-				    		<ul class="dropdown">
-				        		<li><a href="navigator.html">Navigator</a></li>
-				        		<li><a href="window.html">Window</a></li>
-				        		<li><a href="screen.html">Screen</a></li>
-				        		<li><a href="location.html">Location</a></li>
-				        		<li><a href="geolocation.html">GeoLocation</a></li>
-				      		</ul>
-				      	</li>
-				      	<li><a href="#">About</a>
-				    		<ul class="dropdown">
-				        		<li><a href="about.html">About Develpoer</a></li>
-				        		<li><a href="contact.html">Contact Us</a></li>
-				      		</ul>
-				      	</li>
-				  	</ul>
-				</nav>
-			</div>
-			<div class="clearfix"></div>
-			<!-- end menu -->
-		</div>		
-	</div>
-	<!-- end header -->
+<dialog id="age" aria-labelledby="age-title">
+  <img src="img/icon.svg" alt="" width="64" height="64">
+  <div id="age-ask">
+    <h2 id="age-title">Are you 21 or older?</h2>
+    <p>LocalRaksi is about alcohol, so it is only for people aged 21 and over.</p>
+    <div class="row">
+      <button class="btn" id="age-yes">I'm 21 or older</button>
+      <button class="btn quiet" id="age-no">I'm under 21</button>
+    </div>
+  </div>
+  <div id="age-stop" hidden>
+    <h2>Come back when you're 21</h2>
+    <p>You can close this page now.</p>
+    <button class="btn quiet" id="age-back">I pressed the wrong button</button>
+  </div>
+</dialog>
+<noscript><p class="noscript">LocalRaksi needs JavaScript to check your age and compare prices. Turn it on and reload the page.</p></noscript>
 
-	
-	<!-- main index search -->
-	<div class="index-search">
-		<div class="container">
-			<img src="assets/img/google_search.jpeg" >
-		</div>
-	</div>
-	<!-- end index search -->
+<div id="site">
+<a class="skip" href="#shelf">Skip to prices</a>
 
-	<!-- content -->
-	<div class="search-box">
-		<div class="container">
-			
-		</div>
-	</div>
-	
-	<!-- end content -->
+<div class="hero">
+  <picture>
+    <source media="(max-width: 860px)" srcset="img/hero-tall.webp" width="1200" height="1500">
+    <img src="img/hero.webp" width="2400" height="1350" fetchpriority="high" alt="A brass anti, the Newari pouring vessel, pours a long stream of raksi into a small clay pala among marigolds.">
+  </picture>
+  <header>
+    <a class="logo" href="#top" aria-label="LocalRaksi home">LocalRaksi <span lang="ne">लोकल रक्सी</span></a>
+    <nav aria-label="Main">
+      <a href="#shelf">Prices</a>
+      <a href="#basket">Basket <span id="nav-count" hidden></span></a>
+      <a href="#shops">For shops</a>
+    </nav>
+  </header>
+  <div class="hero-copy" id="top">
+    <h1>Know the price before you walk to the shop.</h1>
+    <p>Compare beer, whisky, rum, vodka and wine at shops around you in Kathmandu Valley.</p>
+    <form id="hero-form" class="where">
+      <label for="place-hero">Where are you?</label>
+      <div class="row">
+        <select id="place-hero" class="place-select"></select>
+        <button class="btn">See prices</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-	
-	<!-- for footer -->
-	<div class="footer">
-		<div class="container">
-			<h3>Copyright &copy; Nikunjan GC</h3>
-		</div>
-	</div>
-	<!-- end footer -->
+<main>
+<section id="shelf" aria-labelledby="shelf-title">
+  <div class="wrap shelf-head">
+    <h2 id="shelf-title">Lowest prices near <span class="place-name">you</span></h2>
+    <p class="sample-note" hidden>The site is in preview. Shops and prices below are samples, and real ones will replace them as shops join.</p>
+    <div class="tools">
+      <div class="types" role="group" aria-label="Type of drink" id="types"></div>
+      <label>Find <input type="search" id="find" placeholder="Tuborg, rum, 750 ml"></label>
+      <label>Sort by <select id="sort"><option value="shelf">Type</option><option value="price">Lowest price</option><option value="saving">Biggest saving</option></select></label>
+    </div>
+  </div>
+  <ul class="shelves" id="drinks"></ul>
+  <p class="wrap empty" id="none" hidden></p>
+</section>
 
+<section id="basket" aria-labelledby="basket-title">
+  <div class="wrap basket-grid">
+    <div class="map-side">
+      <h2 id="basket-title">One basket, every shop's total</h2>
+      <p>Pick your locality on the map. We add up your whole basket at each shop within <span id="km"></span> km, so you make one trip and not three.</p>
+      <div id="map"></div>
+    </div>
+    <div class="bill">
+      <div id="lines"></div>
+      <div id="totals" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
 
-	<!-- for scripts -->
-	<script src="/assets/js/jquery.min.js"></script>
+<section id="shops" aria-labelledby="shops-title">
+  <div class="wrap shops-grid">
+    <div>
+      <h2 id="shops-title">Run a shop? Let your neighbours see your prices.</h2>
+      <p>People nearby compare before they leave home. List your prices and they'll know you have what they want, and what it costs.</p>
+      <ul class="plain">
+        <li>You set your own prices and change them when you like.</li>
+        <li>Orders go straight to your WhatsApp.</li>
+        <li>You need a valid licence to sell alcohol.</li>
+      </ul>
+      <h3>Breweries, distilleries and importers</h3>
+      <p>We want to work with the makers people already ask for, so shops can show the full range. Use the same form and choose “Brand”.</p>
+    </div>
+    <form id="join">
+      <fieldset class="kind"><legend>I'm writing for a</legend>
+        <label><input type="radio" name="kind" value="Shop" checked> Shop</label>
+        <label><input type="radio" name="kind" value="Brand"> Brand</label>
+      </fieldset>
+      <label>Shop or brand name <input name="business" required autocomplete="organization"></label>
+      <label>Locality <select name="place" class="place-options" required></select></label>
+      <label>Your name <input name="person" required autocomplete="name"></label>
+      <label class="check"><input type="checkbox" name="licence" required> We hold a valid licence to make or sell alcohol</label>
+      <button class="btn">Send on WhatsApp</button>
+      <p id="join-note" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
 
+<footer>
+  <div class="wrap">
+    <p class="big">Only for people aged 21 and over. Drink less, never drive after drinking, and don't drink while pregnant.</p>
+    <p>LocalRaksi compares prices. It doesn't sell alcohol. Each sale is made by a licensed shop, which must check your age. Brand names belong to their owners and appear only to identify the drinks. LocalRaksi has no partnership with these brands. Bottles are illustrations, not real packaging.</p>
+  </div>
+</footer>
+
+<a class="bar" id="bar" href="#basket" hidden></a>
+</div>
+
+<dialog id="detail" aria-labelledby="detail-name"></dialog>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
