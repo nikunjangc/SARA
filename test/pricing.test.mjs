@@ -38,7 +38,7 @@ test('formats', () => {
 });
 test('data files agree with each other', () => {
   const drinks = load('drinks'), places = new Set(load('places').map(p => p.id)), ids = new Set(drinks.map(d => d.id));
-  for (const d of drinks) assert.ok(existsSync(new URL(`../img/${d.id}.webp`, import.meta.url)), `img for ${d.id}`);
+  for (const t of new Set(drinks.map(d => d.type))) assert.ok(existsSync(new URL(`../img/${t}.webp`, import.meta.url)), `photo for ${t}`);
   const shops = load('shops');
   assert.equal(new Set(shops.map(s => s.id)).size, shops.length);
   for (const s of shops) {

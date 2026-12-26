@@ -22,6 +22,13 @@ $('#age-back').onclick = () => refuse(false);
 
 /* ---- data ---- */
 const TYPES = { beer: 'Beer', whisky: 'Whisky', rum: 'Rum', vodka: 'Vodka', wine: 'Wine' };
+const PHOTOS = {
+  beer: 'A hand takes a cold green bottle from a fridge stocked with Tuborg and Carlsberg.',
+  whisky: 'A tumbler of whisky on a wooden bar in low light.',
+  rum: 'Dark spirit in a snifter against a black background.',
+  vodka: 'Two hands holding a bottle of clear spirit and a small glass.',
+  wine: 'Red wine splashing in a tall glass.',
+};
 const load = f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); });
 let config, places, drinks, shops, near = [];
 
@@ -37,7 +44,7 @@ const qtyControl = id => {
   const n = state.basket[id] || 0, name = esc(drink(id).name);
   return n
     ? `<div class="qty"><button data-step="-1" data-id="${id}" aria-label="Remove one ${name}">−</button><span>${n}</span><button data-step="1" data-id="${id}" aria-label="Add one more ${name}">+</button></div>`
-    : `<button class="btn" data-step="1" data-id="${id}" aria-label="Add ${name} to basket">Add to basket</button>`;
+    : `<button class="btn" data-step="1" data-id="${id}" aria-label="Add ${name} to basket">Add</button>`;
 };
 
 function renderShelf() {
@@ -49,15 +56,15 @@ function renderShelf() {
   const stocked = list.filter(x => x.offers.length);
   if (state.sort === 'price') stocked.sort((a, b) => a.offers[0].price - b.offers[0].price);
   if (state.sort === 'saving') stocked.sort((a, b) => b.saving - a.saving);
-  $('#drinks').innerHTML = stocked.map(({ d, offers, saving }) => `
-    <li class="drink">
-      <button class="stand" data-open="${d.id}" aria-label="Compare shops for ${esc(d.name)}"><img src="img/${d.id}.webp" alt="" width="420" height="1200" loading="lazy"></button>
-      <div class="plank"></div>
-      <div class="tag">${rupees(offers[0].price)}</div>
-      <div class="info"><h3>${esc(d.name)}</h3>
-        <p>${esc(d.size)}, ${offers.length === 1 ? 'one shop' : `lowest of ${offers.length} shops`}${saving ? `<br><b>Save up to ${rupees(saving)}</b>` : ''}</p>
-        <div class="add" data-qty="${d.id}">${qtyControl(d.id)}</div></div>
-    </li>`).join('');
+  $('#drinks').innerHTML = Object.entries(TYPES).map(([type, name]) => {
+    const rows = stocked.filter(x => x.d.type === type);
+    return !rows.length ? '' : `<section class="kind-row" aria-labelledby="t-${type}">
+      <figure class="${type}"><img src="img/${type}.webp" alt="${esc(PHOTOS[type])}" loading="lazy"></figure>
+      <div><h3 id="t-${type}">${name}</h3><ul>${rows.map(({ d, offers, saving }) => `<li class="drink">
+        <button class="open" data-open="${d.id}" aria-label="Compare shops for ${esc(d.name)}"><b>${esc(d.name)}</b><small>${esc(d.size)}, ${offers.length === 1 ? 'one shop' : `${offers.length} shops`}${saving ? `. <em>Save up to ${rupees(saving)}</em>` : ''}</small></button>
+        <div class="price">${rupees(offers[0].price)}</div>
+        <div class="add" data-qty="${d.id}">${qtyControl(d.id)}</div></li>`).join('')}</ul></div></section>`;
+  }).join('');
   const none = $('#none'); none.hidden = stocked.length > 0;
   none.textContent = list.length ? `No shop near ${place().name} has that yet. Try another locality.` : 'No drink matches that. Try a brand, or a type such as rum.';
 }
@@ -65,7 +72,7 @@ function renderShelf() {
 function renderDetail(id) {
   const d = drink(id), offers = offersFor(id, near), box = $('#detail');
   box.innerHTML = `<button class="close" aria-label="Close">×</button><div class="detail">
-    <div class="pic"><img src="img/${id}.webp" alt=""></div>
+    <div class="pic"><img src="img/${d.type}.webp" alt=""></div>
     <div class="body"><h2 id="detail-name">${esc(d.name)}</h2>
       <p class="sub">${TYPES[d.type]}, ${esc(d.size)}. Prices near ${esc(place().name)}.</p>
       <ul class="offers" tabindex="0" aria-label="Shops, cheapest first">${offers.map(o => `<li><span>${esc(o.shop.name)}</span><b>${rupees(o.price)}</b><small>${km(o.shop.km)}</small></li>`).join('')}</ul>
@@ -81,7 +88,7 @@ function renderBasket() {
   const bar = $('#bar'); bar.hidden = !n || basketSeen;
   if (n) bar.innerHTML = full.length ? `${bottles(n)}, <b>${rupees(full[0].total)}</b> at the cheapest shop. Compare shops` : `${bottles(n)} in your basket. Compare shops`;
 
-  $('#lines').innerHTML = n ? `<h3>${bottles(n)}</h3>` + ids.map(id => `<div class="line"><img src="img/${id}.webp" alt=""><div><b>${esc(drink(id).name)}</b><small>${esc(drink(id).size)}</small></div><div data-qty="${id}">${qtyControl(id)}</div></div>`).join('')
+  $('#lines').innerHTML = n ? `<h3>${bottles(n)}</h3>` + ids.map(id => `<div class="line"><div><b>${esc(drink(id).name)}</b><small>${esc(drink(id).size)}</small></div><div data-qty="${id}">${qtyControl(id)}</div></div>`).join('')
     : `<div class="hint"><h3>Your basket is empty</h3><p>Add a few bottles from the shelf and each shop's total shows up here.</p><a class="btn" href="#shelf">Choose drinks</a></div>`;
   if (!n) { $('#totals').innerHTML = ''; return; }
 
