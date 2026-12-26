@@ -62,10 +62,24 @@ h1{font-size:clamp(2.75rem,5.9vw,5.75rem);font-weight:800}
 .kind-row figure{margin:0;height:100%;min-height:27rem;max-height:46rem;position:relative;overflow:hidden;border-radius:.4rem}
 .kind-row figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kind-row .rum img{object-position:0 75%}
+.kind-row .nepali{min-height:0;height:auto;aspect-ratio:1}
+.kind-row .nepali img{object-position:62% 50%}
 .kind-row .whisky img{object-position:50% 70%}
 .kind-row h3{font-size:clamp(2.5rem,5vw,4.25rem);font-stretch:118%;font-weight:750;letter-spacing:-.025em;margin-bottom:1rem}
 .kind-row ul{list-style:none;padding:0}
 .drink{display:grid;grid-template-columns:minmax(0,1fr) auto 9rem;gap:1rem 1.5rem;align-items:center;border-top:1px solid #45362A;padding:.7rem 0}
+.kind-row .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.25rem;margin-bottom:2rem}
+.tile{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;border:0;padding:0;gap:.5rem;min-width:0}
+.tile img{grid-column:1/-1;width:100%;height:auto;border-radius:.4rem;cursor:pointer;background:#fff}
+.tile .open{grid-column:1/-1;grid-row:auto;align-self:start}
+.tile .open b{font-size:1.15rem;line-height:1.2;margin-bottom:.2rem}
+.tile .price,.tile .add{justify-self:start}
+.kind-row .tiles.one{grid-template-columns:minmax(0,1fr)}
+.one .tile{grid-template-columns:minmax(0,13rem) 1fr;column-gap:1.5rem;grid-template-rows:1fr auto auto 1fr}
+.one .tile img{grid-column:1;grid-row:1/-1}
+.one .tile .open{grid-column:2;grid-row:1;align-self:end}
+.one .tile .price,.one .tile .add{grid-column:2;justify-self:start}
+.plain-row{align-items:start}
 .open{background:none;border:0;padding:.4rem 0;text-align:left;cursor:pointer;line-height:1.3}
 .open b{display:block;font-size:1.25rem;font-weight:650}
 .open:hover b{text-decoration:underline;text-underline-offset:.25em}
@@ -103,8 +117,9 @@ h1{font-size:clamp(2.75rem,5.9vw,5.75rem);font-weight:800}
 #map .pin[aria-checked=true] text{font-weight:800}
 #map .pin:focus{outline:none}
 #map .pin:focus-visible .dot{stroke:var(--pink);stroke-width:5}
-.line{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line);line-height:1.25}
+.line{display:grid;grid-template-columns:3rem 1fr auto;gap:1rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line);line-height:1.25}
 .line small,.total small{display:block;font-size:1rem;font-weight:400}
+.line img{width:3rem;border-radius:.2rem;display:block}
 .line b{font-weight:650}
 .hint{background:var(--wall);padding:2rem;border-radius:.4rem}
 .hint .btn{margin-top:1.25rem}
@@ -179,9 +194,13 @@ dialog::backdrop{background:rgb(7 56 44/.72)}
   .tools>label>*{flex:1;width:0}
   .kind-row{grid-template-columns:minmax(0,1fr);margin-top:3.5rem}
   .kind-row figure{height:auto;min-height:0;aspect-ratio:1}
-  .kind-row .vodka,.kind-row .wine{aspect-ratio:4/3}
+  .kind-row .nepali,.kind-row .vodka,.kind-row .wine{aspect-ratio:4/3}
   .drink{grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem}
-  .open{grid-row:span 2}
+  .drink:not(.tile) .open{grid-row:span 2}
+  .tiles:not(.one) .tile{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .tile .price{justify-self:start}
+  .kind-row .tiles:not(.one){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .one .tile{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
   .price{justify-self:end}
   #map .pin text{font-size:25px}
   #map .cap{font-size:20px}
@@ -189,5 +208,6 @@ dialog::backdrop{background:rgb(7 56 44/.72)}
   .detail .body{padding:1.25rem}
   .offers{max-height:none}
 }
-@media (max-width:420px){header{flex-wrap:wrap;gap:0 1rem}nav{gap:.9rem}.logo{font-size:1.25rem}nav a{font-size:1rem}}
+@media (max-width:1100px) and (min-width:861px){.kind-row .tiles:not(.one){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.kind-row .tiles.one .tile{column-gap:1rem;grid-template-columns:minmax(0,1fr) auto}.line{grid-template-columns:2.5rem minmax(0,1fr) auto;gap:.6rem}.line img{width:2.5rem}.qty span{min-width:1.8rem}.tools>label{gap:.4rem}.types button{padding-inline:.7rem}h1{font-size:2.5rem}.qty{gap:0}header{flex-wrap:wrap;gap:0 1rem}nav{gap:.9rem}.logo{font-size:1.25rem}nav a{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

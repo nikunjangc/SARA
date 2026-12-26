@@ -1,86 +1,25 @@
 [
- {
-  "id": "barahsinghe",
-  "name": "Barahsinghe Pilsner",
-  "type": "beer",
-  "size": "650 ml"
- },
- {
-  "id": "tuborg",
-  "name": "Tuborg",
-  "type": "beer",
-  "size": "650 ml"
- },
- {
-  "id": "gorkha",
-  "name": "Gorkha Strong",
-  "type": "beer",
-  "size": "650 ml"
- },
- {
-  "id": "nepal-ice",
-  "name": "Nepal Ice Strong",
-  "type": "beer",
-  "size": "650 ml"
- },
- {
-  "id": "arna",
-  "name": "Arna Premium",
-  "type": "beer",
-  "size": "650 ml"
- },
- {
-  "id": "mustang",
-  "name": "Mustang Premium Strong",
-  "type": "beer",
-  "size": "650 ml"
- },
- {
-  "id": "carlsberg",
-  "name": "Carlsberg",
-  "type": "beer",
-  "size": "650 ml"
- },
- {
-  "id": "old-durbar",
-  "name": "Old Durbar Two Continents",
-  "type": "whisky",
-  "size": "750 ml"
- },
- {
-  "id": "black-chimney",
-  "name": "Old Durbar Black Chimney",
-  "type": "whisky",
-  "size": "750 ml"
- },
- {
-  "id": "khukri-xxx",
-  "name": "Khukri XXX",
-  "type": "rum",
-  "size": "375 ml"
- },
- {
-  "id": "khukri-spiced",
-  "name": "Khukri Spiced",
-  "type": "rum",
-  "size": "375 ml"
- },
- {
-  "id": "8848",
-  "name": "8848 Vodka",
-  "type": "vodka",
-  "size": "750 ml"
- },
- {
-  "id": "ruslan",
-  "name": "Ruslan Vodka",
-  "type": "vodka",
-  "size": "750 ml"
- },
- {
-  "id": "big-master",
-  "name": "Big Master",
-  "type": "wine",
-  "size": "750 ml"
- }
+ {"id": "raksi", "name": "Raksi Millet Whiskey", "type": "nepali", "size": "750 ml", "photo": true},
+ {"id": "kodoko", "name": "Kodoko Grain Spirit", "type": "nepali", "size": "700 ml", "photo": true},
+ {"id": "kodoko-rakshi", "name": "Kodoko Rakshi", "type": "nepali", "size": "700 ml", "photo": true},
+ {"id": "yarchagumba", "name": "Yarchagumba", "type": "nepali", "size": "", "photo": true},
+ {"id": "barahsinghe", "name": "Barahsinghe Pilsner", "type": "beer", "size": "650 ml", "photo": true},
+ {"id": "barahsinghe-strong", "name": "Barahsinghe Super Strong", "type": "beer", "size": "Can", "photo": true},
+ {"id": "tuborg", "name": "Tuborg", "type": "beer", "size": "650 ml"},
+ {"id": "gorkha", "name": "Gorkha Strong", "type": "beer", "size": "650 ml"},
+ {"id": "nepal-ice", "name": "Nepal Ice Strong", "type": "beer", "size": "650 ml"},
+ {"id": "arna", "name": "Arna Premium", "type": "beer", "size": "650 ml"},
+ {"id": "mustang", "name": "Mustang Premium Strong", "type": "beer", "size": "650 ml"},
+ {"id": "carlsberg", "name": "Carlsberg", "type": "beer", "size": "650 ml"},
+ {"id": "old-durbar", "name": "Old Durbar Two Continents", "type": "whisky", "size": "750 ml", "photo": true},
+ {"id": "black-chimney", "name": "Old Durbar Black Chimney", "type": "whisky", "size": "750 ml", "photo": true},
+ {"id": "himalayan-reserve", "name": "The Himalayan Reserve", "type": "whisky", "size": "750 ml", "photo": true},
+ {"id": "old-durbar-15", "name": "Old Durbar 15 Year Limited Edition", "type": "whisky", "size": "750 ml", "photo": true},
+ {"id": "old-durbar-15-art", "name": "Old Durbar 15 Year Artist Edition", "type": "whisky", "size": "", "photo": true},
+ {"id": "kala-patthar", "name": "Kala Patthar", "type": "whisky", "size": "750 ml", "photo": true},
+ {"id": "khukri-xxx", "name": "Coronation Khukri XXX", "type": "rum", "size": "375 ml", "photo": true},
+ {"id": "khukri-spiced", "name": "Khukri Spiced", "type": "rum", "size": "375 ml"},
+ {"id": "8848", "name": "8848 Vodka", "type": "vodka", "size": "750 ml", "photo": true},
+ {"id": "ruslan", "name": "Ruslan Vodka", "type": "vodka", "size": "750 ml"},
+ {"id": "big-master", "name": "Big Master", "type": "wine", "size": "750 ml"}
 ]
