@@ -1,0 +1,5 @@
+{
+ "US":{"age":21},"CA":{"age":19},"GB":{"age":18},"IE":{"age":18},"DE":{"age":18},"FR":{"age":18},"NL":{"age":18},"BE":{"age":18},"PT":{"age":18},"ES":{"age":18},"IT":{"age":18},"DK":{"age":18},"SE":{"age":20},"NO":{"age":20},"FI":{"age":20},"CH":{"age":18},"AT":{"age":18},"PL":{"age":18},
+ "NP":{"age":21},"IN":{"age":25},"AU":{"age":18},"NZ":{"age":18},"JP":{"age":20},"KR":{"age":19},"HK":{"age":18},"SG":{"age":18},"MY":{"age":21},"TH":{"age":20},"CN":{"age":18},"TW":{"age":18},"AE":{"age":21},"BH":{"age":21},"OM":{"age":21},"IL":{"age":18},"ZA":{"age":18},
+ "QA":{"age":21,"closed":true},"SA":{"closed":true},"KW":{"closed":true}
+}

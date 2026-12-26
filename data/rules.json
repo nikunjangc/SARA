@@ -1,0 +1,389 @@
+[
+ {
+  "code": "US",
+  "status": "no",
+  "ageText": "21",
+  "home": "Yes, but each state decides who may deliver spirits to a home.",
+  "abroad": "Not in practice. The post carries no alcohol, and the big carriers take no spirits from abroad to a private address.",
+  "sources": [
+   "https://www.ttb.gov/regulated-commodities/beverage-alcohol/importers/personal-importation-of-alcohol-beverage-products",
+   "https://www.fedex.com/en-us/shipping/alcohol.html"
+  ]
+ },
+ {
+  "code": "CA",
+  "status": "some",
+  "ageText": "18 in Alberta, Manitoba and Quebec, 19 elsewhere",
+  "home": "Yes, through the liquor board of your province.",
+  "abroad": "Only through your province’s liquor board, and never by post. Duty, tax and the province’s own charge are added.",
+  "sources": [
+   "https://www.lcbo.com/content/lcbo/en/corporate-pages/about/aboutourbusiness/importing.html",
+   "https://www.saq.com/en/importing-beverage-alcohol"
+  ]
+ },
+ {
+  "code": "GB",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes. Someone checks your age at the door.",
+  "abroad": "Allowed, and always taxed. Customs holds the parcel until you pay Alcohol Duty and VAT.",
+  "sources": [
+   "https://www.gov.uk/goods-sent-from-abroad/tax-and-duty"
+  ]
+ },
+ {
+  "code": "IE",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes, from a licensed shop when you pay in advance.",
+  "abroad": "Allowed, and always taxed. VAT, customs duty and excise are due whatever the bottle cost.",
+  "sources": [
+   "https://www.revenue.ie/en/corporate/press-office/press-releases/2021/pr-053121-revenue-upcoming-vat-rule-goods-non-EU-countries.aspx",
+   "https://www.citizensinformation.ie/en/justice/criminal-law/criminal-offences/alcohol-and-the-law/"
+  ]
+ },
+ {
+  "code": "DE",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes, with an age check at the door.",
+  "abroad": "Allowed, and always taxed. There is no tax-free limit for alcohol you buy.",
+  "sources": [
+   "https://www.zoll.de/DE/Privatpersonen/Postsendungen-Internetbestellungen/Sendungen-aus-einem-Nicht-EU-Staat/Zoll-und-Steuern/Fragen-Antworten/fragen-antworten.html"
+  ]
+ },
+ {
+  "code": "FR",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes, from a shop with a take-away licence.",
+  "abroad": "We found no ban. VAT is due from the first euro, and spirits taxes may be added.",
+  "sources": [
+   "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031927682",
+   "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000020895404"
+  ]
+ },
+ {
+  "code": "NL",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes, from a shop with an off-licence permit.",
+  "abroad": "Allowed, and always taxed. You pay Dutch excise and VAT.",
+  "sources": [
+   "https://www.douane.nl/onderwerpen/online-shoppen-en-pakketpost/shoppen-bij-een-buitenlandse-webwinkel/dit-mag-u-niet-online-kopen/drank-online-bestellen/"
+  ]
+ },
+ {
+  "code": "BE",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes, from an authorised web shop.",
+  "abroad": "Allowed, with import duty and VAT, and possibly excise. The post doesn’t carry drinks above 24%.",
+  "sources": [
+   "https://fin.belgium.be/en/private-individuals/international/online-purchases-abroad/problems/additional-costs",
+   "https://www.health.belgium.be/fr/themes/sante/votre-sante/produits-consommation-votre-sante/alcool"
+  ]
+ },
+ {
+  "code": "PT",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes, if the shop stops minors from buying.",
+  "abroad": "Allowed, and always taxed. VAT and excise are due.",
+  "sources": [
+   "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/IVA_novas_regras_comercio_eletronico.pdf"
+  ]
+ },
+ {
+  "code": "ES",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes. Some regions limit sales at night.",
+  "abroad": "Allowed, and always taxed. The bottle needs a full customs declaration.",
+  "sources": [
+   "https://sede.agenciatributaria.gob.es/Sede/aduanas/comercio-electronico-pipe-envios-particulares/compras-internet-envios-particulares/envios-valor-150-euros.html"
+  ]
+ },
+ {
+  "code": "IT",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes, from a shop that checks ID.",
+  "abroad": "Allowed, and always taxed. Customs duty, VAT and excise are due.",
+  "sources": [
+   "https://www.adm.gov.it/portale/en/acquisti-su-internet"
+  ]
+ },
+ {
+  "code": "DK",
+  "status": "yes",
+  "ageText": "18 for spirits",
+  "home": "Yes, from a shop with an age-check system.",
+  "abroad": "Allowed, and always taxed. Customs duty, spirits duty and VAT are due.",
+  "sources": [
+   "https://toldst.dk/en-us/individuals/online-shopping/online-shopping-outside-the-eu"
+  ]
+ },
+ {
+  "code": "SE",
+  "status": "no",
+  "ageText": "20 in shops, 18 in bars",
+  "home": "Through the state shop, Systembolaget.",
+  "abroad": "Not allowed from outside the EU. Systembolaget can order a bottle for you, and you collect it in a store.",
+  "sources": [
+   "https://www.tullverket.se/privat/panatet/handlapanatet/handlaalkoholpanatet.4.7df61c5915510cfe9e71071b.html",
+   "https://www.systembolaget.se/bestalla-och-handla/privatimport/"
+  ]
+ },
+ {
+  "code": "NO",
+  "status": "yes",
+  "ageText": "20 for spirits",
+  "home": "Through the state shop, Vinmonopolet.",
+  "abroad": "Allowed for your own use, up to 60% strength, and always taxed. You must order it yourself, for yourself.",
+  "sources": [
+   "https://www.toll.no/en/goods/alcohol-and-tobacco/private-import"
+  ]
+ },
+ {
+  "code": "FI",
+  "status": "yes",
+  "ageText": "20 for spirits",
+  "home": "Through the state shop, Alko.",
+  "abroad": "You can order from abroad. You declare the bottle and pay excise and VAT before you get it.",
+  "sources": [
+   "https://lvv.fi/en/alcohol/import-and-export-of-alcoholic-beverages"
+  ]
+ },
+ {
+  "code": "CH",
+  "status": "yes",
+  "ageText": "18 for spirits",
+  "home": "Yes, from a licensed shop that checks age.",
+  "abroad": "Allowed, and always taxed. Spirits tax and VAT are due.",
+  "sources": [
+   "https://www.bazg.admin.ch/bazg/en/home/information-individuals/online-shopping--mail-and-courier-consignments/importation-into-switzerland/receipt-of-letters-and-parcels.html"
+  ]
+ },
+ {
+  "code": "AT",
+  "status": "yes",
+  "ageText": "18 for spirits",
+  "home": "We found no official text about online sale of spirits. The chamber of commerce treats it as normal trade.",
+  "abroad": "Allowed, and always taxed. Duty, VAT and alcohol tax are due.",
+  "sources": [
+   "https://www.bmf.gv.at/en/topics/customs/post-internet/internet-shopping.html"
+  ]
+ },
+ {
+  "code": "PL",
+  "status": "some",
+  "ageText": "18",
+  "home": "Unclear until 1 June 2027, when a new law lets licensed shops sell online.",
+  "abroad": "We couldn’t confirm it for a bottle you pay for.",
+  "sources": [
+   "https://orka.sejm.gov.pl/proc10.nsf/ustawy/2007_u.htm"
+  ]
+ },
+ {
+  "code": "NP",
+  "status": "no",
+  "ageText": "18 in the Liquor Act. A 2017 policy says 21, so we ask for 21",
+  "home": "Shops deliver, but we found no official rule that allows or bans online sale.",
+  "abroad": "Not realistic. Importing liquor needs a licence.",
+  "sources": [
+   "https://nepaltradeportal.gov.np/contents?p_p_id=ntipportlets_WAR_tepc&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_ntipportlets_WAR_tepc_param=displayLegalDocumnet&id=118"
+  ]
+ },
+ {
+  "code": "IN",
+  "status": "no",
+  "ageText": "18 to 25, set by each state. Some states ban alcohol",
+  "home": "Almost nowhere. You buy in a licensed shop.",
+  "abroad": "Not realistic. Customs leaves alcohol out of personal imports, and gifts by post are banned.",
+  "sources": [
+   "https://chennaicustoms.gov.in/wp-content/uploads/2025/10/Faq.pdf"
+  ]
+ },
+ {
+  "code": "AU",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes. Someone checks your age.",
+  "abroad": "Allowed. Duty and GST are due at any value, and you pay before delivery.",
+  "sources": [
+   "https://www.abf.gov.au/buying-online/importing-by-post-or-mail",
+   "https://www.health.gov.au/topics/alcohol/about-alcohol/alcohol-laws-in-australia"
+  ]
+ },
+ {
+  "code": "NZ",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes, but not between 11 pm and 6 am.",
+  "abroad": "Allowed. Duty and GST are due at any value.",
+  "sources": [
+   "https://www.customs.govt.nz/sending-and-receiving/duty-and-gst/duty-and-allowances"
+  ]
+ },
+ {
+  "code": "JP",
+  "status": "yes",
+  "ageText": "20",
+  "home": "Yes, from a shop with a mail-order licence.",
+  "abroad": "Allowed for your own use, up to about 10 kg. Liquor tax is always due.",
+  "sources": [
+   "https://www.customs.go.jp/english/c-answer_e/kojin/3105_e.htm"
+  ]
+ },
+ {
+  "code": "KR",
+  "status": "some",
+  "ageText": "19",
+  "home": "You can order in an app, but you collect the bottle in the shop.",
+  "abroad": "One bottle of up to 1 litre, worth US$150 or less, comes in free of customs duty. Liquor tax is still due.",
+  "sources": [
+   "https://unipass.customs.go.kr/csp/template/persecmiss/directFaq_2020.pdf"
+  ]
+ },
+ {
+  "code": "HK",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes. The shop asks for your age, and so does the driver.",
+  "abroad": "We found no ban. There is no duty at 30% strength or less, and a high one above that.",
+  "sources": [
+   "https://www.customs.gov.hk/en/trade_facilitation/dutiable/types/index.html"
+  ]
+ },
+ {
+  "code": "SG",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes.",
+  "abroad": "Allowed. Duty and GST are due on any bottle.",
+  "sources": [
+   "https://www.customs.gov.sg/personal-shipment/buying-from-overseas/paying-gst-duty-for-postal-courier-items/"
+  ]
+ },
+ {
+  "code": "MY",
+  "status": "some",
+  "ageText": "21, and non-Muslims only",
+  "home": "Some shops deliver in Peninsular Malaysia. We found no official rule.",
+  "abroad": "Difficult. You may need an import permit, and it isn’t always approved.",
+  "sources": [
+   "https://www.fidi.org/sites/default/files/public/2024-07/MALAYSIA%20Import%20%E2%80%93%20FIDI%20Customs%20Guide.pdf"
+  ]
+ },
+ {
+  "code": "TH",
+  "status": "no",
+  "ageText": "20",
+  "home": "No online sale. You buy in a physical shop.",
+  "abroad": "Probably not. Import licences go to licensed importers.",
+  "sources": [
+   "https://ddc.moph.go.th/uploads/files/12120210405134539.PDF"
+  ]
+ },
+ {
+  "code": "CN",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes.",
+  "abroad": "Allowed in small amounts. A personal parcel is limited to RMB 2,000 and taxed.",
+  "sources": [
+   "http://wuhan.customs.gov.cn/wuhan_customs/ztzl/grydwptgzt/index.html"
+  ]
+ },
+ {
+  "code": "TW",
+  "status": "yes",
+  "ageText": "18",
+  "home": "No online sale. You buy in a physical shop.",
+  "abroad": "Allowed up to 5 litres for your own use. Duty and alcohol tax are due.",
+  "sources": [
+   "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0330011&flno=30"
+  ]
+ },
+ {
+  "code": "AE",
+  "status": "some",
+  "ageText": "21 in most emirates. Alcohol is illegal in Sharjah",
+  "home": "Yes in Dubai, from its licensed retailers.",
+  "abroad": "We couldn’t confirm it.",
+  "sources": [
+   "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/safety-and-security"
+  ]
+ },
+ {
+  "code": "BH",
+  "status": "some",
+  "ageText": "21, and non-Muslims only",
+  "home": "Yes, at least two licensed shops say they deliver.",
+  "abroad": "We couldn’t find a rule.",
+  "sources": [
+   "https://www.africanandeastern.com/delivery-and-payment"
+  ]
+ },
+ {
+  "code": "OM",
+  "status": "some",
+  "ageText": "21, with a police licence",
+  "home": "Only in licensed shops, for residents with a licence.",
+  "abroad": "You need a police permit.",
+  "sources": [
+   "https://www.gov.uk/foreign-travel-advice/oman/safety-and-security"
+  ]
+ },
+ {
+  "code": "IL",
+  "status": "yes",
+  "ageText": "18",
+  "home": "Yes, but not between 11 pm and 6 am.",
+  "abroad": "Allowed. Purchase tax and VAT are due at any value.",
+  "sources": [
+   "https://www.gov.il/he/pages/guide-to-importing-personally-via-parcels-or-shipping-companies?chapterIndex=5"
+  ]
+ },
+ {
+  "code": "ZA",
+  "status": "some",
+  "ageText": "18",
+  "home": "Yes, from a licensed shop.",
+  "abroad": "Unclear. The post doesn’t carry liquids, and duty, excise and VAT are due.",
+  "sources": [
+   "https://www.gov.za/services/import-liquor/import-certificate-liquor"
+  ]
+ },
+ {
+  "code": "QA",
+  "status": "no",
+  "ageText": "21, in licensed hotels only",
+  "home": "No.",
+  "abroad": "No. Bringing alcohol in is a crime.",
+  "sources": [
+   "https://www.gov.uk/foreign-travel-advice/qatar/safety-and-security"
+  ]
+ },
+ {
+  "code": "SA",
+  "status": "no",
+  "ageText": "No sale to the public",
+  "home": "No.",
+  "abroad": "No. Bringing alcohol in is a crime.",
+  "sources": [
+   "https://www.gov.uk/foreign-travel-advice/saudi-arabia/safety-and-security"
+  ]
+ },
+ {
+  "code": "KW",
+  "status": "no",
+  "ageText": "No sale to the public",
+  "home": "No.",
+  "abroad": "No. Bringing alcohol in is a crime.",
+  "sources": [
+   "https://www.gov.uk/foreign-travel-advice/kuwait/entry-requirements"
+  ]
+ }
+]

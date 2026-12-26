@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="local raksi">
+  <!-- drawn on a 16 px grid. use up to 32 px -->
+  <path fill="#0c1119" d="M0 0H512V512H0Z"/>
+  <path fill="#e9f1f9" d="M256 0H288V128H256Z"/>
+  <path fill="#e9f1f9" d="M272 153.9C293 165.1 334.8 201 345.6 224C334.8 247 293 282.9 272 294.1C251 282.9 209.2 247 198.4 224C209.2 201 251 165.1 272 153.9Z"/>
+  <path fill="#d8ab62" d="M64 320H480V336C480 345.6 468.8 352 454.4 352C444.8 406.4 396.8 448 352 448V480H192V448C147.2 448 99.2 406.4 89.6 352C75.2 352 64 345.6 64 336Z"/>
+</svg>

@@ -3,138 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LocalRaksi: compare drink prices at shops near you in Kathmandu Valley</title>
-<meta name="description" content="Compare beer, whisky, rum, vodka and wine prices across shops in your part of Kathmandu Valley. For people aged 21 and over.">
+<title>LocalRaksi: raksi, the spirit of Nepal, wherever you live</title>
+<meta name="description" content="How raksi is made in the hills of Nepal, and which bottles can be sent to your country. For adults of legal drinking age.">
 <meta name="rating" content="adult">
-<meta name="theme-color" content="#120C08">
+<meta name="theme-color" content="#0b1019">
 <link rel="canonical" href="https://www.localraksi.com/">
-<meta property="og:title" content="LocalRaksi: compare drink prices near you">
-<meta property="og:description" content="Beer, whisky, rum, vodka and wine prices across shops in Kathmandu Valley. 21+ only.">
+<meta property="og:title" content="LocalRaksi: raksi, the spirit of Nepal, wherever you live">
+<meta property="og:description" content="How raksi is made in the hills of Nepal, and which bottles can be sent to your country. For adults of legal drinking age.">
 <meta property="og:image" content="https://www.localraksi.com/img/og.jpg">
+<meta property="og:url" content="https://www.localraksi.com/">
 <meta property="og:type" content="website">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-<script>try{if(localStorage.getItem('lr-age')==='ok')document.documentElement.classList.add('of-age')}catch(e){}</script>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/gotu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script>try{var s=localStorage;if(s['lr-country']&&(s['lr-age']||s['lr-legal']))document.documentElement.className='in'}catch(e){}</script>
 </head>
-<body>
-
-<dialog id="age" aria-labelledby="age-title">
-  <img src="img/icon.svg" alt="" width="64" height="64">
-  <div id="age-ask">
-    <h2 id="age-title">Are you 21 or older?</h2>
-    <p>LocalRaksi is about alcohol, so it is only for people aged 21 and over.</p>
-    <div class="row">
-      <button class="btn" id="age-yes">I'm 21 or older</button>
-      <button class="btn quiet" id="age-no">I'm under 21</button>
-    </div>
-  </div>
-  <div id="age-stop" hidden>
-    <h2>Come back when you're 21</h2>
-    <p>You can close this page now.</p>
-    <button class="btn quiet" id="age-back">I pressed the wrong button</button>
-  </div>
-</dialog>
-<noscript><p class="noscript">LocalRaksi needs JavaScript to check your age and compare prices. Turn it on and reload the page.</p></noscript>
-
+<body class="home">
 <div id="site">
-<a class="skip" href="#shelf">Skip to prices</a>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+<a class="logo" href="/" aria-label="LocalRaksi home"><svg aria-hidden="true" viewBox="0 -1060 2387 1430"><path d="M119 -227Q89 -254 70 -289.5Q51 -325 51 -363Q51 -387 60 -412Q69 -437 88.5 -458Q108 -479 139 -492.5Q170 -506 213 -506Q264 -506 306.5 -485Q349 -464 380 -432V-646H0Q-9 -646 -16 -652Q-23 -658 -28 -667Q-33 -676 -36 -685.5Q-39 -695 -39 -702H538Q547 -702 554 -696Q561 -690 566 -681Q571 -672 574 -662.5Q577 -653 577 -646H452V-389Q452 -341 440 -300Q428 -259 404 -229.5Q380 -200 344 -183Q308 -166 259 -166Q241 -166 219 -171L435 26Q433 34 427.5 38Q422 42 417 42ZM208 -223Q252 -223 284 -237.5Q316 -252 337.5 -276.5Q359 -301 369.5 -333.5Q380 -366 380 -402Q356 -424 326 -435.5Q296 -447 265 -447Q235 -447 209 -438Q183 -429 163 -411.5Q143 -394 131.5 -369.5Q120 -345 120 -314Q120 -276 140.5 -249.5Q161 -223 208 -223ZM984 -158Q959 -134 925 -119Q891 -104 844 -104Q806 -104 762 -124.5Q718 -145 680 -178Q642 -211 617 -252Q592 -293 592 -334Q592 -382 608 -418.5Q624 -455 652 -480Q680 -505 716.5 -518Q753 -531 795 -531Q855 -531 902 -503.5Q949 -476 984 -439V-623Q984 -638 978.5 -642Q973 -646 959 -646H548Q539 -646 532 -652Q525 -658 520 -667Q515 -676 512 -685.5Q509 -695 509 -702H927Q942 -702 964 -689Q986 -676 1006.5 -657.5Q1027 -639 1041.5 -619Q1056 -599 1056 -585V-460Q1082 -486 1118 -502.5Q1154 -519 1198 -519Q1230 -519 1258 -507.5Q1286 -496 1309 -479Q1328 -491 1352 -498.5Q1376 -506 1408 -506Q1456 -506 1496 -485.5Q1536 -465 1565 -433V-646H1100Q1091 -646 1084 -652Q1077 -658 1072 -667Q1067 -676 1064 -685.5Q1061 -695 1061 -702H2061Q2070 -702 2077 -696Q2084 -690 2089 -681Q2094 -672 2097 -662.5Q2100 -653 2100 -646H1949V7Q1929 7 1910 0Q1891 -7 1877 -24V-284Q1844 -270 1804 -270Q1762 -270 1717 -285Q1672 -300 1633 -332Q1621 -258 1576.5 -212Q1532 -166 1454 -166Q1436 -166 1414 -171L1630 26Q1628 34 1622.5 38Q1617 42 1612 42L1315 -226Q1284 -254 1265 -289.5Q1246 -325 1246 -363Q1246 -386 1255 -411.5Q1264 -437 1284 -458Q1278 -459 1271.5 -459.5Q1265 -460 1257 -460Q1194 -460 1139.5 -426.5Q1085 -393 1056 -336V7Q1036 7 1017 0Q998 -7 984 -24ZM787 -161Q818 -161 847.5 -170Q877 -179 903 -195Q929 -211 950 -233.5Q971 -256 984 -284V-413Q955 -439 921.5 -453.5Q888 -468 846 -468Q808 -468 775 -456Q742 -444 717.5 -420.5Q693 -397 679 -362.5Q665 -328 665 -283Q665 -253 674.5 -230.5Q684 -208 700.5 -192.5Q717 -177 739.5 -169Q762 -161 787 -161ZM1637 -646V-389Q1637 -381 1636.5 -372.5Q1636 -364 1635 -356Q1659 -340 1689 -333.5Q1719 -327 1749 -327Q1787 -327 1819 -338Q1851 -349 1877 -367V-646ZM1403 -223Q1444 -223 1474.5 -237.5Q1505 -252 1525 -276.5Q1545 -301 1555 -333.5Q1565 -366 1565 -402Q1543 -424 1515.5 -435.5Q1488 -447 1460 -447Q1430 -447 1404 -438Q1378 -429 1358 -411.5Q1338 -394 1326.5 -369.5Q1315 -345 1315 -314Q1315 -276 1335.5 -249.5Q1356 -223 1403 -223ZM2265 -646V7Q2245 7 2226 0Q2207 -7 2193 -24V-646H2071Q2062 -646 2055 -652Q2048 -658 2043 -667Q2038 -676 2035 -685.5Q2032 -695 2032 -702H2196Q2194 -821 2153.5 -887.5Q2113 -954 2030 -954Q1999 -954 1973.5 -944.5Q1948 -935 1930 -918Q1912 -901 1902.5 -878.5Q1893 -856 1893 -830Q1893 -804 1902 -781.5Q1911 -759 1923 -744Q1920 -736 1910 -734Q1876 -760 1850.5 -797.5Q1825 -835 1825 -876Q1825 -908 1837.5 -933.5Q1850 -959 1871 -977Q1892 -995 1920 -1004.5Q1948 -1014 1979 -1014Q2028 -1014 2076 -987Q2124 -960 2163.5 -916.5Q2203 -873 2230 -816.5Q2257 -760 2263 -702H2377Q2386 -702 2393 -696Q2400 -690 2405 -681Q2410 -672 2413 -662.5Q2416 -653 2416 -646Z"/></svg></a>
+<nav aria-label="Main"><a href="/raksi/">Shop raksi</a><a href="/#story">How it’s made</a><a href="/delivery/">Delivery</a><a href="/kathmandu/">In Kathmandu</a></nav>
+<button class="place" type="button" data-change><span class="sr">You are in </span><span data-country="name">Choose a country</span><span class="sr">. Change country</span></button>
+<button class="menu-open" type="button" id="menu-open">Menu</button>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu">
+<button class="link" type="button" id="menu-close">Close</button>
+<nav><a href="/raksi/">Shop raksi</a><a href="/#story">How it’s made</a><a href="/delivery/">Delivery</a><a href="/kathmandu/">In Kathmandu</a><a href="/about/">About and sources</a></nav>
+</dialog>
+<main id="main">
 
-<div class="hero">
-  <picture>
-    <source media="(max-width: 860px)" srcset="img/hero-tall.webp" width="1100" height="1375">
-    <img src="img/hero.webp" width="2600" height="1450" fetchpriority="high" alt="Strings of warm lights over a lane of small shops in Kathmandu at night.">
-  </picture>
-  <header>
-    <a class="logo" href="#top" aria-label="LocalRaksi home">LocalRaksi <span lang="ne">लोकल रक्सी</span></a>
-    <nav aria-label="Main">
-      <a href="#shelf">Prices</a>
-      <a href="#basket">Basket <span id="nav-count" hidden></span></a>
-      <a href="#shops">For shops</a>
-    </nav>
-  </header>
-  <div class="hero-copy" id="top">
-    <h1>Know the price before you walk to the shop.</h1>
-    <p>Compare beer, whisky, rum, vodka and wine at shops around you in Kathmandu Valley.</p>
-    <form id="hero-form" class="where">
-      <label for="place-hero">Where are you?</label>
-      <div class="row">
-        <select id="place-hero" class="place-select"></select>
-        <button class="btn">See prices</button>
-      </div>
-    </form>
-  </div>
+<section class="open" id="open" aria-labelledby="title">
+<picture>
+<source media="(max-aspect-ratio:9/10)" srcset="/img/story/hero-tall-s.webp 820w, /img/story/hero-tall.webp 1300w" sizes="max(145vw,67svh)"><img class="aligned" src="/img/story/hero-wide.webp" srcset="/img/story/hero-wide-s.webp 1440w, /img/story/hero-wide.webp 2560w" sizes="115vw" alt="Before dawn in a dark hill kitchen, a brass jug tips forward." fetchpriority="high" decoding="async">
+</picture>
+<div class="aligned pouring" aria-hidden="true"><i></i></div>
+<div class="open-copy">
+<h1 id="title">Nepal’s own spirit, wherever you’ve landed.</h1>
+<p>Raksi is millet, fire and cold water. Families in the hills have made it for generations. Now a few makers bottle it, and we’ll show you which ones reach you.</p>
+<a class="btn" href="#shelf">See raksi for <span data-country="the">your country</span></a>
 </div>
-
-<main>
-<section id="shelf" aria-labelledby="shelf-title">
-  <div class="wrap shelf-head">
-    <h2 id="shelf-title">Lowest prices near <span class="place-name">you</span></h2>
-    <p class="sample-note" hidden>The site is in preview. Shops and prices below are samples, and real ones will replace them as shops join.</p>
-    <div class="tools">
-      <div class="types" role="group" aria-label="Type of drink" id="types"></div>
-      <label>Find <input type="search" id="find" placeholder="Tuborg, rum, 750 ml"></label>
-      <label>Sort by <select id="sort"><option value="shelf">Our order</option><option value="price">Lowest price</option><option value="saving">Biggest saving</option></select></label>
-    </div>
-  </div>
-  <div class="wrap" id="drinks"></div>
-  <p class="wrap empty" id="none" hidden></p>
 </section>
 
-<section id="basket" aria-labelledby="basket-title">
-  <div class="wrap basket-grid">
-    <div class="map-side">
-      <h2 id="basket-title">One basket, every shop's total</h2>
-      <p>Pick your locality on the map. We add up your whole basket at each shop within <span id="km"></span> km, so you make one trip and not three.</p>
-      <div id="map"></div>
-    </div>
-    <div class="bill">
-      <div id="lines"></div>
-      <div id="totals" aria-live="polite"></div>
-    </div>
-  </div>
+<section class="story" id="story" aria-label="How raksi is made">
+<div class="stage">
+<div class="pour" aria-hidden="true"><i></i></div>
+<article class="chapter" data-for="millet">
+<div class="world"><picture>
+<img src="/img/story/millet-wide.webp" srcset="/img/story/millet-wide-s.webp 1440w, /img/story/millet-wide.webp 2560w" sizes="115vw" alt="" loading="lazy" decoding="async">
+</picture></div>
+<div class="tell"><h2><svg class="word" viewBox="0 -1060 2252 1430" role="img" aria-label="कोदो"><path d="M436 -158Q411 -134 377 -119Q343 -104 296 -104Q258 -104 214 -124.5Q170 -145 132 -178Q94 -211 69 -252Q44 -293 44 -334Q44 -382 60 -418.5Q76 -455 104 -480Q132 -505 168.5 -518Q205 -531 247 -531Q307 -531 354 -503.5Q401 -476 436 -439V-623Q436 -638 430.5 -642Q425 -646 411 -646H0Q-9 -646 -16 -652Q-23 -658 -28 -667Q-33 -676 -36 -685.5Q-39 -695 -39 -702H379Q394 -702 416 -689Q438 -676 458.5 -657.5Q479 -639 493.5 -619Q508 -599 508 -585V-471Q534 -497 570 -513.5Q606 -530 650 -530Q700 -530 745 -507Q790 -484 823.5 -448Q857 -412 877 -368.5Q897 -325 897 -285Q897 -246 880.5 -212.5Q864 -179 837 -155Q810 -131 775.5 -117.5Q741 -104 704 -104Q689 -104 669.5 -107Q650 -110 630 -117.5Q610 -125 591 -137Q572 -149 558 -167Q558 -175 565 -177Q583 -168 599.5 -164.5Q616 -161 639 -161Q676 -161 710 -174.5Q744 -188 770.5 -213Q797 -238 812.5 -273.5Q828 -309 828 -354Q828 -412 797 -441.5Q766 -471 709 -471Q646 -471 591.5 -437.5Q537 -404 508 -347V7Q488 7 469 0Q450 -7 436 -24ZM239 -161Q270 -161 299.5 -170Q329 -179 355 -195Q381 -211 402 -233.5Q423 -256 436 -284V-413Q407 -439 373.5 -453.5Q340 -468 298 -468Q260 -468 227 -456Q194 -444 169.5 -420.5Q145 -397 131 -362.5Q117 -328 117 -283Q117 -253 126.5 -230.5Q136 -208 152.5 -192.5Q169 -177 191.5 -169Q214 -161 239 -161ZM939 -702Q948 -702 955 -696Q962 -690 967 -681Q972 -672 975 -662.5Q978 -653 978 -646H552Q543 -646 536 -652Q529 -658 524 -667Q519 -676 516 -685.5Q513 -695 513 -702ZM1133 -646V7Q1113 7 1094 0Q1075 -7 1061 -24V-646H939Q930 -646 923 -652Q916 -658 911 -667Q906 -676 903 -685.5Q900 -695 900 -702H1245Q1254 -702 1261 -696Q1268 -690 1273 -681Q1278 -672 1281 -662.5Q1284 -653 1284 -646ZM851 -960Q804 -960 770.5 -949Q737 -938 704 -922Q690 -935 677.5 -953.5Q665 -972 661 -989Q720 -1024 792 -1024Q850 -1024 901 -1000Q952 -976 992.5 -936Q1033 -896 1062 -845Q1091 -794 1105 -740Q1096 -734 1083 -734Q1069 -784 1047 -825.5Q1025 -867 995.5 -897Q966 -927 929.5 -943.5Q893 -960 851 -960ZM1555 -249Q1555 -277 1566.5 -300.5Q1578 -324 1597.5 -340.5Q1617 -357 1643.5 -366.5Q1670 -376 1700 -376Q1736 -376 1770 -357Q1804 -338 1830.5 -310Q1857 -282 1873 -249Q1889 -216 1889 -189Q1889 -135 1849 -95Q1809 -55 1748 -37L1890 88Q1888 96 1882.5 100Q1877 104 1872 104L1719 -30Q1689 -24 1657 -24Q1622 -24 1582 -34.5Q1542 -45 1503.5 -63.5Q1465 -82 1429.5 -108Q1394 -134 1367.5 -165.5Q1341 -197 1325 -233Q1309 -269 1309 -307Q1309 -346 1325 -378Q1341 -410 1369.5 -435Q1398 -460 1438 -478.5Q1478 -497 1527 -510L1638 -540Q1681 -551 1702 -562Q1723 -573 1723 -596V-623Q1723 -638 1717.5 -642Q1712 -646 1698 -646H1255Q1251 -646 1244.5 -650.5Q1238 -655 1231.5 -662.5Q1225 -670 1220.5 -680Q1216 -690 1216 -702H1666Q1681 -702 1703 -689Q1725 -676 1745.5 -657.5Q1766 -639 1780.5 -619Q1795 -599 1795 -585V-558Q1795 -540 1786 -527Q1777 -514 1760 -504Q1743 -494 1719.5 -486.5Q1696 -479 1668 -471L1557 -441Q1522 -432 1490.5 -416Q1459 -400 1435 -377Q1411 -354 1396.5 -324Q1382 -294 1382 -256Q1382 -216 1398.5 -183.5Q1415 -151 1444.5 -128.5Q1474 -106 1513.5 -93.5Q1553 -81 1599 -81Q1615 -81 1630 -82.5Q1645 -84 1659 -86Q1604 -124 1579.5 -166.5Q1555 -209 1555 -249ZM1627 -201Q1627 -168 1644 -140Q1661 -112 1689 -93Q1751 -111 1789 -150.5Q1827 -190 1827 -242Q1827 -277 1807.5 -298.5Q1788 -320 1750 -320Q1720 -320 1697 -310.5Q1674 -301 1658.5 -284.5Q1643 -268 1635 -246.5Q1627 -225 1627 -201ZM1839 -646Q1830 -646 1823 -652Q1816 -658 1811 -667Q1806 -676 1803 -685.5Q1800 -695 1800 -702H1936Q1945 -702 1952 -696Q1959 -690 1964 -681Q1969 -672 1972 -662.5Q1975 -653 1975 -646ZM2130 -646V7Q2110 7 2091 0Q2072 -7 2058 -24V-646H1936Q1927 -646 1920 -652Q1913 -658 1908 -667Q1903 -676 1900 -685.5Q1897 -695 1897 -702H2242Q2251 -702 2258 -696Q2265 -690 2270 -681Q2275 -672 2278 -662.5Q2281 -653 2281 -646ZM1848 -960Q1801 -960 1767.5 -949Q1734 -938 1701 -922Q1687 -935 1674.5 -953.5Q1662 -972 1658 -989Q1717 -1024 1789 -1024Q1847 -1024 1898 -1000Q1949 -976 1989.5 -936Q2030 -896 2059 -845Q2088 -794 2102 -740Q2093 -734 2080 -734Q2066 -784 2044 -825.5Q2022 -867 1992.5 -897Q1963 -927 1926.5 -943.5Q1890 -960 1848 -960Z"/><rect x="2192" y="-702" width="40000" height="56"/></svg></h2><div class="said"><p class="gloss">kodo, finger millet</p><p>Raksi can start from rice, barley or maize. But ask in the hills which grain makes the best, and most people will say kodo, a small red millet that ripens on the terraces in autumn.</p></div></div>
+</article>
+<article class="chapter" data-for="ferment">
+<div class="world"><picture>
+<img src="/img/story/ferment-wide.webp" srcset="/img/story/ferment-wide-s.webp 1440w, /img/story/ferment-wide.webp 2560w" sizes="115vw" alt="" loading="lazy" decoding="async">
+</picture></div>
+<div class="tell"><h2><svg class="word" viewBox="0 -1060 1933 1430" role="img" aria-label="मर्चा"><path d="M267 -90Q235 -90 196 -108.5Q157 -127 122 -157.5Q87 -188 63.5 -226.5Q40 -265 40 -304Q40 -343 55.5 -375Q71 -407 99.5 -429.5Q128 -452 167 -464.5Q206 -477 253 -477Q301 -477 351 -466V-646H0Q-9 -646 -16 -652Q-23 -658 -28 -667Q-33 -676 -36 -685.5Q-39 -695 -39 -702H827Q836 -702 843 -696Q850 -690 855 -681Q860 -672 863 -662.5Q866 -653 866 -646H715V7Q695 7 676 0Q657 -7 643 -24V-159Q643 -199 627.5 -237Q612 -275 583.5 -307.5Q555 -340 514.5 -364.5Q474 -389 423 -403V-272Q423 -233 413.5 -199.5Q404 -166 385 -141.5Q366 -117 336.5 -103.5Q307 -90 267 -90ZM423 -445Q490 -419 546.5 -377Q603 -335 643 -281V-646H423ZM215 -147Q249 -147 275 -159Q301 -171 317.5 -191.5Q334 -212 342.5 -239.5Q351 -267 351 -298V-416Q340 -417 328 -417.5Q316 -418 304 -418Q264 -418 229 -406.5Q194 -395 168 -374Q142 -353 127 -322.5Q112 -292 112 -254Q112 -203 140.5 -175Q169 -147 215 -147ZM1495 -646V7Q1475 7 1456 0Q1437 -7 1423 -24V-148Q1388 -113 1339 -90Q1290 -67 1223 -67Q1182 -67 1135 -88.5Q1088 -110 1047.5 -144Q1007 -178 980 -220.5Q953 -263 953 -305Q953 -353 973.5 -388.5Q994 -424 1030 -448H893Q884 -451 877.5 -458.5Q871 -466 866.5 -475Q862 -484 860 -493.5Q858 -503 858 -510H1296Q1305 -510 1312 -503Q1319 -496 1324 -486Q1329 -476 1332 -465.5Q1335 -455 1335 -448H1236Q1191 -448 1152.5 -435Q1114 -422 1086 -397.5Q1058 -373 1042 -336.5Q1026 -300 1026 -254Q1026 -222 1037 -198Q1048 -174 1066.5 -157.5Q1085 -141 1110.5 -132.5Q1136 -124 1166 -124Q1205 -124 1243.5 -135.5Q1282 -147 1316 -168Q1350 -189 1377.5 -218.5Q1405 -248 1423 -284V-646H837Q828 -646 821 -652Q814 -658 809 -667Q804 -676 801 -685.5Q798 -695 798 -702H1607Q1616 -702 1623 -696Q1630 -690 1635 -681Q1640 -672 1643 -662.5Q1646 -653 1646 -646ZM1811 -646V7Q1791 7 1772 0Q1753 -7 1739 -24V-646H1617Q1608 -646 1601 -652Q1594 -658 1589 -667Q1584 -676 1581 -685.5Q1578 -695 1578 -702H1923Q1932 -702 1939 -696Q1946 -690 1951 -681Q1956 -672 1959 -662.5Q1962 -653 1962 -646ZM1919 -973Q1916 -965 1908 -962Q1892 -976 1871.5 -984Q1851 -992 1824 -992Q1774 -992 1740.5 -961.5Q1707 -931 1707 -878Q1707 -855 1714.5 -834.5Q1722 -814 1733 -797.5Q1744 -781 1756.5 -768.5Q1769 -756 1780 -747Q1777 -737 1766 -734Q1714 -772 1678 -819.5Q1642 -867 1642 -924Q1642 -949 1652 -971.5Q1662 -994 1679.5 -1010.5Q1697 -1027 1720.5 -1036.5Q1744 -1046 1772 -1046Q1817 -1046 1854 -1025Q1891 -1004 1919 -973Z"/><rect x="1873" y="-702" width="40000" height="56"/></svg></h2><div class="said"><p class="gloss">marcha, the starter</p><p>Pounded rice and wild herbs, pressed into cakes and dried. Which herbs? Marcha makers prefer not to say. A little is crumbled over cooked millet, the jar is covered, and everyone waits. It can take days, or weeks.</p></div></div>
+</article>
+<article class="chapter" data-for="still">
+<div class="world"><img src="/img/story/still-tall.webp" srcset="/img/story/still-tall-s.webp 820w, /img/story/still-tall.webp 1400w" sizes="(max-aspect-ratio:9/10) 100vw, 68vh" alt="" loading="lazy" decoding="async">
+<svg class="ash" id="ash" viewBox="0 0 1024 1536" aria-hidden="true"><filter id="dust" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09 .05" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.6 2"/><feComposite in="d" operator="in"/></filter><g filter="url(#dust)"></g></svg></div><div class="splash" id="splash" aria-hidden="true"><i></i></div>
+<div class="tell"><h2><svg class="word" viewBox="0 -1060 2096 1430" role="img" aria-label="पानी"><path d="M558 -646V7Q538 7 519 0Q500 -7 486 -24V-200Q463 -180 429.5 -167.5Q396 -155 349 -155Q305 -155 256 -179.5Q207 -204 166 -244.5Q125 -285 98 -337Q71 -389 71 -444Q71 -513 94.5 -563.5Q118 -614 146 -646H0Q-9 -646 -16 -652Q-23 -658 -28 -667Q-33 -676 -36 -685.5Q-39 -695 -39 -702H670Q679 -702 686 -696Q693 -690 698 -681Q703 -672 706 -662.5Q709 -653 709 -646ZM294 -212Q331 -212 362.5 -223Q394 -234 419 -251Q444 -268 461 -289Q478 -310 486 -330V-646H250Q207 -603 175 -539Q143 -475 143 -392Q143 -344 155 -310Q167 -276 188 -254.5Q209 -233 236.5 -222.5Q264 -212 294 -212ZM874 -646V7Q854 7 835 0Q816 -7 802 -24V-646H680Q671 -646 664 -652Q657 -658 652 -667Q647 -676 644 -685.5Q641 -695 641 -702H986Q995 -702 1002 -696Q1009 -690 1014 -681Q1019 -672 1022 -662.5Q1025 -653 1025 -646ZM1586 -179Q1586 -229 1568.5 -275.5Q1551 -322 1517.5 -358.5Q1484 -395 1436 -418.5Q1388 -442 1328 -447Q1350 -436 1369 -417.5Q1388 -399 1402.5 -375.5Q1417 -352 1425.5 -326.5Q1434 -301 1434 -276Q1434 -238 1420.5 -209Q1407 -180 1384.5 -160Q1362 -140 1333 -130Q1304 -120 1273 -120Q1238 -120 1197 -138.5Q1156 -157 1121 -187.5Q1086 -218 1062.5 -256.5Q1039 -295 1039 -334Q1039 -373 1054.5 -405Q1070 -437 1098.5 -459.5Q1127 -482 1166 -494.5Q1205 -507 1252 -507Q1301 -507 1349 -493.5Q1397 -480 1440 -455.5Q1483 -431 1520 -397Q1557 -363 1586 -323V-646H995Q986 -646 979 -652Q972 -658 967 -667Q962 -676 959.5 -685.5Q957 -695 957 -702H1770Q1778 -702 1785 -696Q1792 -690 1797.5 -681Q1803 -672 1806 -662.5Q1809 -653 1809 -646H1658V7Q1638 7 1619 0Q1600 -7 1586 -24ZM1365 -330Q1365 -345 1361 -362Q1357 -379 1348.5 -395.5Q1340 -412 1327.5 -425.5Q1315 -439 1297 -448Q1258 -447 1224.5 -435.5Q1191 -424 1165.5 -402.5Q1140 -381 1125.5 -351Q1111 -321 1111 -284Q1111 -233 1140.5 -205Q1170 -177 1216 -177Q1249 -177 1276 -188.5Q1303 -200 1323 -220.5Q1343 -241 1354 -269Q1365 -297 1365 -330ZM1974 -646V7Q1954 7 1935 0Q1916 -7 1902 -24V-646H1780Q1771 -646 1764 -652Q1757 -658 1752 -667Q1747 -676 1744 -685.5Q1741 -695 1741 -702H1905Q1903 -821 1862.5 -887.5Q1822 -954 1739 -954Q1708 -954 1682.5 -944.5Q1657 -935 1639 -918Q1621 -901 1611.5 -878.5Q1602 -856 1602 -830Q1602 -804 1611 -781.5Q1620 -759 1632 -744Q1629 -736 1619 -734Q1585 -760 1559.5 -797.5Q1534 -835 1534 -876Q1534 -908 1546.5 -933.5Q1559 -959 1580 -977Q1601 -995 1629 -1004.5Q1657 -1014 1688 -1014Q1737 -1014 1785 -987Q1833 -960 1872.5 -916.5Q1912 -873 1939 -816.5Q1966 -760 1972 -702H2086Q2095 -702 2102 -696Q2109 -690 2114 -681Q2119 -672 2122 -662.5Q2125 -653 2125 -646Z"/><rect x="2036" y="-702" width="40000" height="56"/></svg></h2><div class="said"><p class="gloss">pani, water</p><p>Three pots stand over one fire, sealed with wet cloth. Steam climbs, meets a basin of cold water, and falls back as raksi. When the water turns warm, it is changed. That change is how raksi is measured.</p>
+<div class="waters" id="waters"><p class="count" id="count" aria-live="polite">Try it. Where would you stop?</p>
+<div class="row"><button class="btn" type="button" id="pour">Pour the first water</button><button class="btn quiet" type="button" id="stop" hidden>Stop here</button></div></div></div></div>
+</article>
+<article class="chapter" data-for="peaks">
+<div class="world"><picture>
+<img src="/img/story/peaks-wide.webp" srcset="/img/story/peaks-wide-s.webp 1440w, /img/story/peaks-wide.webp 2560w" sizes="115vw" alt="" loading="lazy" decoding="async">
+</picture></div>
+<div class="tell"><h2><svg class="word" viewBox="0 -1060 2788 1430" role="img" aria-label="परदेश"><path d="M558 -646V7Q538 7 519 0Q500 -7 486 -24V-200Q463 -180 429.5 -167.5Q396 -155 349 -155Q305 -155 256 -179.5Q207 -204 166 -244.5Q125 -285 98 -337Q71 -389 71 -444Q71 -513 94.5 -563.5Q118 -614 146 -646H0Q-9 -646 -16 -652Q-23 -658 -28 -667Q-33 -676 -36 -685.5Q-39 -695 -39 -702H670Q679 -702 686 -696Q693 -690 698 -681Q703 -672 706 -662.5Q709 -653 709 -646ZM294 -212Q331 -212 362.5 -223Q394 -234 419 -251Q444 -268 461 -289Q478 -310 486 -330V-646H250Q207 -603 175 -539Q143 -475 143 -392Q143 -344 155 -310Q167 -276 188 -254.5Q209 -233 236.5 -222.5Q264 -212 294 -212ZM799 -227Q769 -254 750 -289.5Q731 -325 731 -363Q731 -387 740 -412Q749 -437 768.5 -458Q788 -479 819 -492.5Q850 -506 893 -506Q944 -506 986.5 -485Q1029 -464 1060 -432V-646H680Q671 -646 664 -652Q657 -658 652 -667Q647 -676 644 -685.5Q641 -695 641 -702H1218Q1227 -702 1234 -696Q1241 -690 1246 -681Q1251 -672 1254 -662.5Q1257 -653 1257 -646H1132V-389Q1132 -341 1120 -300Q1108 -259 1084 -229.5Q1060 -200 1024 -183Q988 -166 939 -166Q921 -166 899 -171L1115 26Q1113 34 1107.5 38Q1102 42 1097 42ZM888 -223Q932 -223 964 -237.5Q996 -252 1017.5 -276.5Q1039 -301 1049.5 -333.5Q1060 -366 1060 -402Q1036 -424 1006 -435.5Q976 -447 945 -447Q915 -447 889 -438Q863 -429 843 -411.5Q823 -394 811.5 -369.5Q800 -345 800 -314Q800 -276 820.5 -249.5Q841 -223 888 -223ZM1518 -249Q1518 -277 1529.5 -300.5Q1541 -324 1560.5 -340.5Q1580 -357 1606.5 -366.5Q1633 -376 1663 -376Q1699 -376 1733 -357Q1767 -338 1793.5 -310Q1820 -282 1836 -249Q1852 -216 1852 -189Q1852 -135 1812 -95Q1772 -55 1711 -37L1853 88Q1851 96 1845.5 100Q1840 104 1835 104L1682 -30Q1652 -24 1620 -24Q1585 -24 1545 -34.5Q1505 -45 1466.5 -63.5Q1428 -82 1392.5 -108Q1357 -134 1330.5 -165.5Q1304 -197 1288 -233Q1272 -269 1272 -307Q1272 -346 1288 -378Q1304 -410 1332.5 -435Q1361 -460 1401 -478.5Q1441 -497 1490 -510L1601 -540Q1644 -551 1665 -562Q1686 -573 1686 -596V-623Q1686 -638 1680.5 -642Q1675 -646 1661 -646H1218Q1214 -646 1207.5 -650.5Q1201 -655 1194.5 -662.5Q1188 -670 1183.5 -680Q1179 -690 1179 -702H1629Q1644 -702 1666 -689Q1688 -676 1708.5 -657.5Q1729 -639 1743.5 -619Q1758 -599 1758 -585V-558Q1758 -540 1749 -527Q1740 -514 1723 -504Q1706 -494 1682.5 -486.5Q1659 -479 1631 -471L1520 -441Q1485 -432 1453.5 -416Q1422 -400 1398 -377Q1374 -354 1359.5 -324Q1345 -294 1345 -256Q1345 -216 1361.5 -183.5Q1378 -151 1407.5 -128.5Q1437 -106 1476.5 -93.5Q1516 -81 1562 -81Q1578 -81 1593 -82.5Q1608 -84 1622 -86Q1567 -124 1542.5 -166.5Q1518 -209 1518 -249ZM1590 -201Q1590 -168 1607 -140Q1624 -112 1652 -93Q1714 -111 1752 -150.5Q1790 -190 1790 -242Q1790 -277 1770.5 -298.5Q1751 -320 1713 -320Q1683 -320 1660 -310.5Q1637 -301 1621.5 -284.5Q1606 -268 1598 -246.5Q1590 -225 1590 -201ZM1802 -646Q1793 -646 1786 -652Q1779 -658 1774 -667Q1769 -676 1766 -685.5Q1763 -695 1763 -702H1899Q1908 -702 1915 -696Q1922 -690 1927 -681Q1932 -672 1935 -662.5Q1938 -653 1938 -646ZM1472 -960Q1425 -960 1391.5 -949Q1358 -938 1325 -922Q1311 -935 1298.5 -953.5Q1286 -972 1282 -989Q1341 -1024 1413 -1024Q1474 -1024 1525.5 -997.5Q1577 -971 1617 -927Q1657 -883 1684.5 -826.5Q1712 -770 1726 -710Q1717 -704 1704 -704Q1690 -761 1668 -808Q1646 -855 1616.5 -889Q1587 -923 1550.5 -941.5Q1514 -960 1472 -960ZM2235 -164Q2181 -133 2122 -133Q2091 -133 2057.5 -147.5Q2024 -162 1996 -184Q1968 -206 1950 -232Q1932 -258 1932 -281Q1932 -317 1960 -337.5Q1988 -358 2024 -358Q2064 -358 2100 -338.5Q2136 -319 2182 -267L2205 -240Q2234 -262 2257.5 -291Q2281 -320 2299 -355Q2255 -373 2213 -397.5Q2171 -422 2138 -454Q2105 -486 2084.5 -524.5Q2064 -563 2064 -610Q2064 -634 2072.5 -657.5Q2081 -681 2097.5 -700Q2114 -719 2139 -731Q2164 -743 2197 -743Q2236 -743 2275 -723Q2314 -703 2345.5 -669.5Q2377 -636 2396.5 -592Q2416 -548 2416 -501Q2416 -453 2404 -405.5Q2392 -358 2371 -315Q2350 -272 2320.5 -236.5Q2291 -201 2255 -176L2411 19Q2408 24 2403.5 27.5Q2399 31 2394 33ZM2666 -646V7Q2646 7 2627 0Q2608 -7 2594 -24V-646H2446Q2437 -646 2430 -652Q2423 -658 2418 -667Q2413 -676 2410 -685.5Q2407 -695 2407 -702H2778Q2787 -702 2794 -696Q2801 -690 2806 -681Q2811 -672 2814 -662.5Q2817 -653 2817 -646ZM2136 -563Q2136 -536 2148 -509Q2160 -482 2182.5 -457Q2205 -432 2237 -410.5Q2269 -389 2309 -374Q2327 -414 2337 -457.5Q2347 -501 2347 -547Q2347 -624 2320 -654Q2293 -684 2249 -684Q2201 -684 2168.5 -652.5Q2136 -621 2136 -563ZM2062 -188Q2095 -188 2126 -198Q2157 -208 2186 -226L2165 -251Q2140 -280 2118.5 -291Q2097 -302 2077 -302Q2039 -302 2017.5 -283Q1996 -264 1996 -238Q1996 -215 2013.5 -201.5Q2031 -188 2062 -188Z"/><rect x="2728" y="-702" width="40000" height="56"/></svg></h2><div class="said"><p class="gloss">pardesh, far from home</p><p>More than two million Nepalis live in other countries. Some of them missed raksi enough to make it. Here is where it’s bottled now, and what time it is there.</p>
+<dl class="clocks" id="clocks"></dl></div></div>
+</article>
+</div>
 </section>
 
-<section id="shops" aria-labelledby="shops-title">
-  <div class="wrap shops-grid">
-    <div>
-      <h2 id="shops-title">Run a shop? Let your neighbours see your prices.</h2>
-      <p>People nearby compare before they leave home. List your prices and they'll know you have what they want, and what it costs.</p>
-      <ul class="plain">
-        <li>You set your own prices and change them when you like.</li>
-        <li>Orders go straight to your WhatsApp.</li>
-        <li>You need a valid licence to sell alcohol.</li>
-      </ul>
-      <h3>Breweries, distilleries and importers</h3>
-      <p>We want to work with the makers people already ask for, so shops can show the full range. Use the same form and choose “Brand”.</p>
-    </div>
-    <form id="join">
-      <fieldset class="kind"><legend>I'm writing for a</legend>
-        <label><input type="radio" name="kind" value="Shop" checked> Shop</label>
-        <label><input type="radio" name="kind" value="Brand"> Brand</label>
-      </fieldset>
-      <label>Shop or brand name <input name="business" required autocomplete="organization"></label>
-      <label>Locality <select name="place" class="place-options" required></select></label>
-      <label>Your name <input name="person" required autocomplete="name"></label>
-      <label class="check"><input type="checkbox" name="licence" required> We hold a valid licence to make or sell alcohol</label>
-      <button class="btn">Send on WhatsApp</button>
-      <p id="join-note" hidden></p>
-    </form>
-  </div>
+<section class="land" id="land" aria-labelledby="land-title">
+<picture>
+<source media="(max-aspect-ratio:9/10)" srcset="/img/story/far-tall-s.webp 820w, /img/story/far-tall.webp 1300w" sizes="max(145vw,67svh)"><img class="aligned" src="/img/story/far-wide.webp" srcset="/img/story/far-wide-s.webp 1440w, /img/story/far-wide.webp 2560w" sizes="115vw" alt="Evening in a snowy city. The last of the raksi lands in a bronze bowl by the window." loading="lazy" decoding="async">
+</picture>
+<form class="land-copy" id="land-form">
+<h2 id="land-title">Where should it land?</h2>
+<p id="land-time"></p>
+<label for="land-country">Country</label>
+<select id="land-country" autocomplete="country"></select>
+<button class="btn">See raksi for <span data-country="the">your country</span></button>
+</form>
+</section>
+
+<section class="shelf" id="shelf" aria-labelledby="shelf-title">
+<h2 id="shelf-title" tabindex="-1">Raksi you can order</h2>
+<div id="shelf-list" aria-live="polite"></div>
+</section>
+
+<section class="stays" aria-labelledby="stays-title">
+<div><h2 id="stays-title">Some raksi never leaves the hill</h2>
+<p>In Halesi, in the hills of Khotang, the town bottles a three-water millet raksi of its own. You can’t order it. You stay at a village homestay, and they pour it for you.</p></div>
+<div><h2>Already in Kathmandu?</h2>
+<p>Compare what beer, whisky, rum, vodka and wine cost at shops around you, before you walk.</p>
+<a class="btn quiet" href="/kathmandu/">Compare shop prices</a></div>
 </section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <p class="big">Only for people aged 21 and over. Drink less, never drive after drinking, and don't drink while pregnant.</p>
-    <p>LocalRaksi compares prices. It doesn't sell alcohol. Each sale is made by a licensed shop, which must check your age. Brand names belong to their owners and appear only to identify the drinks. LocalRaksi has no partnership with these brands. Photos show each type of drink, not the exact bottle you will get. Photos from Pexels.</p>
-  </div>
-</footer>
-
-<a class="bar" id="bar" href="#basket" hidden></a>
+<div class="foot">
+<p class="big">Drink less, and better. Never before driving, and never while pregnant.</p>
+<nav aria-label="Footer"><a href="/raksi/">Shop raksi</a><a href="/#story">How it’s made</a><a href="/delivery/">Delivery</a><a href="/kathmandu/">In Kathmandu</a><a href="/about/">About and sources</a></nav>
+<p>LocalRaksi doesn’t sell or send alcohol. When you buy, the shop you choose is the seller: it takes your money, checks your age and delivers. Brand names belong to their owners. We are not paid by any of them.</p>
 </div>
-
-<dialog id="detail" aria-labelledby="detail-name"></dialog>
-<script type="module" src="js/app.js"></script>
+</footer>
+</div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<form class="gate-in" id="gate-form" novalidate>
+<h2 id="gate-title" tabindex="-1">Before we pour</h2>
+<p id="gate-say">Raksi is alcohol, and the age for it changes from country to country.</p>
+<label for="gate-country">Where are you?</label>
+<select id="gate-country" autocomplete="country"></select>
+<div class="row"><button class="btn" id="gate-yes">I’m old enough to buy alcohol</button><button class="btn quiet" type="button" id="gate-no">I’m not</button></div>
+<p class="fine">Your answer stays on this device.</p>
+</form>
+</div>
+<noscript><p class="noscript">LocalRaksi needs JavaScript to check your age. Turn it on and load the page again.</p></noscript>
+<script type="module" src="/js/site.js"></script>
+<script type="module" src="/js/story.js"></script>
+<script type="module" src="/js/shop.js"></script>
 </body>
 </html>

@@ -1,0 +1,91 @@
+/* The price comparison for Kathmandu Valley. */
+.tools{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:end;margin-top:30px}
+.tools select,.tools input{margin-bottom:0}
+input[type=text],input[type=search]{display:block;width:100%;margin:6px 0 0;padding:12px 2px 10px;border:0;border-bottom:3px solid var(--raksi);border-radius:0;background:none;font-size:1.15em}
+::placeholder{color:var(--mist);opacity:1}
+.types{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:34px}
+.types button{background:none;border:0;padding:10px 0;cursor:pointer;font:400 1.3em/1 Gotu,serif;color:var(--mist)}
+.types button:hover{color:var(--raksi)}
+.types [aria-pressed=true]{color:var(--raksi);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em}
+.prices{padding:7vh var(--edge) 0}
+.prices h2,.basket h2,.join h2{font-size:clamp(34px,4.4vw,70px)}
+.sample{max-width:34em;margin-top:16px;color:var(--brass)}
+.kind{display:grid;grid-template-columns:min(34vw,520px) 1fr;gap:6vw;align-items:center;margin-top:9vh}
+.kind>img{width:100%;height:100%;min-height:420px;max-height:640px;object-fit:cover}
+.kind .rum{object-position:0 75%}.kind .whisky{object-position:50% 70%}
+.kind h3{font-size:clamp(30px,3.2vw,50px);margin-bottom:12px}
+.kind ul,.bill ul,#detail ul{list-style:none;padding:0}
+.drink{display:grid;grid-template-columns:1fr auto 150px;gap:22px;align-items:center;padding:9px 0}
+.name{background:none;border:0;padding:6px 0;text-align:left;cursor:pointer;line-height:1.35}
+.name b{display:block;font-weight:600;font-size:1.12em}
+.name:hover b{text-decoration:underline}
+.name small{color:var(--mist);font-size:.88em}
+.name em{font-style:normal;color:var(--brass);white-space:nowrap}
+.price{font:400 1.5em/1 Gotu,serif;white-space:nowrap}
+.add{justify-self:end}
+.add .btn,#detail .btn{padding:12px 22px 9px}
+.qty{display:inline-flex;align-items:center;font-weight:600}
+.qty button{width:46px;height:46px;border:0;background:rgb(169 189 211/.18);font-size:1.3em;line-height:1;cursor:pointer}
+.qty button:hover{background:rgb(169 189 211/.32)}
+.qty span{min-width:42px;text-align:center}
+.none{padding:8vh 0;font-size:1.2em}
+
+.basket{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-items:start;padding:16vh var(--edge) 0}
+.basket h2+p{margin:18px 0 26px;max-width:30em;color:#d5e0ec}
+#map svg{width:100%;height:auto;overflow:hidden}
+#map .road{fill:rgb(169 189 211/.07);stroke:#54687f;stroke-width:5;stroke-linejoin:round}
+#map .river{fill:none;stroke:#3e6fa6;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#map .around{fill:var(--raksi);opacity:.12}
+#map .cap{font-size:15px;fill:var(--mist)}
+#map .shop{fill:var(--brass)}
+#map .pin{cursor:pointer}
+#map .dot{fill:var(--night);stroke:var(--raksi);stroke-width:3}
+#map .hit{fill:transparent}
+#map .pin text{font-size:19px;font-weight:600;fill:var(--raksi);paint-order:stroke;stroke:var(--night);stroke-width:5px;stroke-linejoin:round}
+#map .pin:hover text{text-decoration:underline}
+#map [aria-checked=true] .dot{fill:var(--raksi);r:12px}
+#map .pin:focus{outline:0}
+#map .pin:focus-visible .dot{stroke:var(--brass);stroke-width:6}
+.bill h3{font-size:28px;margin-bottom:10px}
+.bill li,#detail li{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:9px 0;line-height:1.35}
+.bill small,#detail small{display:block;color:var(--mist);font-size:.88em}
+.bill b,#detail b{font-weight:600;white-space:nowrap}
+#totals{margin-top:44px}
+#totals .best{font-size:1.25em}
+#totals p{margin:10px 0 18px}
+
+.join{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-items:start;padding:16vh var(--edge) 16vh}
+.join p,.join li{color:#d5e0ec;max-width:32em}
+.join p{margin-top:16px}.join h3{font-size:28px;margin-top:40px}
+.join ul{margin-top:16px;padding-left:1.1em}.join li{margin:6px 0}
+#join{display:grid;gap:22px}
+#join fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0 26px}
+#join legend{font-weight:600}
+#join select{margin-bottom:0}
+#join input[type=radio],#join input[type=checkbox]{width:22px;height:22px;accent-color:var(--brass);flex:none;margin:0}
+.pick{display:flex;gap:12px;align-items:center;min-height:46px;font-weight:400}
+#join .btn{justify-self:start}
+#join .btn:disabled{cursor:not-allowed;color:var(--raksi)}
+#join .btn:disabled::before{background:rgb(169 189 211/.18)}
+
+.bar{position:fixed;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--raksi);color:#0b1220;text-decoration:none;padding:15px 24px 12px;line-height:1.25;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,10px 100%)}
+.bar b{font-weight:600}
+#detail{border:0;margin:auto;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);padding:34px;background:#141c29;color:var(--raksi);overscroll-behavior:contain}
+#detail::backdrop{background:rgb(7 11 18/.8)}
+#detail h2{font-size:34px;padding-right:44px}
+#detail p{margin:6px 0 16px;color:var(--mist)}
+#detail ul{margin-bottom:22px}
+.close{position:absolute;right:14px;top:14px;width:46px;height:46px;border:0;background:none;font-size:1.6em;line-height:1;cursor:pointer}
+.close:hover{background:rgb(169 189 211/.18)}
+
+@media(max-width:760px){
+  .tools>label{flex:1 1 100%}.tools select{max-width:none}
+  .types{gap:2px 22px}
+  .kind{grid-template-columns:1fr;gap:26px;margin-top:64px}
+  .kind>img{min-height:0;height:auto;aspect-ratio:4/3}
+  .drink{grid-template-columns:1fr auto;gap:2px 16px;padding:12px 0}
+  .name{grid-row:span 2}.price{justify-self:end;padding-top:6px}
+  .basket,.join{grid-template-columns:1fr;gap:48px;padding-top:96px}
+  #map .pin text{font-size:25px}#map .cap{font-size:20px}
+  .bar{width:calc(100% - 32px)}
+}
