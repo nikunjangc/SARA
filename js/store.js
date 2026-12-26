@@ -1,12 +1,12 @@
 // The rules of the shop: who can send which raksi where, how strong it is, who may see it.
 // No page code in here, so `node --test` can check it.
 
-/** One raksi’s offers for one country. Certain delivery first, then the maker’s own shop, then price. */
+/** One raksi’s offers for one country. Certain delivery first, then the lowest price. */
 export function offersIn(raksi, country) {
   return raksi.offers
     .filter(o => o.to.includes(country) || o.maybe?.includes(country))
     .map(o => ({ ...o, sure: o.to.includes(country) }))
-    .sort((a, b) => b.sure - a.sure || !!b.maker - !!a.maker || a.price - b.price);
+    .sort((a, b) => b.sure - a.sure || a.price - b.price);
 }
 
 /** Splits the range into what a country can order, what might get there, and what can’t. */
@@ -33,7 +33,7 @@ export const WATERS = [
   { n: 6, abv: 24, say: 'Six waters. Every change makes more raksi, and weaker.' },
   { n: 7, abv: 21, say: 'Seven waters. This one is for a long feast.' },
   { n: 8, abv: 18.5, known: true, say: 'Eight waters, 17 to 20% in the same report.' },
-  { n: 9, abv: 16, say: 'Nine waters, the last and the weakest. The pot has almost nothing left to give.' },
+  { n: 9, abv: 16, say: 'Nine waters, the weakest here. The pot has almost nothing left to give.' },
 ];
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 export const inWords = n => WORDS[n] ?? String(n);

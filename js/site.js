@@ -39,7 +39,7 @@ function ask() {
   label.textContent = from ? 'Country' : words.label;
   pick.hidden = label.hidden = no.hidden = yes.hidden = yes.disabled = false; // the page is built with it off, until there is a list to choose from
   no.textContent = from ? `Back to ${inSentence(from.code)}` : 'I’m not'; no.onclick = from ? () => enter(from.code) : tooYoung;
-  yes.textContent = from && allowed(confirmed(), code, rule) ? `Show raksi for ${inSentence(code)}` : rule?.age ? `I’m ${rule.age} or older` : code ? `I’m old enough to buy alcohol ${from ? 'there' : 'here'}` : words.yes;
+  yes.textContent = from && allowed(confirmed(), code, rule) ? `Find raksi for ${inSentence(code)}` : rule?.age ? `I’m ${rule.age} or older` : code ? `I’m old enough to buy alcohol ${from ? 'there' : 'here'}` : words.yes;
   if (rule?.closed) {
     put(title, `We’re closed in ${inSentence(code)}`);
     put(say, 'Selling alcohol is banned or tightly limited there, so there is nothing we can show you. If you picked the wrong country, change it below.');
@@ -62,7 +62,8 @@ function openGate(code, { move = true, at = document.activeElement, then } = {})
 }
 function enter(code, first) {
   root.classList.add('in'); if (first) root.classList.add('first');
-  site.inert = false; show(code);
+  site.inert = false;
+  if (code !== shown) show(code); // backing out draws nothing again: the page and the button pressed stay as they were
   if (from) { // back to the same place on the page, with the keyboard where it was
     const { code: old, y, at, then } = from; from = null;
     scrollTo({ top: y, behavior: 'instant' });
@@ -102,7 +103,9 @@ document.addEventListener('click', e => { const at = e.target.closest('[data-cha
 /** The country may have changed on another page or in another tab since this page was drawn. */
 function sync() {
   const code = country();
-  if (root.classList.contains('in') && code !== shown && allowed(confirmed(), code, COUNTRIES[code])) show(code);
+  if (!allowed(confirmed(), code, COUNTRIES[code])) return;
+  if (from) { from.code = code; ask(); } // the question is open, so its way back leads to the new country
+  else if (root.classList.contains('in') && code !== shown) show(code);
 }
 addEventListener('pageshow', e => { if (e.persisted) sync(); }); // the Back button brings the page back as it was left
 addEventListener('storage', sync);
@@ -117,6 +120,6 @@ else {
   openGate(here, { move: false });
   if (!here) import('./zones.js').then(({ ZONES }) => {
     const code = guessCountry(ZONES, Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.language);
-    if (!pick.value && CODES.includes(code)) { pick.value = code; ask(); }
+    if (!pick.value && CODES.includes(code)) { pick.value = code; if (!pick.hidden) ask(); } // hidden once somebody has said they’re too young
   }).catch(() => {});
 }

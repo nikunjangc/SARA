@@ -4,12 +4,12 @@ import { WATERS, allowed, clock, contactLink, countryName, guessCountry, inSente
 import { ZONES } from '../js/zones.js';
 
 const offer = (seller, to, price, more = {}) => ({ seller, to, price, currency: 'GBP', ...more });
-const A = { id: 'a', abv: 40, offers: [offer('Cheap', ['GB'], 20), offer('Maker', ['GB'], 27, { maker: true }), offer('Far', ['US'], 9, { maybe: ['GB'] })] };
+const A = { id: 'a', abv: 40, offers: [offer('Cheap', ['GB'], 20), offer('Dear', ['GB'], 27), offer('Far', ['US'], 9, { maybe: ['GB'] })] };
 const B = { id: 'b', abv: 28, offers: [offer('Abroad', ['AU'], 30, { maybe: ['JP'] })] };
 const C = { id: 'c', abv: null, offers: [offer('Local', ['US'], 30)] };
 
-test('the maker’s own shop comes first, then the cheapest, and unsure delivery comes last', () => {
-  assert.deepEqual(offersIn(A, 'GB').map(o => [o.seller, o.sure]), [['Maker', true], ['Cheap', true], ['Far', false]]);
+test('the lowest price comes first, and unsure delivery comes last', () => {
+  assert.deepEqual(offersIn(A, 'GB').map(o => [o.seller, o.sure]), [['Cheap', true], ['Dear', true], ['Far', false]]);
   assert.deepEqual(offersIn(A, 'FR'), []);
 });
 test('a country sees what reaches it, what might, and what can’t', () => {

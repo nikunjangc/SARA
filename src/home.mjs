@@ -36,7 +36,7 @@ ${pic('hero-wide', { tall: 'hero-tall', lazy: false, cls: 'aligned', alt: 'Befor
 <div class="open-copy">
 <h1 id="title">Nepal’s own spirit, wherever you’ve landed.</h1>
 <p>Raksi is grain, fire and cold water. In Nepal it’s made at home, mostly by women. Now a few makers bottle it, and we’ll show you which ones reach you.</p>
-<a class="btn" href="#shelf">See raksi for <span data-country="the">your country</span></a>
+<a class="btn" href="#shelf">Find raksi for <span data-country="the">your country</span></a>
 </div>
 </section>
 
@@ -59,7 +59,7 @@ ${pic('far-wide', { tall: 'far-tall', cls: 'aligned', alt: 'Evening in a snowy c
 <p id="land-time"></p>
 <label for="land-country">Country</label>
 <select id="land-country" autocomplete="country"></select>
-<button class="btn">See raksi for <span data-country="the">your country</span></button>
+<button class="btn">Find raksi for <span data-country="the">your country</span></button>
 </form>
 </section>
 
@@ -70,7 +70,7 @@ ${pic('far-wide', { tall: 'far-tall', cls: 'aligned', alt: 'Evening in a snowy c
 
 <section class="stays" aria-labelledby="stays-title">
 <div><h2 id="stays-title">For some raksi, you have to go to the hills</h2>
-<p>In Halesi, in Khotang, the town has put its own label on a three-water millet raksi. Only local homestays may sell it, so nobody can post you a bottle. You go, you stay, and you carry one home.</p></div>
+<p>In Halesi, in Khotang, the town has put its own label on a three-water millet raksi. Only local homestays may sell it, and we found nobody who posts it. So you go, you stay, and you can carry a bottle home.</p></div>
 <div><h2>Already in Kathmandu?</h2>
 <p>Compare what beer, whisky, rum, vodka and wine cost at shops around you, before you walk.</p>
 <a class="btn quiet" href="/kathmandu/">Compare shop prices</a></div>

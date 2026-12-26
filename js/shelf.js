@@ -26,7 +26,7 @@ export const key = `<p class="key">${waters} The marks show which one each bottl
 
 /** A `limit` is where a shop doesn’t deliver, or what we couldn’t find out. A `note` is anything else a buyer needs. */
 export const buy = (r, o, country) => `<a class="btn" href="${esc(o.url)}" rel="noopener">${o.sure ? 'Buy from' : 'Check delivery at'} ${esc(o.seller)}, ${money(o.price, o.currency, country)}</a>
-<p class="fine">${o.sure ? '' : `${esc(o.seller)} lists ${esc(inSentence(country))} among the places it delivers to. Enter your address to see the cost before you pay. Duty and tax can come on top, so <a href="/delivery/">read the rules</a> first. `}${esc([o.limit, o.note, ''].filter(x => x != null).join(' '))}Price seen in ${month(o.seen)}. The shop sets the final one.</p>`;
+<p class="fine">${o.sure ? '' : `${esc(o.seller)} lists ${esc(inSentence(country))} among the places it delivers to. Enter your address there to check, and to see the cost before you pay. Duty and tax can come on top, so <a href="/delivery/">read the rules</a> first. `}${esc([o.limit, o.note, ''].filter(x => x != null).join(' '))}Price seen in ${month(o.seen)}. The shop sets the final one.</p>`;
 
 export const bowl = (r, lazy = true) => `<img src="/img/bowls/${r.bowl}.webp" srcset="/img/bowls/${r.bowl}-s.webp 560w, /img/bowls/${r.bowl}.webp 1000w" sizes="(max-width:760px) 92vw, 42vw" width="1000" height="1000" alt=""${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 
@@ -43,8 +43,15 @@ ${pick?.id === r.id ? `<p class="note" data-off="${pick.off ?? ''}">${pick.say}<
 <p class="from">${esc(r.line)}</p>
 ${strength(r)}
 ${offers.length ? buy(r, offers[0], country) : ''}
+<p class="more"><a href="/raksi/${r.id}/">Who makes it, and where it’s sold</a></p>
 </div>
 </li>`;
+
+/** For a country whose law we haven’t read: the shop that sends spirits to the most places, if it sells one of these raksi. */
+export const elsewhere = (range, name = r => `<a href="/raksi/${r.id}/">${esc(r.name)}</a>`) => {
+  const raksi = range.find(r => r.offers.some(o => o.maybe)), shop = raksi?.offers.find(o => o.maybe);
+  return shop ? `${esc(shop.seller)} sells ${name(raksi)} and sends spirits to many countries, so you can <a href="${esc(shop.url)}" rel="noopener">try your address there</a>.` : '';
+};
 
 /** Raksi that can’t reach this country: a small bowl, its name and where it is sold. */
 export const others = (range, title) => `<div class="others"><h3>${title}</h3><ul style="--n:${range.length}">${range.map(r => `<li><a href="/raksi/${r.id}/">${small(r)}<b>${esc(r.name)}</b> <span>${esc(r.reaches)}</span></a></li>`).join('')}</ul></div>`;

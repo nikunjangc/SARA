@@ -85,7 +85,7 @@ function drawBasket() {
     : link ? `<p><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Order on WhatsApp</a></p>`
     : `<p class="fine">${best.shop.sample ? "This is a sample shop, so you can’t order yet." : 'This shop takes orders in person only.'}</p>`;
   const gap = full.length > 1 ? full.at(-1).total - full[0].total : 0;
-  $('#totals').innerHTML = `<h3>${!full.length ? 'No single shop has everything. Closest match:' : gap ? `Save ${rupees(gap)} by picking the right shop` : 'Your total'}</h3><ul>${line(best, 0)}</ul>${order}<ul>${results.slice(1, 6).map((r, i) => line(r, i + 1)).join('')}</ul>`;
+  $('#totals').innerHTML = `<h3>${!full.length ? 'No single shop has everything. Closest match:' : gap ? `Save ${rupees(gap)} by picking the right shop` : 'Your total'}</h3><ul>${line(best, 0)}</ul>${order}<ul>${results.slice(1).map((r, i) => line(r, i + 1)).join('')}</ul>`;
 }
 
 function setQty(id, step, from) {

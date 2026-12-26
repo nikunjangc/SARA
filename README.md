@@ -40,7 +40,7 @@ Don’t edit the `index.html` files, `js/data.js`, `js/rules.js` or `sitemap.xml
 
 In `data/raksi.json`, find the shop under `offers`, change `price`, and set `seen` to the month you saw it, such as `"2027-01"`. The site always shows that month next to the price.
 
-`to` lists the countries the shop surely delivers to. `maybe` lists the ones it only names in passing, and the button then says “Check delivery at” instead of “Buy from”.
+`to` lists the countries the shop surely delivers to. `maybe` lists the ones it names on a list we couldn’t confirm for this bottle, and the button then says “Check delivery at” instead of “Buy from”. Read the law of a country and add it to `data/rules.json` before you list it. The lowest price is always shown first.
 
 Two more fields are shown next to the button when they are there. `limit` is where the shop doesn’t deliver, or what we couldn’t find out about its delivery. `note` is anything else a buyer needs to know, such as which of four bottles to choose.
 
@@ -62,7 +62,7 @@ Then open http://localhost:8000.
 
 ## Pictures, letters and logo
 
-- `img/story/` and `img/bowls/` were made with an image generator, except the mountains (`img/story/peaks-wide*.webp`), which are [a photograph by Prakash Aryal](https://www.pexels.com/photo/snow-capped-mountain-during-golden-hour-3142916/) from Pexels. The About page says so, and it should keep saying so.
+- `img/story/` and `img/bowls/` were made with an image generator, except the mountains (`img/story/peaks-wide*.webp`), which are [a photograph by Prakash Aryal](https://www.pexels.com/photo/snow-capped-mountain-during-golden-hour-3142916/) from Pexels with a small moon painted out. The About page says so, and it should keep saying so.
 - The drinks on the Kathmandu page are from Pexels: [beer](https://www.pexels.com/photo/17904113/), [whisky](https://www.pexels.com/photo/17533225/), [rum](https://www.pexels.com/photo/17419470/), [vodka](https://www.pexels.com/photo/10482146/), [wine](https://www.pexels.com/photo/40887887/). They are darkened so that they fade into the page. The [Pexels licence](https://www.pexels.com/license/) allows commercial use.
 - Use a maker’s bottle photo only with the maker’s written permission.
 - The letters are Gotu and Mukta by Ek Type, under the SIL Open Font License (`fonts/*-OFL.txt`).

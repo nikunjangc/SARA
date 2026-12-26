@@ -107,7 +107,7 @@ html.in body:not(.home) .top::before{content:"";position:absolute;z-index:-1;ins
 .open-copy p{max-width:33em;color:var(--soft)}
 @media(max-aspect-ratio:9/10){
   .open{--s:.89534;--ar:.66667;--px:83.984%;--py:19.618%;--pw:11.198%;--pour:url(/img/story/hero-tall-stream.webp)}
-  .open::before{content:"";position:absolute;z-index:2;inset:34svh 0 auto;height:66svh;background:linear-gradient(transparent,rgb(7 11 18/.72) 45%);-webkit-mask:linear-gradient(90deg,#000 70%,transparent 82%);mask:linear-gradient(90deg,#000 70%,transparent 82%)}
+  .open::before{content:"";position:absolute;z-index:2;inset:34svh 0 0;background:linear-gradient(transparent,rgb(7 11 18/.72) 30svh);-webkit-mask:linear-gradient(90deg,#000 70%,transparent 82%);mask:linear-gradient(90deg,#000 70%,transparent 82%)}
   .open-copy{width:calc(var(--line) - var(--edge) - 24px);padding:90px 0 5svh;gap:1em}
 }
 @media(max-height:520px){.open-copy{padding:78px 0 18px;gap:.9em}}
@@ -142,6 +142,7 @@ html.in body:not(.home) .top::before{content:"";position:absolute;z-index:-1;ins
 .said>*+*{margin-top:14px}
 .tell .said{margin-top:calc(var(--word)*-.1);max-width:27em}
 .gloss{font:400 1.45em/1.2 Gotu,serif}
+.head .gloss{font-size:1.2em;color:var(--soft);margin-bottom:1.3em} /* it belongs to the word above it, not to the heading */
 .waters{margin-top:22px}
 .waters .row{flex-wrap:wrap-reverse} /* so the main button stays under the thumb when a second one appears */
 .count{min-height:3.1em;font-weight:600;margin-bottom:14px}
@@ -207,8 +208,10 @@ html.in body:not(.home) .top::before{content:"";position:absolute;z-index:-1;ins
 .raksi h3{font-size:clamp(30px,3.2vw,60px)}
 .raksi h3 a{text-decoration:none}.raksi h3 a:hover{text-decoration:underline}
 .raksi h3 a::after{content:"";position:absolute;inset:0;width:calc(var(--line) + 14vw)}
-.raksi .btn,.raksi .fine{position:relative;z-index:1}
+.raksi .btn,.raksi .fine,.raksi .more{position:relative;z-index:1}
+.btn [data-country]{display:inline-block} /* “the United States” stays in one piece when the button wraps */
 .raksi .btn{margin-top:22px}
+.raksi .more{margin-top:14px}
 .strength{display:flex;align-items:center;gap:14px}
 .strength span{text-wrap:balance}
 .marks{flex:none;fill:none;stroke:var(--mist);stroke-width:3.4;stroke-linecap:round}
@@ -228,7 +231,7 @@ html.in body:not(.home) .top::before{content:"";position:absolute;z-index:-1;ins
   .raksi{display:block;min-height:0;padding:calc(92vw + 8px) 0 56px}
   .bowl{top:0;width:92vw;transform:translate(-50%,0)}
   .raksi .said{width:auto}
-  .raksi h3 a::after{width:100%}
+  .raksi h3 a::after{width:100%;top:calc(-84vw - 8px)} /* the bowl above the words opens the raksi’s page too */
   .others ul{grid-template-columns:1fr 1fr;gap:28px 18px}
 }
 
