@@ -42,6 +42,8 @@ ${index ? `<link rel="canonical" href="${SITE}${path}">` : '<meta name="robots" 
 <link rel="preload" href="/fonts/gotu.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<link rel="modulepreload" href="/js/store.js">
+<link rel="modulepreload" href="/js/data.js">
 <script>try{var s=localStorage;if(s['lr-country']&&(s['lr-age']||s['lr-legal']))document.documentElement.className='in'}catch(e){}</script>
 ${extra}${facts ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...facts }).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`;
 
@@ -89,7 +91,7 @@ const gate = `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-l
 <p id="gate-say">Raksi is alcohol, and the age for it changes from country to country.</p></div>
 <label for="gate-country" id="gate-label">Where are you?</label>
 <select id="gate-country" autocomplete="country" aria-describedby="gate-say"></select>
-<div class="row"><button class="btn" id="gate-yes">I’m old enough</button><button class="btn quiet" type="button" id="gate-no">I’m not</button></div>
+<div class="row"><button class="btn" id="gate-yes" disabled>I’m old enough</button><button class="btn quiet" type="button" id="gate-no">I’m not</button></div>
 <p class="fine">Your answer stays on this device.</p>
 </form>
 </div>`;

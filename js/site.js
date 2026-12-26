@@ -37,7 +37,7 @@ function ask() {
   put(title, from ? 'Where should it land?' : words.title);
   put(say, from ? 'The age for alcohol changes from country to country, so we ask again when it’s higher.' : words.say);
   label.textContent = from ? 'Country' : words.label;
-  pick.hidden = label.hidden = no.hidden = yes.hidden = false;
+  pick.hidden = label.hidden = no.hidden = yes.hidden = yes.disabled = false; // the page is built with it off, until there is a list to choose from
   no.textContent = from ? `Back to ${inSentence(from.code)}` : 'I’m not'; no.onclick = from ? () => enter(from.code) : tooYoung;
   yes.textContent = from && allowed(confirmed(), code, rule) ? `Show raksi for ${inSentence(code)}` : rule?.age ? `I’m ${rule.age} or older` : code ? `I’m old enough to buy alcohol ${from ? 'there' : 'here'}` : words.yes;
   if (rule?.closed) {

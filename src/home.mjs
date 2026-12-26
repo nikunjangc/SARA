@@ -25,8 +25,8 @@ const chapters = [
 <dl class="clocks" id="clocks"></dl>` },
 ];
 
-/** Where the story is a plain page from the start: short windows, and less motion. js/story.js reads it from the page. */
-const PLAIN = '(max-height:520px),(min-aspect-ratio:9/10) and (max-height:600px),(prefers-reduced-motion:reduce)';
+/** Where the story is a plain page from the start: very short windows, and less motion. js/story.js reads it from the page. */
+const PLAIN = '(max-height:520px),(prefers-reduced-motion:reduce)';
 
 export const home = range => `
 <section class="open" id="open" aria-labelledby="title">

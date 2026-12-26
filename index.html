@@ -20,6 +20,8 @@
 <link rel="preload" href="/fonts/gotu.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<link rel="modulepreload" href="/js/store.js">
+<link rel="modulepreload" href="/js/data.js">
 <script>try{var s=localStorage;if(s['lr-country']&&(s['lr-age']||s['lr-legal']))document.documentElement.className='in'}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LocalRaksi","url":"https://www.localraksi.com/"},{"@type":"Organization","name":"LocalRaksi","url":"https://www.localraksi.com/","logo":"https://www.localraksi.com/img/icon-180.png"}]}</script>
 </head>
@@ -51,7 +53,7 @@
 </div>
 </section>
 
-<section class="story" id="story" aria-label="How raksi is made" data-plain="(max-height:520px),(min-aspect-ratio:9/10) and (max-height:600px),(prefers-reduced-motion:reduce)">
+<section class="story" id="story" aria-label="How raksi is made" data-plain="(max-height:520px),(prefers-reduced-motion:reduce)">
 <script>{const s=document.getElementById('story');if(matchMedia(s.dataset.plain).matches)s.classList.add('flat')}</script>
 <div class="stage">
 <div class="pour" aria-hidden="true"><i></i></div>
@@ -126,7 +128,7 @@
 <p id="gate-say">Raksi is alcohol, and the age for it changes from country to country.</p></div>
 <label for="gate-country" id="gate-label">Where are you?</label>
 <select id="gate-country" autocomplete="country" aria-describedby="gate-say"></select>
-<div class="row"><button class="btn" id="gate-yes">I’m old enough</button><button class="btn quiet" type="button" id="gate-no">I’m not</button></div>
+<div class="row"><button class="btn" id="gate-yes" disabled>I’m old enough</button><button class="btn quiet" type="button" id="gate-no">I’m not</button></div>
 <p class="fine">Your answer stays on this device.</p>
 </form>
 </div>

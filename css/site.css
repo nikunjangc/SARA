@@ -19,10 +19,11 @@
 }
 @media(max-aspect-ratio:9/10){:root{--line:85vw;--bar:13svh;--word:min(38vw,20svh,230px)}}
 @media(max-width:760px){:root{--edge:22px}}
+@media(min-aspect-ratio:9/10) and (max-height:620px){:root{--bar:17svh;--word:min(21vw,30svh)}}
 @media(max-height:520px){:root{--bar:84px;--word:120px}}
 
 *{box-sizing:border-box;margin:0}
-html{background:var(--night);color:var(--raksi);font:400 clamp(18px,1.32vw,25px)/1.55 Mukta,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+html{background:var(--night);color:var(--raksi);font:400 clamp(18px,min(1.32vw,2.9svh),25px)/1.55 Mukta,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 @media(max-height:520px),(max-aspect-ratio:9/10) and (max-height:620px){html{font-size:16px}}
 body{overflow-x:clip}
 html:not(.in){overflow:hidden}
@@ -158,6 +159,7 @@ html.in body:not(.home) .top::before{content:"";position:absolute;z-index:-1;ins
   [data-for=still]{--still:min(115vw,54svh);--at:66vw;--fall:9.5svh}
   [data-for=still] h2{width:calc(66vw - var(--edge))}
 }
+@media(min-aspect-ratio:9/10) and (min-height:521px) and (max-height:620px){[data-for=peaks] img{height:156%;top:-56%}} /* the words lie on the dark hillside */
 @media(max-aspect-ratio:9/10) and (max-height:620px){
   .world::after{background:linear-gradient(0deg,rgb(8 12 20/.94) 8%,rgb(8 12 20/.8) 50%,transparent 86%),linear-gradient(rgb(8 12 20/.5),transparent 30%)}
   [data-for=peaks] .world::after{background:linear-gradient(0deg,var(--night),rgb(8 12 24/.88) 30%,rgb(8 12 24/.72) 58%,transparent 76%),linear-gradient(rgb(24 20 66/.44),transparent 40%)}

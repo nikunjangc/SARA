@@ -80,7 +80,8 @@ html{scroll-padding-bottom:110px}.has-bar footer{padding-bottom:124px} /* nothin
 .close:hover{background:rgb(169 189 211/.18)}
 
 @media(max-width:1000px){.kind{grid-template-columns:26vw 1fr;gap:4vw}.drink{grid-template-columns:1fr auto 134px;gap:14px}}
-@media(max-width:1080px){.basket{grid-template-columns:1fr;gap:48px}}
+@media(max-width:900px){.basket{grid-template-columns:1fr;gap:48px}#map svg{max-width:620px}}
+@media(min-width:901px) and (max-width:1280px){#map .pin text{font-size:24px}#map .cap{font-size:19px}} /* the map is small here, so its names are drawn larger */
 @media(max-width:760px){
   .tools>label{flex:1 1 100%}.tools select{max-width:none}
   .types{gap:2px 22px}
@@ -95,5 +96,5 @@ html{scroll-padding-bottom:110px}.has-bar footer{padding-bottom:124px} /* nothin
 @media(forced-colors:active){
   .bar{clip-path:none;border:2px solid LinkText}.qty button{border:2px solid ButtonText}
   #map .dot{fill:Canvas;stroke:CanvasText}#map [aria-checked=true] .dot{fill:Highlight;stroke:Highlight}
-  #map text{fill:CanvasText}#map .pin text{stroke:Canvas}
+  #map .cap{fill:CanvasText}#map .pin text{fill:CanvasText;stroke:Canvas}
 }

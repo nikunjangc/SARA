@@ -34,10 +34,10 @@ const small = r => `<img src="/img/bowls/${r.bowl}-s.webp" width="560" height="5
 
 /**
  * One raksi on the shelf. `pick` marks the one nearest to what somebody chose at the still.
- * Without a country it is the copy inside the page, which js/shop.js soon draws again, so it gets the small picture.
+ * Without a country it is the copy inside the page. js/shop.js draws that again at once, so it doesn’t ask for a picture.
  */
 export const row = ({ raksi: r, offers }, country, pick) => `<li class="raksi" id="r-${r.id}">
-<div class="bowl" style="view-transition-name:bowl-${r.id}">${country ? bowl(r) : small(r)}</div>
+<div class="bowl" style="view-transition-name:bowl-${r.id}">${country ? bowl(r) : ''}</div>
 <div class="said">
 ${pick?.id === r.id ? `<p class="note" data-off="${pick.off ?? ''}">${pick.say}</p>` : ''}<h3><a href="/raksi/${r.id}/">${esc(r.name)}</a></h3>
 <p class="from">${esc(r.line)}</p>

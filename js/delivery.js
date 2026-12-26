@@ -3,7 +3,7 @@ import { CONTACT, COUNTRIES, RANGE } from './data.js';
 import { RULES } from './rules.js';
 import { sources } from './shelf.js';
 import { contactLink, inSentence, inWords, reach } from './store.js';
-import { fillCountries, onCountry, setCountry } from './site.js';
+import { country, fillCountries, onCountry, setCountry } from './site.js';
 
 const pick = document.querySelector('#rule-country'), title = document.querySelector('#answer-title'), answer = document.querySelector('#answer');
 const cap = s => s[0].toUpperCase() + s.slice(1), join = (names, word) => names.join(', ').replace(/, ([^,]+)$/, ` ${word} $1`);
@@ -39,6 +39,15 @@ ${ask ? `<p><a class="btn quiet" href="${ask}">Ask us about raksi in ${where}</a
 onCountry(show);
 // Somebody may be asking for a friend, so a country with a higher age or a ban still gets its answer here.
 pick.addEventListener('change', () => { if (pick.value && !setCountry(pick.value, false)) show(pick.value); });
+// The raksi’s own page has to be about that country too, so its higher age is asked before the link opens.
+answer.addEventListener('click', e => {
+  const link = e.target.closest('li a');
+  if (!link || pick.value === country() || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const go = () => location.assign(link.href);
+  if (setCountry(pick.value, true, go)) go();
+});
 // All the rules are ten screens long on a phone, so they start folded there. A wide window has no button to open them.
-const narrow = matchMedia('(max-width:900px)'), fold = () => { document.querySelector('#all-rules').open = !narrow.matches; };
-fold(); narrow.addEventListener('change', fold);
+const all = document.querySelector('#all-rules'), narrow = matchMedia('(max-width:900px)');
+all.open = !narrow.matches;
+narrow.addEventListener('change', () => { if (!narrow.matches) all.open = true; }); // turning a tablet back doesn’t fold them under a reader
