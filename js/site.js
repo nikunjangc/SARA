@@ -12,6 +12,7 @@ export const saved = {
 const sorted = CODES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], 'en'));
 export function fillCountries(select, value) {
   if (!select.options.length) select.innerHTML = '<option value="">Choose a country</option>' + sorted.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
+  select.options[0].hidden = select.options[0].disabled = Boolean(value); // “Choose a country” is no answer once there is one
   select.value = value ?? '';
 }
 
