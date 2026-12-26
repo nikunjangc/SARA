@@ -19,7 +19,7 @@ const PHOTOS = {
 const load = f => fetch(`/data/${f}.json`).then(r => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); });
 let config, places, drinks, shops, near = [];
 
-const state = { place: kept('spot', 'thamel'), type: 'all', find: '', sort: 'shelf', basket: kept('basket', {}) };
+const state = { place: kept('spot', 'thamel'), type: 'all', basket: kept('basket', {}) };
 const place = () => places.find(p => p.id === state.place);
 const drink = id => drinks.find(d => d.id === id);
 const count = () => Object.values(state.basket).reduce((a, b) => a + b, 0);
@@ -35,14 +35,15 @@ const qty = id => {
 };
 
 function drawShelf() {
-  const words = state.find.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!drinks) return; // somebody typed before the prices arrived. The list is drawn when they do
+  const sort = $('#sort').value, words = $('#find').value.toLowerCase().split(/\s+/).filter(Boolean);
   const list = drinks
     .filter(d => state.type === 'all' || d.type === state.type)
     .filter(d => words.every(w => `${d.name} ${d.type} ${d.size}`.toLowerCase().includes(w)))
     .map(d => { const offers = offersFor(d.id, near); return { d, offers, saving: offers.length ? offers.at(-1).price - offers[0].price : 0 }; });
   const stocked = list.filter(x => x.offers.length);
-  if (state.sort === 'price') stocked.sort((a, b) => a.offers[0].price - b.offers[0].price);
-  if (state.sort === 'saving') stocked.sort((a, b) => b.saving - a.saving);
+  if (sort === 'price') stocked.sort((a, b) => a.offers[0].price - b.offers[0].price);
+  if (sort === 'saving') stocked.sort((a, b) => b.saving - a.saving);
   $('#drinks').innerHTML = Object.entries(TYPES).map(([type, name]) => {
     const rows = stocked.filter(x => x.d.type === type);
     return !rows.length ? '' : `<section class="kind" aria-labelledby="t-${type}">
@@ -157,9 +158,10 @@ $('#map').addEventListener('keydown', e => {
   setPlace(places[(i + step + places.length) % places.length].id);
   $('#map [aria-checked=true]').focus();
 });
-$('#find').addEventListener('input', e => { state.find = e.target.value; drawShelf(); });
-$('#sort').addEventListener('change', e => { state.sort = e.target.value; drawShelf(); });
+$('#find').addEventListener('input', drawShelf);
+$('#sort').addEventListener('change', drawShelf);
 $('#spot').addEventListener('change', e => setPlace(e.target.value));
+addEventListener('pageshow', () => { $('#spot').value = state.place; drawShelf(); }); // after the Back button
 $('#join').addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);

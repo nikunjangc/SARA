@@ -108,7 +108,9 @@ function sync() {
   if (from) { from.code = code; ask(); } // the question is open, so its way back leads to the new country
   else if (root.classList.contains('in') && code !== shown) show(code);
 }
-addEventListener('pageshow', e => { if (e.persisted) sync(); }); // the Back button brings the page back as it was left
+// The Back button brings a page back as it was left, or loads it again. Then the browser puts the lists and boxes back and
+// tells nobody, so each script that reads one looks at it again on `pageshow`.
+addEventListener('pageshow', e => { if (e.persisted) sync(); else if (!root.classList.contains('in') && !pick.hidden) ask(); });
 addEventListener('storage', sync);
 
 const menu = $('#menu');

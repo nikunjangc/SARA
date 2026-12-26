@@ -105,7 +105,9 @@ tell(); setInterval(tell, 20000);
 const land = $('#land-form'), landPick = $('#land-country');
 onCountry(code => { fillCountries(landPick, code); });
 // The list never asks for an age by itself: arrow keys run through it. The button does that.
-landPick.addEventListener('change', () => { if (landPick.value && !setCountry(landPick.value, false)) $('[data-country]', land).textContent = inSentence(landPick.value); });
+const name = () => { if (landPick.value) $('[data-country]', land).textContent = inSentence(landPick.value); };
+landPick.addEventListener('change', () => { if (landPick.value && !setCountry(landPick.value, false)) name(); });
+addEventListener('pageshow', name); // after the Back button
 const toShelf = () => { $('#shelf').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); $('#shelf-title').focus({ preventScroll: true }); };
 land.addEventListener('submit', e => {
   e.preventDefault();

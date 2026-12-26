@@ -24,8 +24,9 @@ function headline(code, where, { sure, maybe }) {
   return maybe.length ? `Perhaps. ${maybe[0].offers[0].seller} says it delivers to ${where}` : `We haven’t found a shop that can send raksi to ${where}`;
 }
 
+let drawn; // the country the answer is about
 function show(code) {
-  fillCountries(pick, code);
+  drawn = code; fillCountries(pick, code);
   const rule = RULES.find(r => r.code === code), found = reach(RANGE, code), { sure, maybe } = found, where = inSentence(code);
   const closed = COUNTRIES[code]?.closed, ask = !closed && !sure.length && contactLink(CONTACT, `Hello LocalRaksi, I’d like to buy raksi in ${where}. Can you help?`);
   title.textContent = headline(code, where, found);
@@ -38,6 +39,7 @@ ${rule ? `<p class="fine">Read it at the source: ${sources(rule.sources)}.</p>` 
 ${ask ? `<p><a class="btn quiet" href="${ask}">Ask us about raksi in ${where}</a></p>` : ''}`;
 }
 onCountry(show);
+addEventListener('pageshow', () => { if (pick.value && pick.value !== drawn) show(pick.value); }); // after the Back button
 // Somebody may be asking for a friend, so a country with a higher age or a ban still gets its answer here.
 pick.addEventListener('change', () => { if (pick.value && !setCountry(pick.value, false)) show(pick.value); });
 // The raksi’s own page has to be about that country too, so its higher age is asked before the link opens.
