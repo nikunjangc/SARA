@@ -50,7 +50,7 @@ ${offers.length ? buy(r, offers[0], country) : ''}
 /** For a country whose law we haven’t read: the shop that sends spirits to the most places, if it sells one of these raksi. */
 export const elsewhere = (range, name = r => `<a href="/raksi/${r.id}/">${esc(r.name)}</a>`) => {
   const raksi = range.find(r => r.offers.some(o => o.maybe)), shop = raksi?.offers.find(o => o.maybe);
-  return shop ? `${esc(shop.seller)} sells ${name(raksi)} and sends spirits to many countries, so you can <a href="${esc(shop.url)}" rel="noopener">try your address there</a>.` : '';
+  return shop ? `${esc(shop.seller)} sells ${name(raksi)} and says it sends spirits to many countries, so you can <a href="${esc(shop.url)}" rel="noopener">try your address there</a>.` : '';
 };
 
 /** Raksi that can’t reach this country: a small bowl, its name and where it is sold. */

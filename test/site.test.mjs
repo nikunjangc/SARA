@@ -49,6 +49,7 @@ test('each raksi has what its page needs, and real countries, prices and dates',
       assert.ok(o.price > 0 && /^[A-Z]{3}$/.test(o.currency) && /^20\d\d-(0[1-9]|1[0-2])$/.test(o.seen) && o.url.startsWith('https://'), `${r.id}: ${o.seller}`);
       for (const c of [...o.to, ...(o.maybe ?? [])]) assert.ok(CODES.includes(c) && rules.some(x => x.code === c), `${r.id}: read the law in ${c} first`);
       assert.ok(!o.maybe?.some(c => o.to.includes(c)), `${r.id}: ${o.seller} is both sure and unsure`);
+      for (const c of o.maybe ?? []) assert.match(rules.find(x => x.code === c).abroad, /^(Allowed|We found no ban)/, `${c}: say first whether a bottle may be ordered from abroad`);
     }
   }
 });

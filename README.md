@@ -42,7 +42,7 @@ In `data/raksi.json`, find the shop under `offers`, change `price`, and set `see
 
 `to` lists the countries the shop surely delivers to. `maybe` lists the ones it names on a list we couldn’t confirm for this bottle, and the button then says “Check delivery at” instead of “Buy from”. Read the law of a country and add it to `data/rules.json` before you list it. The lowest price is always shown first.
 
-Two more fields are shown next to the button when they are there. `limit` is where the shop doesn’t deliver, or what we couldn’t find out about its delivery. `note` is anything else a buyer needs to know, such as which of four bottles to choose.
+Two more fields are shown next to the button when they are there. `limit` is where the shop doesn’t deliver, or what we couldn’t find out, such as whether it’s in stock. It’s shown on the delivery page too. `note` is anything else a buyer needs to know, such as which of four bottles to choose.
 
 ### Add or remove a raksi
 

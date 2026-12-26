@@ -62,7 +62,7 @@
   "story": "Manoj Shrestha grew up in a Newar family in Nepal and learned to make chhaang and raksi from his grandparents. He wrote the recipe, and it’s now distilled and bottled in Australia.",
   "offers": [
    {"seller": "Booze Express", "url": "https://boozeexpress.com.au/collections/chhaangster-raksi-collection", "to": ["AU"], "price": 77.99, "currency": "AUD", "seen": "2026-12",
-    "note": "The link opens all four Chhaangster bottles, so choose Himalayan Reserve. This is a sale price, and the usual one is A$84."}
+    "note": "The link opens all four Chhaangster bottles, so choose Himalayan Reserve. This is a sale price, and the usual one is $84."}
   ],
   "sources": ["https://chhaangster.com/about/", "https://www.chhaangster.com/where-to-buy-chhaangster-raksi/"]
  },
@@ -99,7 +99,7 @@
   "story": "Ayla, or aaila, belongs to the Newar people, who pour it at feasts and offer it to their gods. This one is distilled and bottled in Birgunj, in the south of Nepal. Of the raksi on this site it’s the only one made in Nepal, and we found it only in shops there.",
   "offers": [
    {"seller": "Liquors Nepal", "url": "https://liquorsnepal.com/index.php/product/himalayan-aila-750ml/", "to": ["NP"], "price": 2000, "currency": "NPR", "seen": "2026-12",
-    "note": "The shop says it delivers throughout Nepal. We couldn’t tell whether this one is in stock, so ask before you pay."}
+    "limit": "We couldn’t tell whether it’s in stock, so ask before you pay.", "note": "The shop says it delivers throughout Nepal."}
   ],
   "sources": ["https://himalayandistillery.com/brands/himalayan-aaila/", "https://himalayandistillery.com/our-unit/"]
  }

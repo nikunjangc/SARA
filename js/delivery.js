@@ -30,7 +30,7 @@ function show(code) {
   const closed = COUNTRIES[code]?.closed, ask = !closed && !sure.length && contactLink(CONTACT, `Hello LocalRaksi, I’d like to buy raksi in ${where}. Can you help?`);
   title.textContent = headline(code, where, found);
   answer.innerHTML = `${sure.length ? lines(sure) : ''}
-${maybe.length ? `${lines(maybe)}<p>Enter your address there to check, and to see the cost before you pay.</p>` : ''}
+${maybe.length ? `${sure.length ? `<p>${cap(inWords(maybe.length))} more might reach ${where}:</p>` : ''}${lines(maybe)}<p>Enter your address there to check, and to see the cost before you pay.</p>` : ''}
 ${rule || closed || sure.length || maybe.length ? '' : `<p>${elsewhere(RANGE)}</p>`}
 <dl>${rule ? `<div><dt>Age for spirits</dt><dd>${rule.ageText}</dd></div><div><dt>Delivery from a shop there</dt><dd>${rule.home}</dd></div><div><dt>Ordered from abroad</dt><dd>${rule.abroad}</dd></div>`
     : `<div><dt>The rules</dt><dd>${closed ? `Selling alcohol is banned or tightly limited in ${where}. Please don’t order raksi there, or send it to anyone there.` : `We haven’t checked the rules for ${where} yet. Ask its customs office before you order from abroad, and buy only from a licensed seller.`}</dd></div>`}</dl>
@@ -42,8 +42,8 @@ onCountry(show);
 pick.addEventListener('change', () => { if (pick.value && !setCountry(pick.value, false)) show(pick.value); });
 // The raksi’s own page has to be about that country too, so its higher age is asked before the link opens.
 answer.addEventListener('click', e => {
-  const link = e.target.closest('li a');
-  if (!link || pick.value === country() || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const link = e.target.closest('a');
+  if (link?.origin !== location.origin || pick.value === country() || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   const go = () => location.assign(link.href);
   if (setCountry(pick.value, true, go)) go();

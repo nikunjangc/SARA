@@ -65,9 +65,9 @@ function enter(code, { first, back } = {}) {
   site.inert = false;
   if (!back || code !== shown) show(code); // backing out draws nothing again: the page and the button pressed stay as they were
   if (from) { // back to the same place on the page, with the keyboard where it was
-    const { code: old, y, at, then } = from; from = null;
+    const { y, at, then } = from; from = null;
     scrollTo({ top: y, behavior: 'instant' });
-    if (then && code !== old) return then();
+    if (then && !back) return then();
     if (at?.isConnected && at !== document.body) return at.focus({ preventScroll: true });
     const shelf = $('.shelf'); // the button was in the shelf, and the shelf has been drawn again
     if (shelf && at !== document.body) { shelf.scrollIntoView({ behavior: 'instant' }); $('h2', shelf).focus({ preventScroll: true }); } else site.focus({ preventScroll: true });

@@ -201,7 +201,7 @@ html.in body:not(.home) .top::before{content:"";position:absolute;z-index:-1;ins
 .shelf>h2{max-width:11em}
 .shelf ul{list-style:none;padding:0}
 .key{max-width:33em;margin-top:18px;color:var(--soft)}
-.raksi{position:relative;display:flex;align-items:center;min-height:max(600px,min(42vw,820px))}
+.raksi{position:relative;display:flex;align-items:center;min-height:max(600px,min(42vw,820px));padding:26px 0}
 .bowl{position:absolute;left:calc(var(--line) - var(--edge));top:50%;width:min(42vw,820px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0}
 .bowl img{width:100%;height:100%;-webkit-mask:radial-gradient(closest-side,#000 76%,transparent);mask:radial-gradient(closest-side,#000 76%,transparent)}
 .raksi .said{position:relative;z-index:1;width:min(40vw,30em)}
