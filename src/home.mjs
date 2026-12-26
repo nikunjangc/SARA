@@ -1,7 +1,9 @@
 import { word } from './layout.mjs';
 
+// the small and the large file of each wide picture, in pixels
+const WIDE = { 'hero-wide': [1440, 2560], 'far-wide': [1440, 2560], 'millet-wide': [1300, 2400], 'ferment-wide': [1300, 2400], 'peaks-wide': [1300, 2400] };
 const pic = (name, { tall, alt = '', lazy = true, cls = '' }) => `<picture>
-${tall ? `<source media="(max-aspect-ratio:9/10)" srcset="/img/story/${tall}-s.webp 820w, /img/story/${tall}.webp 1300w" sizes="max(145vw,67svh)">` : ''}<img${cls ? ` class="${cls}"` : ''} src="/img/story/${name}.webp" srcset="/img/story/${name}-s.webp 1440w, /img/story/${name}.webp 2560w" sizes="115vw" alt="${alt}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">
+${tall ? `<source media="(max-aspect-ratio:9/10)" srcset="/img/story/${tall}-s.webp 820w, /img/story/${tall}.webp 1300w" sizes="max(145vw,67svh)">` : ''}<img${cls ? ` class="${cls}"` : ''} src="/img/story/${name}.webp" srcset="/img/story/${name}-s.webp ${WIDE[name][0]}w, /img/story/${name}.webp ${WIDE[name][1]}w" sizes="115vw" alt="${alt}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">
 </picture>`;
 
 // The splash sits beside the picture, so that it can fall in front of it.
@@ -10,15 +12,15 @@ const still = `<img src="/img/story/still-tall.webp" srcset="/img/story/still-ta
 
 const chapters = [
   { key: 'kodo', world: 'millet', picture: pic('millet-wide', {}), gloss: 'kodo, finger millet',
-    text: `<p>Raksi can start from rice, barley or maize. But ask in the hills which grain makes the best, and most people will say kodo, a small red millet that ripens on the terraces in autumn.</p>` },
+    text: `<p>Raksi can start from rice, barley or maize. But many people will tell you the best begins with kodo, a millet cut on the hill terraces in late autumn.</p>` },
   { key: 'marcha', world: 'ferment', picture: pic('ferment-wide', {}), gloss: 'marcha, the starter',
-    text: `<p>Pounded rice and wild herbs, pressed into cakes and dried. Which herbs? Marcha makers prefer not to say. A little is crumbled over cooked millet, the jar is covered, and everyone waits. It can take days, or weeks.</p>` },
+    text: `<p>Pounded rice and wild plants, pressed into cakes and dried. Which plants? A 2001 survey in eastern Nepal counted 42, and many village makers keep their own mix secret. A little is crumbled over cooked millet, the jar is covered, and everyone waits. It can take days, or weeks.</p>` },
   { key: 'pani', world: 'still', picture: still, gloss: 'pani, water',
-    text: `<p>Three pots stand over one fire, sealed with wet cloth. Steam climbs, meets a basin of cold water, and falls back as raksi. When the water turns warm, it is changed. That change is how raksi is measured.</p>
-<div class="waters" id="waters"><p class="count" id="count" aria-live="polite">Try it. Where would you stop?</p>
+    text: `<p>Three pots stand over one fire, sealed with wet cloth. Steam climbs, meets a bowl of cold water, and falls back as raksi. When the water turns warm it is changed, and raksi is named for how many waters it took.</p>
+<div class="waters" id="waters"><p class="count" id="count" aria-live="polite">Keep count in ash, the way one Rai woman in Khotang did. Where would you stop?</p>
 <div class="row"><button class="btn" type="button" id="pour">Pour the first water</button><button class="btn quiet" type="button" id="stop" hidden>Stop here</button></div></div>` },
-  { key: 'pardesh', world: 'peaks', picture: pic('peaks-wide', {}), gloss: 'pardesh, far from home',
-    text: `<p>More than two million Nepalis live in other countries. Some of them missed raksi enough to make it. Here is where it’s bottled now, and what time it is there.</p>
+  { key: 'pardesh', world: 'peaks', picture: pic('peaks-wide', {}), gloss: 'pardesh, a foreign land',
+    text: `<p>More than two million Nepalis live in other countries, and raksi has followed them. Here is where some of its makers are now, and what time it is there.</p>
 <dl class="clocks" id="clocks"></dl>` },
 ];
 
@@ -28,7 +30,7 @@ ${pic('hero-wide', { tall: 'hero-tall', lazy: false, cls: 'aligned', alt: 'Befor
 <div class="aligned pouring" aria-hidden="true"><i></i></div>
 <div class="open-copy">
 <h1 id="title">Nepal’s own spirit, wherever you’ve landed.</h1>
-<p>Raksi is millet, fire and cold water. Families in the hills have made it for generations. Now a few makers bottle it, and we’ll show you which ones reach you.</p>
+<p>Raksi is millet, fire and cold water. In Nepal it’s made at home, mostly by women. Now a few makers bottle it, and we’ll show you which ones reach you.</p>
 <a class="btn" href="#shelf">See raksi for <span data-country="the">your country</span></a>
 </div>
 </section>
@@ -60,8 +62,8 @@ ${pic('far-wide', { tall: 'far-tall', cls: 'aligned', alt: 'Evening in a snowy c
 </section>
 
 <section class="stays" aria-labelledby="stays-title">
-<div><h2 id="stays-title">Some raksi never leaves the hill</h2>
-<p>In Halesi, in the hills of Khotang, the town bottles a three-water millet raksi of its own. You can’t order it. You stay at a village homestay, and they pour it for you.</p></div>
+<div><h2 id="stays-title">For some raksi, you have to go to the hills</h2>
+<p>In Halesi, in Khotang, the town has put its own label on a three-water millet raksi. Only local homestays may sell it, so nobody can post you a bottle. You go, you stay, and you carry one home.</p></div>
 <div><h2>Already in Kathmandu?</h2>
 <p>Compare what beer, whisky, rum, vodka and wine cost at shops around you, before you walk.</p>
 <a class="btn quiet" href="/kathmandu/">Compare shop prices</a></div>

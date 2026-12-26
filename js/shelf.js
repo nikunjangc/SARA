@@ -3,6 +3,16 @@ import { money, month, watersFor, inWords, inSentence } from './store.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+/** Links named by the site they lead to: "gov.uk, royalmail.com, gov.uk (2)". */
+export const sources = urls => {
+  const n = {};
+  return urls.map(u => {
+    const host = new URL(u).hostname.replace(/^www\./, '');
+    n[host] = (n[host] ?? 0) + 1;
+    return `<a href="${esc(u)}" rel="noopener">${esc(host)}${n[host] > 1 ? ` (${n[host]})` : ''}</a>`;
+  }).join(', ');
+};
+
 /** Ash lines: one for each water, the way they are drawn on the pot. */
 export const ash = n => `<svg class="marks" viewBox="0 0 ${n * 11 + 3} 30" width="${n * 11 + 3}" height="30" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<path d="M${5 + i * 11 + (i * 7 % 3) - 1} ${3 + (i * 5 % 4)}L${4 + i * 11 + (i * 3 % 4) - 1} ${27 - (i * 3 % 3)}"/>`).join('')}</svg>`;
 

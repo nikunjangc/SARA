@@ -20,39 +20,41 @@ export function reach(range, country) {
 }
 
 /**
- * Raksi is graded by how often the cold water on top of the still was changed.
- * Strength is printed for three, five and eight waters only: those are the figures
- * in the Government of Nepal booklet cited on /about/. `abv` for the other steps
- * just picks the nearest bottle.
+ * Raksi is graded by how often the cold water on top of the still was changed, and fewer waters mean
+ * stronger raksi. Sources give a strength for three, five and eight waters only (see /about/), so those
+ * are the ones a bottle is compared with. `abv` for the other steps just picks the nearest bottle.
  */
 export const WATERS = [
-  { n: 1, ne: 'एक पाने', name: 'ek pane', abv: 52, say: 'The first water. This is the strongest raksi, and there is very little of it.' },
-  { n: 2, ne: 'दुई पाने', name: 'dui pane', abv: 46, say: 'Two waters. Still fierce.' },
-  { n: 3, ne: 'तीन पाने', name: 'tin pane', abv: 40, say: 'Three waters, about 40%. This is strong raksi.' },
-  { n: 4, ne: 'चार पाने', name: 'char pane', abv: 34, say: 'Four waters. More to share now, and gentler.' },
-  { n: 5, ne: 'पाँच पाने', name: 'panch pane', abv: 28.5, say: 'Five waters, about 28%. This is everyday raksi.' },
-  { n: 6, ne: 'छ पाने', name: 'chha pane', abv: 24, say: 'Six waters. Each change makes more raksi, and weaker.' },
-  { n: 7, ne: 'सात पाने', name: 'sat pane', abv: 21, say: 'Seven waters. The pot is nearly done.' },
-  { n: 8, ne: 'आठ पाने', name: 'ath pane', abv: 18.5, say: 'Eight waters, 17 to 20%. There is almost nothing left to take.' },
+  { n: 1, abv: 52, say: 'One water. This is the strongest raksi, and there’s the least of it.' },
+  { n: 2, abv: 46, say: 'Two waters. Still fierce.' },
+  { n: 3, abv: 40, known: true, say: 'Three waters, 40 to 50% by the town of Halesi’s standard. Strong raksi, given in sips to a guest of honour.' },
+  { n: 4, abv: 34, say: 'Four waters. More to share now, and gentler.' },
+  { n: 5, abv: 28.5, known: true, say: 'Five waters, about 28.5% in a government report. This is the raksi that welcomes people to the house.' },
+  { n: 6, abv: 24, say: 'Six waters. Every change makes more raksi, and weaker.' },
+  { n: 7, abv: 21, say: 'Seven waters. This one is for a long feast.' },
+  { n: 8, abv: 18.5, known: true, say: 'Eight waters, 17 to 20% in the same report.' },
+  { n: 9, abv: 16, say: 'Nine waters, for whoever still wants more. The pot has almost nothing left to give.' },
 ];
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 export const inWords = n => WORDS[n] ?? String(n);
 
-/** The number of waters whose strength is closest to a bottle’s. */
-export const watersFor = abv => WATERS.reduce((a, b) => Math.abs(b.abv - abv) < Math.abs(a.abv - abv) ? b : a).n;
+const closest = (list, abv) => list.reduce((a, b) => Math.abs(b.abv - abv) < Math.abs(a.abv - abv) ? b : a);
+
+/** Three, five or eight: the number of waters whose documented strength is closest to a bottle’s. */
+export const watersFor = abv => closest(WATERS.filter(w => w.known), abv).n;
 
 /** Which raksi in a list is closest to the strength somebody chose at the still, and how to say so. */
 export function nearest(list, waters) {
   const want = WATERS[waters - 1]?.abv, known = list.filter(x => x.raksi.abv);
   if (!want || !known.length) return null;
-  const { id, abv } = known.reduce((a, b) => Math.abs(b.raksi.abv - want) < Math.abs(a.raksi.abv - want) ? b : a).raksi;
+  const { id, abv } = closest(known.map(x => x.raksi), want);
   const mine = `${inWords(waters)} ${waters === 1 ? 'water' : 'waters'}`, off = watersFor(abv) - waters;
   return { id, say: off ? `Closest to your ${mine}, but ${off < 0 ? 'stronger' : 'weaker'}` : `About as strong as your ${mine}` };
 }
 
 /** 27 GBP is "£27". 40 USD is "$40" for a reader in the United States and "US$40" for everybody else. */
 export function money(amount, currency, country = 'GB') {
-  const digits = Number.isInteger(amount) ? 0 : 2, locale = 'en-' + country;
+  const digits = Number.isInteger(amount) ? 0 : 2, locale = currency === 'GBP' ? 'en-GB' : 'en-' + country; // always £, never “GBP”
   if (currency === 'NPR') return 'Rs ' + amount.toLocaleString('en-IN');
   return new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits })
     .format(amount).replace(/\u00a0/g, ' ');

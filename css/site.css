@@ -57,8 +57,10 @@ option{color:var(--night);background:#fff}
 .fine{color:var(--mist);font-size:.84em;line-height:1.5}
 
 /* Header */
-.top{position:absolute;z-index:6;inset:0 0 auto;display:flex;align-items:center;gap:34px;padding:22px var(--edge)}
-.logo svg{height:64px;width:auto;fill:currentColor}
+.top{position:absolute;z-index:6;inset:0 0 auto;display:flex;align-items:center;gap:34px;padding:18px var(--edge)}
+/* The logo is the word with its long pour, then the name. On a phone the header has room for the word only. */
+.logo svg{height:clamp(78px,5.4vw,124px);width:auto;fill:currentColor}
+html:not(.in) .logo svg{width:auto}
 .top nav{display:flex;gap:28px}
 .top nav a,.place,.menu-open{font-weight:400;font-size:.92em;text-decoration:none;background:none;border:0;padding:8px 0;cursor:pointer;white-space:nowrap}
 .top nav a:hover,.place:hover,.menu-open:hover,.top [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
@@ -66,12 +68,16 @@ option{color:var(--night);background:#fff}
 .place::before{content:"";position:absolute;left:4px;top:50%;width:11px;height:11px;margin-top:-8px;border-radius:60% 60% 60% 0;background:var(--raksi);transform:rotate(135deg) scale(.95)}
 .menu-open{display:none}
 @media(max-width:1080px){.top nav{display:none}.menu-open{display:block}.place{margin-left:auto}}
-@media(max-aspect-ratio:9/10){.top::before{content:"";position:absolute;z-index:-1;inset:0 0 -60px;background:linear-gradient(rgb(7 11 18/.92),rgb(7 11 18/.6) 55%,transparent);pointer-events:none}}
+/* the jug hangs behind the header here, so the header gets some shade */
+@media(max-width:1300px),(max-aspect-ratio:9/10){.top::before{content:"";position:absolute;z-index:-1;inset:0 0 -40px;background:linear-gradient(rgb(7 11 18/.8),transparent);pointer-events:none}}
+/* inside pages: the stream comes out from under the header instead of running through the links */
+body:not(.home) .top::before{content:"";position:absolute;z-index:-1;inset:0 0 -40px;background:linear-gradient(var(--night) 58%,transparent);pointer-events:none}
+@media(max-aspect-ratio:9/10){.home .top::before{inset:0 0 -60px;background:linear-gradient(rgb(7 11 18/.92),rgb(7 11 18/.6) 55%,transparent)}}
 @media(max-width:760px){
-  .top{padding:18px var(--edge);gap:18px}.logo svg{height:52px}
+  .top{padding:18px var(--edge);gap:18px}.logo svg{height:52px;width:70px}
   .place [data-country]{display:inline-block;max-width:34vw;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
 }
-@media(max-width:340px){.top{gap:14px}.logo svg{height:44px}.place{padding-left:20px}}
+@media(max-width:340px){.top{gap:14px}.logo svg{height:44px;width:59px}.place{padding-left:20px}}
 @media(max-height:520px){.top{padding-block:12px}.logo svg{height:46px}}
 .menu{border:0;margin:0;padding:22px var(--edge) 40px;width:100%;max-width:none;height:100%;max-height:none;background:var(--night);color:var(--raksi)}
 .menu nav{display:grid;gap:4px;margin-top:9svh}
@@ -205,11 +211,14 @@ option{color:var(--night);background:#fff}
 @media(max-width:760px){.stays{grid-template-columns:1fr;gap:64px;padding-block:72px}}
 
 footer{background:var(--deep);padding:56px var(--edge) 48px}
-.foot{display:grid;gap:26px}
+.foot{display:grid;gap:26px;position:relative}
+.sign{width:clamp(150px,17vw,300px);fill:currentColor}
+@media(min-width:761px){.sign{position:absolute;right:0;top:0;bottom:0;margin-block:auto}.foot>:not(.sign){max-width:min(62em,calc(100% - 24vw))}}
+@media(max-width:760px){.sign{margin-bottom:14px}}
 .foot .big{font:400 1.4em/1.25 Gotu,serif;max-width:24em}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 28px}
 .foot nav a{padding:6px 0}
-.foot>p:last-child{color:var(--mist);font-size:.84em;max-width:62em}
+.foot .law{color:var(--mist);font-size:.84em}
 
 /* Inside pages: the word on its line, and the stream that falls from the end of it. */
 .head{--drop:calc(110px + 3svh);--small:calc(var(--word)*.8);position:relative;padding:var(--drop) var(--edge) 6svh;overflow:hidden}
@@ -221,16 +230,16 @@ footer{background:var(--deep);padding:56px var(--edge) 48px}
 .head .said>p{max-width:33em;color:var(--soft)}
 /* On the page of all raksi the stream runs on and lands in the first bowl. */
 .all{--row:max(600px,min(42vw,820px));--gap:4vh}
-.all .head{overflow:visible;padding-bottom:0}
+.all .head{overflow:visible;overflow-x:clip;padding-bottom:0}
 .all .head .pour{bottom:calc(-1*(var(--gap) + var(--row)/2));-webkit-mask:none;mask:none}
 .all .head .rings{top:auto;bottom:calc(-1*(var(--gap) + var(--row)/2))}
 .all .shelf{padding-top:var(--gap)}
 @media(max-width:760px){.all{--row:92vw}}
 /* Where a stream meets a bowl seen from above, rings spread from it. */
 .rings{position:absolute;z-index:2;left:var(--line);width:0;height:0;pointer-events:none}
-.rings i{position:absolute;inset:-9px;border:2px solid var(--raksi);border-radius:50%;opacity:0;animation:ring 2.4s cubic-bezier(.1,.5,.4,1) infinite}
+.rings i{position:absolute;inset:-76px;border:1.5px solid var(--raksi);border-radius:50%;opacity:0;animation:ring 2.4s cubic-bezier(.1,.5,.4,1) infinite}
 .rings i:nth-child(2){animation-delay:.8s}.rings i:nth-child(3){animation-delay:1.6s}
-@keyframes ring{0%{transform:scale(.5);opacity:.75}100%{transform:scale(8);opacity:0}}
+@keyframes ring{0%{transform:scale(.06);opacity:.75}100%{transform:scale(1);opacity:0}}
 
 /* One raksi */
 .product{position:relative;display:flex;align-items:center;min-height:max(620px,100svh);padding:120px var(--edge) 6svh;overflow:hidden}
@@ -268,6 +277,7 @@ footer{background:var(--deep);padding:56px var(--edge) 48px}
 .answer dt{font-weight:600;margin-bottom:4px}.answer dd{color:var(--soft)}
 .rules{padding:14vh var(--edge) 14vh}
 .rules h2+p{margin:16px 0 34px;max-width:34em;color:var(--soft)}
+summary{display:none;font-weight:600;cursor:pointer;padding:10px 0}
 table{border-collapse:collapse;width:100%;line-height:1.45}
 th,td{text-align:left;vertical-align:top;padding:14px 34px 14px 0}
 thead th{font:400 1.2em/1.2 Gotu,serif}
@@ -282,6 +292,7 @@ td b{display:none}
 .prose p{color:var(--soft)}.prose p+p{margin-top:16px}
 @media(max-width:900px){
   .answer dl,.prose{grid-template-columns:1fr;gap:28px}.prose{gap:56px}
+  summary{display:list-item}
   thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   table,tbody,tr,th,td{display:block}
   tbody tr{padding:18px 0}
@@ -296,7 +307,8 @@ td b{display:none}
 html:not(.in) .gate{display:flex;position:fixed;z-index:10;inset:0;align-items:flex-end;padding:100px var(--edge) 9svh;overflow:auto;background:linear-gradient(90deg,rgb(7 11 18/.7),transparent 62%)}
 html:not(.in) body:not(.home) .gate{background:linear-gradient(90deg,rgb(7 11 18/.7),transparent 62%),var(--night) url(/img/story/hero-wide.webp) 62% 20%/cover}
 html:not(.in) .top{z-index:11}
-html:not(.in) :is(.top nav,.place,.menu-open,.open-copy,.pouring){visibility:hidden}
+html:not(.in) :is(.top nav,.place,.menu-open){display:none}
+html:not(.in) :is(.open-copy,.pouring){visibility:hidden}
 .gate-in{width:min(100%,29em);margin-top:auto}
 .gate h2{font-size:clamp(34px,4.4vw,80px)}
 .gate-in>p{margin:12px 0 22px}
@@ -318,5 +330,5 @@ html.first .open-copy{animation:arrive .9s .7s both}
   @view-transition{navigation:none}
   .pour i,.splash i,.pouring i::after,html.first .pouring,html.first .open-copy{animation:none}
   .ash path{animation-duration:.01s;animation-delay:0s}
-  .rings i{animation:none;opacity:.35;transform:scale(2)}.rings i:nth-child(2){transform:scale(4)}.rings i:nth-child(3){transform:scale(6);opacity:.18}
+  .rings i{animation:none;opacity:.35;transform:scale(.25)}.rings i:nth-child(2){transform:scale(.5)}.rings i:nth-child(3){transform:scale(.75);opacity:.18}
 }

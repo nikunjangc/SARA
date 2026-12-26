@@ -50,8 +50,8 @@ story.addEventListener('focusin', e => {
 const pour = $('#pour'), stop = $('#stop'), count = $('#count'), ash = $('#ash g'), splash = $('#splash');
 let n = 0;
 function mark(i) { // one hand-drawn line of ash on the pot
-  const x = 418 + i * 25 + [0, 3, -2, 2, -3, 1, 3, -1][i], y = 688 + Math.abs(i - 3.5) * -3 + [0, 4, -3, 2, 5, -2, 1, 3][i];
-  ash.insertAdjacentHTML('beforeend', `<path pathLength="1" d="M${x} ${y}q${[3, -2, 4, 2, -3, 3, -4, 2][i]} 30 ${[-2, 2, 0, -3, 1, 2, -1, 3][i]} ${58 + [0, 6, -4, 3, 7, -2, 4, 0][i]}"/>`);
+  const x = 406 + i * 25 + [0, 3, -2, 2, -3, 1, 3, -1, 2][i], y = 688 + Math.abs(i - 4) * -3 + [0, 4, -3, 2, 5, -2, 1, 3, -1][i];
+  ash.insertAdjacentHTML('beforeend', `<path pathLength="1" d="M${x} ${y}q${[3, -2, 4, 2, -3, 3, -4, 2, -2][i]} 30 ${[-2, 2, 0, -3, 1, 2, -1, 3, 0][i]} ${58 + [0, 6, -4, 3, 7, -2, 4, 0, 5][i]}"/>`);
 }
 pour.addEventListener('click', () => {
   if (n === WATERS.length) { n = 0; ash.innerHTML = ''; }

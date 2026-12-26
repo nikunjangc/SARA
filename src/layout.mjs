@@ -13,7 +13,8 @@ export const word = (key, line = true) => {
   return `<svg class="word" viewBox="0 -1060 ${w.w} 1430" role="img" aria-label="${w.t}"><path d="${w.d}"/>${line ? `<rect x="${w.w - 60}" y="-702" width="40000" height="56"/>` : ''}</svg>`;
 };
 
-const logo = read('./logo.svg').replace('<svg ', '<svg aria-hidden="true" ').trim();
+const drawn = (file, cls = '') => read(file).replace('<svg ', `<svg aria-hidden="true"${cls && ` class="${cls}"`} `).trim();
+const logo = drawn('./logo.svg'), sign = drawn('./logo-tall.svg', 'sign');
 
 const head = ({ title, about, path, image = '/img/og.jpg', index = true, extra = '' }) => `<!DOCTYPE html>
 <html lang="en">
@@ -46,7 +47,7 @@ const LINKS = [...NAV, ['/about/', 'About and sources']];
 
 export const page = ({ path, body, main = '', scripts = [], ...meta }) => `${head({ path, ...meta })}
 <body${main ? ` class="${main}"` : ''}>
-<div id="site">
+<div id="site" tabindex="-1">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
 <a class="logo" href="/" aria-label="LocalRaksi home">${logo}</a>
@@ -63,9 +64,10 @@ ${body}
 </main>
 <footer>
 <div class="foot">
+${sign}
 <p class="big">Drink less, and better. Never before driving, and never while pregnant.</p>
 <nav aria-label="Footer">${LINKS.map(([href, t]) => `<a href="${href}">${t}</a>`).join('')}</nav>
-<p>LocalRaksi doesn’t sell or send alcohol. When you buy, the shop you choose is the seller: it takes your money, checks your age and delivers. Brand names belong to their owners. We are not paid by any of them.</p>
+<p class="law">LocalRaksi doesn’t sell or send alcohol. When you buy, the shop you choose is the seller: it takes your money, checks your age and delivers. Brand names belong to their owners. We are not paid by any of them.</p>
 </div>
 </footer>
 </div>

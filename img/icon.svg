@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges"><rect width="64" height="64" fill="#0F5F4A"/><path fill="#FFB01F" d="M28 4h8v4h4v4h4v4h4v4h4v4h4v4h4v8h-4v4h-4v4h-4v4h-4v4h-4v4h-4v4h-8v-4h-4v-4h-4v-4h-4v-4h-4v-4H8v-4H4v-8h4v-4h4v-4h4v-4h4v-4h4V8h4z"/><path fill="#fff" d="M28 12h8v4h4v4h4v4h4v4h4v8h-4v4h-4v4h-4v4h-4v4h-8v-4h-4v-4h-4v-4h-4v-4h-4v-8h4v-4h4v-4h4v-4h4z"/><path fill="#C9134F" d="M28 20h8v4h4v4h4v8h-4v4h-4v4h-8v-4h-4v-4h-4v-8h4v-4h4z"/><path fill="#FFB01F" d="M28 28h8v8h-8z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="local raksi">
+  <!-- drawn on a 16 px grid. use up to 32 px -->
+  <path fill="#0c1119" d="M0 0H512V512H0Z"/>
+  <path fill="#d8ab62" d="M64 32H427.2C438.7 32 448 64 448 96H384V256C384 336 336 384 281.9 384L405.4 496H314.9L147.2 344C121.3 320.3 96 300.8 96 256C96 185.6 152 128 224 128C268.8 128 300.8 150.4 320 176V96H84.8C73.3 96 64 64 64 32Z"/>
+  <path fill="#e9f1f9" d="M240 187.5C260.6 198.4 301.4 233.5 312 256C301.4 278.5 260.6 313.6 240 324.5C219.4 313.6 178.6 278.5 168 256C178.6 233.5 219.4 198.4 240 187.5Z"/>
+</svg>

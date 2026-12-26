@@ -36,7 +36,7 @@ function ask() {
   yes.textContent = rule?.age ? `I’m ${rule.age} or older` : "I’m old enough to buy alcohol here";
   if (rule?.closed) {
     title.textContent = `We’re closed in ${inSentence(pick.value)}`;
-    say.textContent = 'Alcohol is against the law there, so there is nothing we can show you. If you picked the wrong country, change it below.';
+    say.textContent = 'Selling alcohol is banned or tightly limited there, so there is nothing we can show you. If you picked the wrong country, change it below.';
     yes.hidden = no.hidden = true;
   }
 }
@@ -55,12 +55,13 @@ function openGate(code, move = true) {
 function enter(code, first) {
   root.classList.add('in'); if (first) root.classList.add('first');
   site.inert = false; show(code);
+  if (first) site.focus({ preventScroll: true }); // so the keyboard starts at the top of the page, not in a gate that has gone
 }
 
-/** Changes country from anywhere on the site. Asks again if the new country has a higher age. */
-export function setCountry(code) {
+/** Changes country from anywhere on the site. Asks again if the new country has a higher age, unless `gate` is off. */
+export function setCountry(code, gate = true) {
   if (!code) return false;
-  if (!allowed(confirmed(), code, COUNTRIES[code])) { openGate(code); return false; }
+  if (!allowed(confirmed(), code, COUNTRIES[code])) { if (gate) openGate(code); return false; }
   saved.set('country', code); show(code); return true;
 }
 

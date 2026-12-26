@@ -1,43 +1,63 @@
 # LocalRaksi
 
-Compare drink prices at shops around Kathmandu Valley. Live address: https://www.localraksi.com
+The site at https://www.localraksi.com. It tells the story of raksi, shows which bottles can be sent to the visitor’s country, and links to the shops that sell them. `/kathmandu/` compares drink prices at shops around Kathmandu Valley.
 
-It's a plain HTML, CSS and JavaScript site with no build step. GitHub Pages serves this folder as it is.
+LocalRaksi doesn’t take payment or send alcohol. Every buy button opens a maker’s own shop or a licensed shop.
 
-## Change things
+It is plain HTML, CSS and JavaScript with nothing to install. GitHub Pages serves this folder as it is, so a change on `master` is live in about a minute.
+
+## Change something
+
+1. Edit a file from the table.
+2. Rebuild the pages:
+
+   ```bash
+   node tools/build.mjs
+   ```
+
+3. Check them:
+
+   ```bash
+   node --test
+   ```
 
 | What | Where |
 | --- | --- |
-| Your WhatsApp number (turns on shop and brand sign-ups) and the "nearby" distance | `data/config.json` |
-| Shops, their location, WhatsApp number and prices | `data/shops.json` |
-| Drinks | `data/drinks.json` (each `type` has a photo at `img/<type>.webp`) |
-| Localities | `data/places.json` |
+| Raksi, prices, where each one is delivered, stories, sources | `data/raksi.json` |
+| Your WhatsApp number or email. Either one turns on “Ask us about raksi in …”, and the number also turns on shop and brand sign-ups | `data/config.json` |
+| Legal age for each country, and the countries where the site stays closed | `data/countries.json` |
+| Delivery and import rules, with their sources | `data/rules.json` |
+| Makers and their clocks in the story | `data/makers.json` |
+| Kathmandu shops, drinks and localities | `data/shops.json`, `data/drinks.json`, `data/places.json` |
+| Words on the home page | `src/home.mjs` |
+| Words on the other pages | `src/pages.mjs` |
+| Header, footer and age question | `src/layout.mjs` |
+| Colours and layout | `css/site.css`, `css/kathmandu.css` (no rebuild needed) |
 
-**Everything in `data/shops.json` is sample data.** To add a real shop, copy an entry, set `"sample": false`, and fill in its name, `place`, `lat`, `lon`, `whatsapp` (such as `"97798XXXXXXXX"`) and prices in rupees. Delete the sample shops near it. The preview notice disappears in a locality once no sample shops are left nearby.
+Don’t edit the `index.html` files, `js/data.js`, `js/rules.js` or `sitemap.xml`. The build writes them.
 
-## Run and test
+### Change a price
+
+In `data/raksi.json`, find the shop under `offers`, change `price`, and set `seen` to the month you saw it, such as `"2027-01"`. The site always shows that month next to the price.
+
+`to` lists the countries the shop surely delivers to. `maybe` lists the ones it only names in passing, and the button then says “Check delivery at” instead of “Buy from”.
+
+### Add a real Kathmandu shop
+
+Every shop in `data/shops.json` is a sample for now. Copy one, set `"sample": false`, and fill in its name, `place`, `lat`, `lon`, `whatsapp` (such as `"97798XXXXXXXX"`) and prices in rupees. Delete the sample shops near it. The notice about samples goes away in a locality once no sample shop is left nearby.
+
+## Look at it on your computer
 
 ```bash
 python3 -m http.server 8000
 ```
 
-```bash
-node --test
-```
+Then open http://localhost:8000.
 
-## Photos
+## Pictures, letters and logo
 
-All from Pexels, free for commercial use under the [Pexels licence](https://www.pexels.com/license/). Cropped and resized.
-
-| File | Source |
-| --- | --- |
-| `img/hero.webp`, `hero-tall.webp`, `og.jpg` | https://www.pexels.com/photo/34935558/ |
-| `img/beer.webp` | https://www.pexels.com/photo/17904113/ |
-| `img/whisky.webp` | https://www.pexels.com/photo/17533225/ |
-| `img/rum.webp` | https://www.pexels.com/photo/7254905/ |
-| `img/vodka.webp` | https://www.pexels.com/photo/38029697/ |
-| `img/wine.webp` | https://www.pexels.com/photo/40887887/ |
-
-Only add product photos you have permission to use, from the brand or a partner shop.
-
-The typeface is Anek (SIL Open Font License, `fonts/OFL.txt`).
+- `img/story/` and `img/bowls/` were made with an image generator, except the mountains (`img/story/peaks-wide*.webp`), which are [a photograph by Prakash Aryal](https://www.pexels.com/photo/snow-capped-mountain-during-golden-hour-3142916/) from Pexels. The About page says so, and it should keep saying so.
+- The drinks on the Kathmandu page are from Pexels: [beer](https://www.pexels.com/photo/17904113/), [whisky](https://www.pexels.com/photo/17533225/), [rum](https://www.pexels.com/photo/7254905/), [vodka](https://www.pexels.com/photo/38029697/), [wine](https://www.pexels.com/photo/40887887/). The [Pexels licence](https://www.pexels.com/license/) allows commercial use.
+- Use a maker’s bottle photo only with the maker’s written permission.
+- The letters are Gotu and Mukta by Ek Type, under the SIL Open Font License (`fonts/*-OFL.txt`).
+- The logo is in `design/logo/`, as drawings that scale to any size: `logo.svg` for most uses, `logo-wide.svg` for a narrow strip such as the header, `logo-tall.svg` for a tall space, and `icon.svg` or `icon-small.svg` where only one letter fits.

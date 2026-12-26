@@ -23,7 +23,7 @@ export function build() {
   add('/raksi/', { title: 'All raksi you can buy, and where | LocalRaksi', about: 'Every bottled raksi and ayla we could find, who makes it, how strong it is, and which countries it can be sent to.', main: 'all', body: pages.all(range), scripts: ['shop.js'] });
   for (const r of range) add(`/raksi/${r.id}/`, {
     title: `${r.name}, ${r.place} | LocalRaksi`, about: `${r.line} ${r.abv ? r.abv + '%, ' : ''}${r.size}. Where to buy it and which countries it reaches.`,
-    image: `/img/bowls/${r.bowl}.webp`, body: pages.product(r, range), scripts: ['shop.js'],
+    image: existsSync(join(root, 'img/og', r.id + '.jpg')) ? `/img/og/${r.id}.jpg` : undefined, body: pages.product(r, range), scripts: ['shop.js'],
   });
   add('/delivery/', { title: 'Can raksi be sent to you? Rules by country | LocalRaksi', about: 'Legal age, online sale and import rules for spirits, country by country, with sources.', body: pages.delivery(rules), scripts: ['delivery.js'] });
   add('/kathmandu/', { title: 'Compare drink prices at shops in Kathmandu Valley | LocalRaksi', about: 'Compare beer, whisky, rum, vodka and wine prices across shops in your part of Kathmandu Valley.', body: pages.kathmandu, scripts: ['kathmandu.js'], extra: '<link rel="stylesheet" href="/css/kathmandu.css">\n' });
