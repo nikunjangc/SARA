@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { build } from '../tools/build.mjs';
+import { build, leftOver } from '../tools/build.mjs';
 import { CODES } from '../src/pages.mjs';
 import { countryName } from '../js/store.js';
 
@@ -12,6 +12,7 @@ const range = json('raksi'), rules = json('rules'), countries = json('countries'
 
 test('the built files match data/ and src/ (if not, run node tools/build.mjs)', () => {
   for (const [file, text] of Object.entries(files)) assert.equal(existsSync(new URL(file, root)) && read(file), text, file);
+  assert.deepEqual(leftOver(files), [], 'pages of raksi that were taken out');
 });
 test('every link, picture, script and style inside the site exists', () => {
   const used = new Set();

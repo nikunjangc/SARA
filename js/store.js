@@ -29,11 +29,11 @@ export const WATERS = [
   { n: 2, abv: 46, say: 'Two waters. Still fierce.' },
   { n: 3, abv: 40, known: true, say: 'Three waters, 40 to 50% by the town of Halesi’s standard. Strong raksi, given in sips to a guest of honour.' },
   { n: 4, abv: 34, say: 'Four waters. More to share now, and gentler.' },
-  { n: 5, abv: 28.5, known: true, say: 'Five waters, about 28.5% in a government report. This is the raksi that welcomes people to the house.' },
+  { n: 5, abv: 28.5, known: true, say: 'Five waters, about 28.5% in a draft government report. This is the raksi that welcomes people to the house.' },
   { n: 6, abv: 24, say: 'Six waters. Every change makes more raksi, and weaker.' },
   { n: 7, abv: 21, say: 'Seven waters. This one is for a long feast.' },
   { n: 8, abv: 18.5, known: true, say: 'Eight waters, 17 to 20% in the same report.' },
-  { n: 9, abv: 16, say: 'Nine waters, for whoever still wants more. The pot has almost nothing left to give.' },
+  { n: 9, abv: 16, say: 'Nine waters, the last and the weakest. The pot has almost nothing left to give.' },
 ];
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 export const inWords = n => WORDS[n] ?? String(n);
@@ -43,13 +43,17 @@ const closest = (list, abv) => list.reduce((a, b) => Math.abs(b.abv - abv) < Mat
 /** Three, five or eight: the number of waters whose documented strength is closest to a bottle’s. */
 export const watersFor = abv => closest(WATERS.filter(w => w.known), abv).n;
 
-/** Which raksi in a list is closest to the strength somebody chose at the still, and how to say so. */
+/**
+ * Which raksi in a list is nearest to the strength somebody chose at the still, whether that one is `stronger`
+ * or `weaker` (or null for about the same), and how to say so. The nearest can be a long way off, so it gives the number.
+ */
 export function nearest(list, waters) {
   const want = WATERS[waters - 1]?.abv, known = list.filter(x => x.raksi.abv);
   if (!want || !known.length) return null;
-  const { id, abv } = closest(known.map(x => x.raksi), want);
-  const mine = `${inWords(waters)} ${waters === 1 ? 'water' : 'waters'}`, off = watersFor(abv) - waters;
-  return { id, say: off ? `Closest to your ${mine}, but ${off < 0 ? 'stronger' : 'weaker'}` : `About as strong as your ${mine}` };
+  const { id, abv } = closest(known.map(x => x.raksi), want), its = watersFor(abv);
+  const mine = `your ${inWords(waters)} ${waters === 1 ? 'water' : 'waters'}`;
+  if (its === waters) return { id, off: null, say: `About as strong as ${mine}` };
+  return its < waters ? { id, off: 'stronger', say: `Stronger than ${mine}: this one is ${abv}%` } : { id, off: 'weaker', say: `Not as strong as ${mine}: this one is ${abv}%` };
 }
 
 /** 27 GBP is "£27". 40 USD is "$40" for a reader in the United States and "US$40" for everybody else. */
@@ -63,12 +67,12 @@ export function money(amount, currency, country = 'GB') {
 /** "2026-10" is "October 2026". */
 export const month = ym => new Date(ym + '-15T12:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-const THE = new Set('AE AX BS CC CD CF CK CV DO FK FO GB GM IM KM KY MH MP MV NL PH PN SB TC TF UM US VA VG VI'.split(' '));
+const THE = new Set('AE AX BQ BS CC CD CF CG CK DO FK FO GB GM IM KM KY MH MP MV NL PH PN SB TC TF UM US VG VI'.split(' '));
 const names = new Intl.DisplayNames(['en'], { type: 'region' });
-const SHORT = { HK: 'Hong Kong', MO: 'Macao', MM: 'Myanmar', PS: 'Palestine', CD: 'Democratic Republic of the Congo', CG: 'Republic of the Congo', CV: 'Cape Verde' };
+const SHORT = { HK: 'Hong Kong', MO: 'Macao', MM: 'Myanmar', PS: 'Palestine', CD: 'Democratic Republic of the Congo', CG: 'Republic of the Congo', CV: 'Cape Verde', FK: 'Falkland Islands' };
 export const countryName = code => SHORT[code] ?? names.of(code);
 /** "the United Kingdom", "Japan": the name as it reads inside a sentence. */
-export const inSentence = code => (THE.has(code) && code !== 'CV' ? 'the ' : '') + countryName(code);
+export const inSentence = code => (THE.has(code) ? 'the ' : '') + countryName(code);
 
 /** Best guess from the device’s clock, so nobody’s address is looked up. */
 export function guessCountry(zones, timeZone, language = '') {

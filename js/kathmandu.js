@@ -1,17 +1,19 @@
 // Kathmandu Valley: compare what drinks cost at the shops around you.
 import { shopsNear, offersFor, compareBasket, rupees, whatsappLink } from './pricing.js';
-import { saved } from './site.js';
+import { COUNTRIES } from './data.js';
+import { onCountry, saved } from './site.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const kept = (k, fallback) => { try { return JSON.parse(saved.get(k)) ?? fallback; } catch { return fallback; } };
 
+const AGE = COUNTRIES.NP.age; // the age for alcohol in Nepal, wherever the visitor is
 const TYPES = { beer: 'Beer', whisky: 'Whisky', rum: 'Rum', vodka: 'Vodka', wine: 'Wine' };
 const PHOTOS = {
   beer: 'A hand takes a cold green bottle from a fridge stocked with Tuborg and Carlsberg.',
   whisky: 'A tumbler of whisky on a wooden bar in low light.',
-  rum: 'Dark spirit in a snifter against a black background.',
-  vodka: 'Two hands holding a bottle of clear spirit and a small glass.',
+  rum: 'Dark rum in a gilded glass, with a bottle and loose ice.',
+  vodka: 'A small glass of clear spirit on a bamboo table.',
   wine: 'Red wine splashing in a tall glass.',
 };
 const load = f => fetch(`/data/${f}.json`).then(r => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); });
@@ -44,7 +46,7 @@ function drawShelf() {
   $('#drinks').innerHTML = Object.entries(TYPES).map(([type, name]) => {
     const rows = stocked.filter(x => x.d.type === type);
     return !rows.length ? '' : `<section class="kind" aria-labelledby="t-${type}">
-<img class="${type}" src="/img/${type}.webp" alt="${esc(PHOTOS[type])}" loading="lazy">
+<img src="/img/${type}.webp" width="1000" height="1250" alt="${esc(PHOTOS[type])}" loading="lazy" decoding="async">
 <div><h3 id="t-${type}">${name}</h3><ul>${rows.map(({ d, offers, saving }) => `<li class="drink">
 <button type="button" class="name" data-open="${d.id}" aria-label="Compare shops for ${esc(d.name)}"><b>${esc(d.name)}</b><small>${esc(d.size)}, ${offers.length === 1 ? 'one shop' : `${offers.length} shops`}${saving ? `. <em>Save up to ${rupees(saving)}</em>` : ''}</small></button>
 <div class="price">${rupees(offers[0].price)}</div>
@@ -67,7 +69,7 @@ function openDrink(id) {
 /* ---------- basket ---------- */
 function drawBasket() {
   const ids = Object.keys(state.basket), n = count(), results = compareBasket(state.basket, near), full = results.filter(r => !r.missing.length);
-  const bar = $('#bar'); bar.hidden = !n || basketSeen;
+  const bar = $('#bar'); bar.hidden = !n || basketSeen; document.body.classList.toggle('has-bar', n > 0);
   if (n) bar.innerHTML = full.length ? `${bottles(n)}, <b>${rupees(full[0].total)}</b> at the cheapest shop. Compare shops` : `${bottles(n)} in your basket. Compare shops`;
 
   $('#lines').innerHTML = n ? `<h3>${bottles(n)}</h3><ul>${ids.map(id => `<li><span>${esc(drink(id).name)} <small>${esc(drink(id).size)}</small></span><div data-qty="${id}">${qty(id)}</div></li>`).join('')}</ul>`
@@ -77,9 +79,10 @@ function drawBasket() {
   const best = results[0];
   if (!best) { $('#totals').innerHTML = `<h3>No shop near ${esc(place().name)} has these</h3><p>Try another locality on the map.</p>`; return; }
   const line = (r, i) => `<li${i ? '' : ' class="best"'}><span>${esc(r.shop.name)} <small>${km(r.shop.km)}${r.missing.length ? `. Doesn’t have ${esc(r.missing.map(m => drink(m).name).join(', '))}` : ''}</small></span><b>${rupees(r.total)}</b></li>`;
-  const text = `Hello, I’d like to order from ${best.shop.name}:\n` + ids.filter(id => !best.missing.includes(id)).map(id => `${state.basket[id]} x ${drink(id).name} ${drink(id).size}`).join('\n') + `\nTotal on LocalRaksi: ${rupees(best.total)}\nI am 21 or older.`;
+  const text = `Hello, I’d like to order from ${best.shop.name}:\n` + ids.filter(id => !best.missing.includes(id)).map(id => `${state.basket[id]} x ${drink(id).name} ${drink(id).size}`).join('\n') + `\nTotal on LocalRaksi: ${rupees(best.total)}\nI am ${AGE} or older.`;
   const link = whatsappLink(best.shop.whatsapp, text);
-  const order = link ? `<p><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Order on WhatsApp</a></p>`
+  const order = link && Number(saved.get('age')) < AGE ? `<p>You have to be ${AGE} to buy alcohol in Nepal. <button class="link" type="button" data-change>Choose Nepal as your country</button> and confirm your age to order.</p>`
+    : link ? `<p><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Order on WhatsApp</a></p>`
     : `<p class="fine">${best.shop.sample ? "This is a sample shop, so you can’t order yet." : 'This shop takes orders in person only.'}</p>`;
   const gap = full.length > 1 ? full.at(-1).total - full[0].total : 0;
   $('#totals').innerHTML = `<h3>${!full.length ? 'No single shop has everything. Closest match:' : gap ? `Save ${rupees(gap)} by picking the right shop` : 'Your total'}</h3><ul>${line(best, 0)}</ul>${order}<ul>${results.slice(1, 6).map((r, i) => line(r, i + 1)).join('')}</ul>`;
@@ -88,6 +91,7 @@ function drawBasket() {
 function setQty(id, step, from) {
   const n = Math.min(99, (state.basket[id] || 0) + step);
   if (n > 0) state.basket[id] = n; else delete state.basket[id];
+  $('#basket-say').textContent = `${drink(id).name}, ${n > 0 ? bottles(n) : 'removed'}`;
   saved.set('basket', JSON.stringify(state.basket));
   const scope = from.closest('#detail, #drinks, #lines');
   document.querySelectorAll(`[data-qty="${CSS.escape(id)}"]`).forEach(el => { el.innerHTML = qty(id); });
@@ -173,7 +177,7 @@ try {
   $('#types').innerHTML = Object.entries({ all: 'All', ...TYPES }).map(([k, v]) => `<button type="button" data-type="${k}" aria-pressed="${k === 'all'}">${v}</button>`).join('');
   $('#km').textContent = config.nearbyKm;
   if (!whatsappLink(config.whatsapp, '')) { $('#join .btn').disabled = true; $('#join-note').hidden = false; }
-  setPlace(state.place);
+  setPlace(state.place); onCountry(drawBasket);
 } catch (err) {
   console.error(err);
   $('#none').hidden = false;

@@ -42,6 +42,12 @@ In `data/raksi.json`, find the shop under `offers`, change `price`, and set `see
 
 `to` lists the countries the shop surely delivers to. `maybe` lists the ones it only names in passing, and the button then says “Check delivery at” instead of “Buy from”.
 
+Two more fields are shown next to the button when they are there. `limit` is where the shop doesn’t deliver, or what we couldn’t find out about its delivery. `note` is anything else a buyer needs to know, such as which of four bottles to choose.
+
+### Add or remove a raksi
+
+Copy an entry in `data/raksi.json`, give it a new `id`, and rebuild. To take one off the site, delete its entry and rebuild: its page and its place in the sitemap go too.
+
 ### Add a real Kathmandu shop
 
 Every shop in `data/shops.json` is a sample for now. Copy one, set `"sample": false`, and fill in its name, `place`, `lat`, `lon`, `whatsapp` (such as `"97798XXXXXXXX"`) and prices in rupees. Delete the sample shops near it. The notice about samples goes away in a locality once no sample shop is left nearby.
@@ -57,7 +63,7 @@ Then open http://localhost:8000.
 ## Pictures, letters and logo
 
 - `img/story/` and `img/bowls/` were made with an image generator, except the mountains (`img/story/peaks-wide*.webp`), which are [a photograph by Prakash Aryal](https://www.pexels.com/photo/snow-capped-mountain-during-golden-hour-3142916/) from Pexels. The About page says so, and it should keep saying so.
-- The drinks on the Kathmandu page are from Pexels: [beer](https://www.pexels.com/photo/17904113/), [whisky](https://www.pexels.com/photo/17533225/), [rum](https://www.pexels.com/photo/7254905/), [vodka](https://www.pexels.com/photo/38029697/), [wine](https://www.pexels.com/photo/40887887/). The [Pexels licence](https://www.pexels.com/license/) allows commercial use.
+- The drinks on the Kathmandu page are from Pexels: [beer](https://www.pexels.com/photo/17904113/), [whisky](https://www.pexels.com/photo/17533225/), [rum](https://www.pexels.com/photo/17419470/), [vodka](https://www.pexels.com/photo/10482146/), [wine](https://www.pexels.com/photo/40887887/). They are darkened so that they fade into the page. The [Pexels licence](https://www.pexels.com/license/) allows commercial use.
 - Use a maker’s bottle photo only with the maker’s written permission.
 - The letters are Gotu and Mukta by Ek Type, under the SIL Open Font License (`fonts/*-OFL.txt`).
 - The logo is in `design/logo/`, as drawings that scale to any size: `logo.svg` for most uses, `logo-wide.svg` for a narrow strip such as the header, `logo-tall.svg` for a tall space, and `icon.svg` or `icon-small.svg` where only one letter fits.

@@ -8,20 +8,20 @@
   "story": "A few friends were drinking whiskey in a cabin in Colorado and started talking about the raksi they’d had in Nepal. So they made their own, from millet, with what they call their grandmother’s recipe.",
   "offers": [
    {"seller": "Raksi Spirits Company", "maker": true, "url": "https://drinkraksi.com/shop/", "to": ["US"], "price": 40, "currency": "USD", "seen": "2026-10",
-    "note": "It doesn’t deliver to Alabama, Alaska, Arkansas, Colorado, Hawaii, Massachusetts, Michigan, Mississippi, New Hampshire, Oklahoma, Pennsylvania, Tennessee, Utah or Vermont."}
+    "limit": "It doesn’t deliver to Alabama, Alaska, Arkansas, Colorado, Hawaii, Massachusetts, Michigan, Mississippi, New Hampshire, Oklahoma, Pennsylvania, Tennessee, Utah or Vermont."}
   ],
   "sources": ["https://drinkraksi.com/shop/", "https://drinkraksi.com/our_story/"]
  },
  {
   "id": "raksi-reserve", "name": "Raksi Reserve", "maker": "Raksi Spirits Company", "place": "Colorado, USA",
   "kind": "raksi", "abv": 40, "size": "750 ml", "bowl": "aged",
-  "line": "The same maker’s millet raksi, aged.",
+  "line": "Aged millet raksi, from a company in Colorado.",
   "reaches": "Most of the United States",
   "taste": "“Notes of vanilla, caramel, stone fruit, and spice with a smooth finish.”", "tasteBy": "The maker",
-  "story": "Raksi is usually clear and unaged. This one waits. The maker calls it the first aged raksi in the world, which is its own claim. How long it waits, it doesn’t say.",
+  "story": "The friends behind Raksi White Whiskey also age some of it. Raksi is usually clear and unaged, and the maker calls this the first aged raksi in the world, which is its own claim. It doesn’t say how long it waits.",
   "offers": [
    {"seller": "Raksi Spirits Company", "maker": true, "url": "https://drinkraksi.com/shop/", "to": ["US"], "price": 65, "currency": "USD", "seen": "2026-10",
-    "note": "It doesn’t deliver to Alabama, Alaska, Arkansas, Colorado, Hawaii, Massachusetts, Michigan, Mississippi, New Hampshire, Oklahoma, Pennsylvania, Tennessee, Utah or Vermont."}
+    "limit": "It doesn’t deliver to Alabama, Alaska, Arkansas, Colorado, Hawaii, Massachusetts, Michigan, Mississippi, New Hampshire, Oklahoma, Pennsylvania, Tennessee, Utah or Vermont."}
   ],
   "sources": ["https://drinkraksi.com/shop/", "https://drinkraksi.com/"]
  },
@@ -31,7 +31,7 @@
   "line": "Finger millet, from a distillery in Kent.",
   "reaches": "The United Kingdom and Australia",
   "taste": "“An expressive spirit with lively aromas of tropical fruit and a grounding earthiness, unfolding into a vibrant palate of ripe grapefruit and warming spice.”", "tasteBy": "International Wine & Spirit Competition judges",
-  "story": "Kodo is the Nepali word for finger millet, and kodoko means “of millet”. The founder comes from Nepal and started the company in 2020. It works from Ashford, in Kent, with a grain “seldom used in distillation”. Its finger millet spirit won two bronze medals at the International Wine & Spirit Competition in 2025.",
+  "story": "Kodo is the Nepali word for finger millet, and kodoko means “of millet”. The founder comes from Nepal and started the company in 2020. It works from Ashford, in Kent. Its finger millet spirit won two bronze medals at the International Wine & Spirit Competition in 2025.",
   "offers": [
    {"seller": "Kodoko", "maker": true, "url": "https://kodoko.co.uk/product/kodoko-rakshi-bold/", "to": ["GB"], "price": 27, "currency": "GBP", "seen": "2025-10"},
    {"seller": "Master of Malt", "url": "https://www.masterofmalt.com/spirit/kodoko-gurkha-distillery/kodoko-gurkha-rakshi-spirit/", "to": ["GB"], "maybe": ["AU", "HK", "JP", "KR", "NZ", "SG"], "price": 26.95, "currency": "GBP", "seen": "2026-10"},
@@ -49,14 +49,14 @@
   "story": "Ayla is what the Newar people of the Kathmandu Valley call their raksi, and it’s often made from rice. Kashish Das Shrestha had the idea for the company in 2018, registered it with his wife Lilu KC Shrestha in 2021, and launched this bottle in December 2025.",
   "offers": [
    {"seller": "The Nepali Spirit Company", "maker": true, "url": "https://thenepalispirit.com/product/kathmandu-ayla/", "to": ["US"], "price": 29.99, "currency": "USD", "seen": "2025-12",
-    "note": "We couldn’t find which states it delivers to, so check at the shop."}
+    "limit": "We couldn’t find which states it delivers to, so check at the shop."}
   ],
   "sources": ["https://thenepalispirit.com/product/kathmandu-ayla/", "https://thenepalispirit.com/about/", "https://nepalitimes.com/here-now/the-american-ayla"]
  },
  {
   "id": "chhaangster", "name": "Chhaangster Himalayan Reserve", "maker": "Chhaangster", "place": "Victoria, Australia",
   "kind": "raksi", "abv": 43, "size": "700 ml", "bowl": "burl",
-  "line": "Rice, millet and other grains, brewed into chhaang, then distilled twice.",
+  "line": "Rice, millet and other grains, brewed into chhaang, a grain beer, then distilled twice.",
   "reaches": "Australia",
   "taste": "Bold and earthy.", "tasteBy": "The maker, in our words",
   "story": "Manoj Shrestha grew up in a Newar family in Nepal and learned to make chhaang and raksi from his grandparents. He wrote the recipe, and it’s now distilled and bottled in Australia.",
@@ -71,8 +71,8 @@
   "kind": "raksi", "abv": 38, "size": "720 ml", "bowl": "japan",
   "line": "Nepali finger millet and Japanese rice, distilled in Nagano.",
   "reaches": "Japan",
-  "taste": "Less earthy and rough than home-made raksi in Nepal.", "tasteBy": "The maker, translated from Japanese in our words",
-  "story": "Mayur, a company in Japan that imports food and drink from Nepal, visited brewery after brewery before asking Fuyo Shuzo in Saku to make it, because the water there is good. The millet comes from Nepal. The rice and the koji are Japanese.",
+  "taste": "Softer and less earthy than the raksi made at home in Nepal.", "tasteBy": "The maker, translated from Japanese in our words",
+  "story": "Mayur, a company in Japan that imports food and drink from Nepal, visited brewery after brewery before asking Fuyo Shuzo in Saku to make it, because the water there is good. The millet comes from Nepal. The rice, and the koji mould that starts it fermenting, are Japanese.",
   "offers": [
    {"seller": "Mayur", "maker": true, "url": "https://mayur.ocnk.net/product/32", "to": ["JP"], "price": 2640, "currency": "JPY", "seen": "2026-12"}
   ],
@@ -81,10 +81,10 @@
  {
   "id": "rakshi-28", "name": "Rakshi 28", "nameLocal": "ロキシー", "maker": "Mayur", "place": "distilled in Nagano, Japan",
   "kind": "raksi", "abv": 28, "size": "720 ml", "bowl": "glass",
-  "line": "The gentler one, about as strong as five-water raksi.",
+  "line": "Nepali finger millet and Japanese rice, gentler than Rakshi 38.",
   "reaches": "Japan",
-  "taste": "Less earthy and rough than home-made raksi in Nepal.", "tasteBy": "The maker, translated from Japanese in our words",
-  "story": "The same Nepali millet, Japanese rice and Nagano distillery as Rakshi 38, bottled at a gentler strength.",
+  "taste": "Softer and less earthy than the raksi made at home in Nepal.", "tasteBy": "The maker, translated from Japanese in our words",
+  "story": "Mayur, a company in Japan that imports food and drink from Nepal, has this made by Fuyo Shuzo in Saku, Nagano. It’s the same Nepali millet and Japanese rice as Rakshi 38, bottled at a gentler strength.",
   "offers": [
    {"seller": "Mayur", "maker": true, "url": "https://mayur.ocnk.net/product/33", "to": ["JP"], "price": 2420, "currency": "JPY", "seen": "2026-12"}
   ],
@@ -99,7 +99,7 @@
   "story": "Ayla, or aaila, belongs to the Newar people, who pour it at feasts and offer it to their gods. This one is distilled and bottled in Birgunj, in the south of Nepal. Of the raksi on this site it’s the only one made in Nepal, and we found it only in shops there.",
   "offers": [
    {"seller": "Liquors Nepal", "url": "https://liquorsnepal.com/index.php/product/himalayan-aila-750ml/", "to": ["NP"], "price": 2000, "currency": "NPR", "seen": "2026-12",
-    "note": "We couldn’t find where in Nepal it delivers, or whether it’s in stock, so check at the shop."}
+    "limit": "We couldn’t find where in Nepal it delivers, or whether it’s in stock, so check at the shop."}
   ],
   "sources": ["https://himalayandistillery.com/brands/himalayan-aaila/", "https://himalayandistillery.com/our-unit/"]
  }

@@ -122,7 +122,7 @@
  },
  {
   "code": "DK",
-  "ageText": "18 for spirits",
+  "ageText": "18",
   "home": "Yes, from a shop with an age-check system.",
   "abroad": "Allowed, and always taxed. Customs duty, spirits duty and VAT are due.",
   "sources": [
@@ -143,7 +143,7 @@
  },
  {
   "code": "NO",
-  "ageText": "20 for spirits",
+  "ageText": "20",
   "home": "Through the state shop, Vinmonopolet. It can deliver to your door.",
   "abroad": "Allowed for your own use, up to 60% strength, and always taxed. You must order it yourself, for yourself.",
   "sources": [
@@ -153,7 +153,7 @@
  },
  {
   "code": "FI",
-  "ageText": "20 for spirits",
+  "ageText": "20",
   "home": "From 3 January 2027 a licensed firm can bring spirits you buy from the state shop, Alko. Until then you collect them.",
   "abroad": "You can order from abroad. You declare the bottle and pay excise and VAT before you get it.",
   "sources": [
@@ -163,7 +163,7 @@
  },
  {
   "code": "CH",
-  "ageText": "18 for spirits",
+  "ageText": "18",
   "home": "Yes, from a licensed shop that checks age.",
   "abroad": "Allowed, and always taxed. Spirits tax and VAT are due.",
   "sources": [
@@ -173,7 +173,7 @@
  },
  {
   "code": "AT",
-  "ageText": "18 for spirits",
+  "ageText": "18",
   "home": "We found no official text about online sale of spirits. The chamber of commerce treats it as normal trade.",
   "abroad": "Allowed, and always taxed. Duty, VAT and alcohol tax are due.",
   "sources": [

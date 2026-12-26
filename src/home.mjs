@@ -1,4 +1,5 @@
 import { word } from './layout.mjs';
+import { others } from '../js/shelf.js';
 
 // the small and the large file of each wide picture, in pixels
 const WIDE = { 'hero-wide': [1440, 2560], 'far-wide': [1440, 2560], 'millet-wide': [1300, 2400], 'ferment-wide': [1300, 2400], 'peaks-wide': [1300, 2400] };
@@ -19,34 +20,40 @@ const chapters = [
     text: `<p>Three pots stand over one fire, sealed with wet cloth. Steam climbs, meets a bowl of cold water, and falls back as raksi. When the water turns warm it is changed, and raksi is named for how many waters it took.</p>
 <div class="waters" id="waters"><p class="count" id="count" aria-live="polite">Keep count in ash, the way one Rai woman in Khotang did. Where would you stop?</p>
 <div class="row"><button class="btn" type="button" id="pour">Pour the first water</button><button class="btn quiet" type="button" id="stop" hidden>Stop here</button></div></div>` },
-  { key: 'pardesh', world: 'peaks', picture: pic('peaks-wide', {}), gloss: 'pardesh, a foreign land',
-    text: `<p>More than two million Nepalis live in other countries, and raksi has followed them. Here is where some of its makers are now, and what time it is there.</p>
+  { key: 'pardesh', world: 'peaks', picture: pic('peaks-wide', {}), gloss: 'pardesh, abroad',
+    text: `<p>More than two million Nepalis live abroad, and raksi has followed them. Here’s the time where some of its makers are.</p>
 <dl class="clocks" id="clocks"></dl>` },
 ];
 
-export const home = `
+/** Where the story is a plain page from the start: short windows, and less motion. js/story.js reads it from the page. */
+const PLAIN = '(max-height:520px),(min-aspect-ratio:9/10) and (max-height:600px),(prefers-reduced-motion:reduce)';
+
+export const home = range => `
 <section class="open" id="open" aria-labelledby="title">
 ${pic('hero-wide', { tall: 'hero-tall', lazy: false, cls: 'aligned', alt: 'Before dawn in a dark hill kitchen, a brass jug tips forward.' })}
-<div class="aligned pouring" aria-hidden="true"><i></i></div>
+<div class="aligned pouring" aria-hidden="true"><i></i><b></b></div>
+<div class="pour" aria-hidden="true"><i></i></div>
 <div class="open-copy">
 <h1 id="title">Nepal’s own spirit, wherever you’ve landed.</h1>
-<p>Raksi is millet, fire and cold water. In Nepal it’s made at home, mostly by women. Now a few makers bottle it, and we’ll show you which ones reach you.</p>
+<p>Raksi is grain, fire and cold water. In Nepal it’s made at home, mostly by women. Now a few makers bottle it, and we’ll show you which ones reach you.</p>
 <a class="btn" href="#shelf">See raksi for <span data-country="the">your country</span></a>
 </div>
 </section>
 
-<section class="story" id="story" aria-label="How raksi is made">
+<section class="story" id="story" aria-label="How raksi is made" data-plain="${PLAIN}">
+<script>{const s=document.getElementById('story');if(matchMedia(s.dataset.plain).matches)s.classList.add('flat')}</script>
 <div class="stage">
 <div class="pour" aria-hidden="true"><i></i></div>
 ${chapters.map(c => `<article class="chapter" data-for="${c.world}">
 <div class="world">${c.picture}</div>
-<div class="tell"><h2>${word(c.key)}</h2><div class="said"><p class="gloss">${c.gloss}</p>${c.text}</div></div>
+<div class="tell"><h2>${word(c.key)}<span class="sr">, ${c.key}</span></h2><div class="said"><p class="gloss">${c.gloss}</p>${c.text}</div></div>
 </article>`).join('\n')}
 </div>
 </section>
 
 <section class="land" id="land" aria-labelledby="land-title">
 ${pic('far-wide', { tall: 'far-tall', cls: 'aligned', alt: 'Evening in a snowy city. The last of the raksi lands in a bronze bowl by the window.' })}
+<div class="pour" aria-hidden="true"><i></i></div>
 <form class="land-copy" id="land-form">
 <h2 id="land-title">Where should it land?</h2>
 <p id="land-time"></p>
@@ -57,8 +64,8 @@ ${pic('far-wide', { tall: 'far-tall', cls: 'aligned', alt: 'Evening in a snowy c
 </section>
 
 <section class="shelf" id="shelf" aria-labelledby="shelf-title">
-<h2 id="shelf-title" tabindex="-1">Raksi you can order</h2>
-<div id="shelf-list" aria-live="polite"></div>
+<h2 id="shelf-title" tabindex="-1" aria-live="polite">Raksi you can order</h2>
+<div id="shelf-list">${others(range, 'Where raksi is sold today')}</div>
 </section>
 
 <section class="stays" aria-labelledby="stays-title">

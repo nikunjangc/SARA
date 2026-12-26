@@ -1,6 +1,6 @@
-import { word, esc } from './layout.mjs';
-import { row, bowl, strength, sources } from '../js/shelf.js';
-import { countryName, inSentence, inWords, money, month } from '../js/store.js';
+import { word, long, esc } from './layout.mjs';
+import { row, bowl, key, strength, sources, waters } from '../js/shelf.js';
+import { contactLink, countryName, inSentence, inWords, money, month } from '../js/store.js';
 
 /** Every country and territory with people in it, so nobody is missing from the picker. */
 export const CODES = 'AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
@@ -16,15 +16,20 @@ const FROM = {
   census: 'https://censusresults.nsonepal.gov.np/files/result-folder/National%20Report_English.pdf',
 };
 
-/** The top of an inside page: a Nepali word on its line, and the stream that falls from it. */
 const rings = '<div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>';
-const top = (key, title, text, lands = false) => `<section class="head">
-<div class="hang">${word(key)}</div><div class="pour" aria-hidden="true"><i></i></div>${lands ? rings : ''}
+/**
+ * The top of an inside page: a Nepali word on its line, and the stream that falls from it.
+ * The stream lands in `lands`: the name of a bowl, or 'shelf' for the first bowl of the list below.
+ */
+const top = (key, title, text, lands) => `<section class="head${lands ? ` to-${lands === 'shelf' ? 'shelf' : 'bowl'}` : ''}" style="--long:${long(key)}">
+${lands && lands !== 'shelf' ? `<div class="bowl" aria-hidden="true">${bowl({ bowl: lands })}</div>
+` : ''}<div class="hang">${word(key)}</div><div class="pour" aria-hidden="true"><i></i></div>${lands ? rings : ''}
 <div class="said"><h1>${title}</h1>${text}</div>
 </section>`;
 
-export const all = range => `${top('raksi', 'All the raksi we could find', `<p>Raksi is made in kitchens across Nepal, and only a few makers bottle it. These are the ones we could trace to a maker and a shop: five makers abroad, and one in Nepal. We’ve left out the flavoured ones.</p>`, true)}
-<section class="shelf" aria-label="All raksi">
+export const all = range => `${top('raksi', 'All the raksi we could find', `<p>Raksi is made in kitchens across Nepal, and only a few makers bottle it. These are the ones we could trace to a maker and a shop: five makers abroad, and one in Nepal. We’ve left out the flavoured ones.</p><p>Some makers spell it rakshi. The Newar people call theirs ayla, or aaila.</p>${key}`, 'shelf')}
+<section class="shelf" aria-labelledby="all-title">
+<h2 class="sr" id="all-title" tabindex="-1">Every bottle</h2>
 <div id="shelf-list"><ul>${range.map(r => row({ raksi: r, offers: [] }, null)).join('\n')}</ul></div>
 </section>`;
 
@@ -39,20 +44,22 @@ export const product = (r, range) => {
 ${strength(r)}
 <p class="lead">${esc(r.line)} ${esc(r.size)}.</p>
 <div id="offers" data-raksi="${r.id}" aria-live="polite"></div>
-</div>
+${r.abv ? `<p class="fine">${waters} <a href="/#story">See how it’s made</a></p>
+` : ''}</div>
 </article>
 <section class="facts">
 <div><h2>Who makes it</h2><p>${esc(r.story)}</p></div>
 ${r.taste ? `<div><h2>How it tastes</h2><blockquote><p>${esc(r.taste)}</p></blockquote><p class="by">${esc(r.tasteBy)}</p></div>` : ''}
-<div><h2>Everywhere it’s sold</h2><ul class="sellers">${r.offers.map(o => `<li><a href="${esc(o.url)}" rel="noopener">${esc(o.seller)}</a>, ${money(o.price, o.currency)} <span>Delivers in ${o.to.map(inSentence).join(', ')}. Price seen in ${month(o.seen)}.</span></li>`).join('')}</ul>
+<div><h2>Where to buy it</h2><ul class="sellers">${r.offers.map(o => `<li><a href="${esc(o.url)}" rel="noopener">${esc(o.seller)}</a>, ${money(o.price, o.currency)} <span>Delivers in ${o.to.map(inSentence).join(', ')}. ${o.maybe ? `It also lists ${o.maybe.map(inSentence).join(', ').replace(/, ([^,]+)$/, ' and $1')}. ` : ''}${esc(o.limit ? o.limit + ' ' : '')}Price seen in ${month(o.seen)}.</span></li>`).join('')}</ul>
+<p class="fine">${r.offers.length > 1 ? 'These are the shops' : 'This is the one shop'} we checked. Others may sell it too.</p>
 <p class="fine">The bowl is a serving picture. It isn’t the bottle, and it isn’t from the maker. Facts come from ${sources(r.sources)}.</p></div>
 </section>
 <p class="next"><a href="/raksi/${next.id}/">Next raksi: ${esc(next.name)}</a> <a href="/raksi/">See all raksi</a></p>`;
 };
 
 export const delivery = rules => `${top('bato', 'Can raksi be sent to you?', `<p>Alcohol follows the law of the place it lands in. Choose a country to see what’s allowed there, and which raksi reaches it.</p>
-<form id="rule-form"><label for="rule-country">Where is it going?</label><select id="rule-country" autocomplete="country"></select></form>`)}
-<section class="answer" id="answer" aria-live="polite"></section>
+<form id="rule-form"><label for="rule-country">Where is it going?</label><select id="rule-country" autocomplete="country"></select></form>`, 'glass')}
+<section class="answer" aria-labelledby="answer-title"><h2 id="answer-title" aria-live="polite"></h2><div id="answer"></div></section>
 <section class="rules" aria-labelledby="rules-title">
 <h2 id="rules-title">The rules in ${rules.length} countries</h2>
 <p>We gathered these in December 2026. Rules change, and this isn’t legal advice, so open the sources before you order.</p>
@@ -83,7 +90,7 @@ export const kathmandu = `${top('kathmandu', 'Know the price before you walk to 
 <p>Choose your locality on the map. We add up your whole basket at each shop within <span id="km">4</span> km, so you make one trip instead of three.</p>
 <div id="map"></div>
 </div>
-<div class="bill"><div id="lines"></div><div id="totals" aria-live="polite"></div></div>
+<div class="bill"><div id="lines"></div><div id="totals"></div><p class="sr" id="basket-say" role="status"></p></div>
 </section>
 <section class="join" id="shops" aria-labelledby="shops-title">
 <div>
@@ -106,11 +113,11 @@ export const kathmandu = `${top('kathmandu', 'Know the price before you walk to 
 <a class="bar" id="bar" href="#basket" hidden></a>
 <dialog id="detail" aria-labelledby="detail-name"></dialog>`;
 
-export const about = range => `${top('hami', 'About LocalRaksi', `<p>Nepal makes a spirit that most of the world has never tasted. We tell people what it is and how it’s made, and show them where to buy a bottle that is made and sold legally.</p>`)}
+export const about = (range, contact) => `${top('hami', 'About LocalRaksi', `<p>Nepal makes a spirit that most of the world has never tasted. We tell people what it is and how it’s made, and show them the makers and shops that sell it in bottles.</p>`, 'leaf')}
 <section class="prose">
 <div><h2>What we do and don’t do</h2>
-<p>We don’t sell or send alcohol. When you press a buy button you go to the shop that does. That shop takes your money, checks your age and delivers.</p>
-<p>No maker or shop on this site has paid us, asked to be listed or approved what we say. If you make one of these raksi and something here is wrong, we want to fix it.</p>
+<p>We don’t sell or send alcohol. A buy button takes you to the shop that does. Payment, the age check and delivery are up to that shop.</p>
+<p>No maker or shop on this site has paid us, asked to be listed or approved what we say.${write(contact)}</p>
 <p>We list the ${inWords(range.length)} we could trace to a maker and a shop, and leave out the flavoured ones. If a country isn’t on a raksi’s list, we found nobody who sends it there. We’d rather say so than promise worldwide delivery that no shop we found offers.</p></div>
 <div><h2>Where the facts come from</h2>
 <p>The grain, marcha, the three pots and the waters come from <a href="${FROM.book}" rel="noopener">Traditional Foods of Nepal</a>, a book in the library of the Nepal Academy of Science and Technology. What each number of waters is for comes from one article in <a href="${FROM.uses}" rel="noopener">Indigenous Voice</a>, and the lines of ash from <a href="${FROM.ash}" rel="noopener">a Tribhuvan University thesis</a> about the Nachhiring Rai of Khotang.</p>
@@ -118,8 +125,14 @@ export const about = range => `${top('hami', 'About LocalRaksi', `<p>Nepal makes
 <p>Facts about each raksi come from its maker or the shop that sells it, and are linked on its page. Prices are the last ones we saw, with the month. Country rules are linked on the <a href="/delivery/">delivery page</a>. The number of Nepalis abroad is from <a href="${FROM.census}" rel="noopener">the 2021 census</a>.</p></div>
 <div><h2>Where the pictures come from</h2>
 <p>The kitchen, the millet, the jars, the still, the window and every bowl were made with an image generator. They show what raksi looks like, but no real place, maker or product. The bowls are ours, not the makers’ own pictures.</p>
-<p>The mountains are real: <a href="https://www.pexels.com/photo/snow-capped-mountain-during-golden-hour-3142916/" rel="noopener">a photograph by Prakash Aryal</a>, from Pexels. The photos on the Kathmandu page are also from Pexels, and show each type of drink, not the exact bottle.</p>
+<p>The mountains are real: <a href="https://www.pexels.com/photo/snow-capped-mountain-during-golden-hour-3142916/" rel="noopener">a photograph by Prakash Aryal</a>, from Pexels. The photos on the Kathmandu page are also from Pexels, darkened to match. They show each type of drink, not the exact bottle.</p>
 <p>The letters are Gotu and Mukta, both made by Ek Type and free to use. Our logo is drawn from Gotu.</p></div>
 </section>`;
 
-export const missing = top('raksi', "This page isn’t here", '<p>It may have moved when we rebuilt the site.</p><p><a class="btn" href="/">Go to the start</a></p>');
+/** Somebody who makes a raksi can correct us, once data/config.json says where to write. */
+const write = contact => {
+  const link = contactLink(contact, 'Hello LocalRaksi, something on your site is wrong:');
+  return link ? ` If you make one of these raksi and something here is wrong, <a href="${esc(link)}">write to us</a> and we’ll fix it.` : '';
+};
+
+export const missing = top('raksi', "This page isn’t here", '<p>It may have moved when we rebuilt the site.</p><p><a class="btn" href="/">Go to the start</a></p>', 'clear');

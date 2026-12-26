@@ -8,12 +8,11 @@ input[type=text],input[type=search]{display:block;width:100%;margin:6px 0 0;padd
 .types button:hover{color:var(--raksi)}
 .types [aria-pressed=true]{color:var(--raksi);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em}
 .prices{padding:7vh var(--edge) 0}
-.prices h2,.basket h2,.join h2{font-size:clamp(34px,4.4vw,70px)}
+.prices h2,.basket h2,.join h2{font-size:clamp(28px,2.9vw,52px)}
 .sample{max-width:34em;margin-top:16px;color:var(--brass)}
-.kind{display:grid;grid-template-columns:min(34vw,520px) 1fr;gap:6vw;align-items:center;margin-top:9vh}
-.kind>img{width:100%;height:100%;min-height:420px;max-height:640px;object-fit:cover}
-.kind .rum{object-position:0 75%}.kind .whisky{object-position:50% 70%}
-.kind h3{font-size:clamp(30px,3.2vw,50px);margin-bottom:12px}
+.kind{display:grid;grid-template-columns:min(25vw,360px) 1fr;gap:6vw;align-items:center;margin-top:7vh}
+.kind>img{width:100%;height:auto} /* the photos fade to the colour of the page, so they need no frame */
+.kind h3{font-size:clamp(24px,2.2vw,38px);margin-bottom:12px}
 .kind ul,.bill ul,#detail ul{list-style:none;padding:0}
 .drink{display:grid;grid-template-columns:1fr auto 150px;gap:22px;align-items:center;padding:9px 0}
 .name{background:none;border:0;padding:6px 0;text-align:left;cursor:pointer;line-height:1.35}
@@ -46,7 +45,7 @@ input[type=text],input[type=search]{display:block;width:100%;margin:6px 0 0;padd
 #map [aria-checked=true] .dot{fill:var(--raksi);r:12px}
 #map .pin:focus{outline:0}
 #map .pin:focus-visible .dot{stroke:var(--brass);stroke-width:6}
-.bill h3{font-size:28px;margin-bottom:10px}
+.bill h3{font-size:22px;margin-bottom:10px}
 .bill li,#detail li{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:9px 0;line-height:1.35}
 .bill small,#detail small{display:block;color:var(--mist);font-size:.88em}
 .bill b,#detail b{font-weight:600;white-space:nowrap}
@@ -56,7 +55,7 @@ input[type=text],input[type=search]{display:block;width:100%;margin:6px 0 0;padd
 
 .join{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-items:start;padding:16vh var(--edge) 16vh}
 .join p,.join li{color:#d5e0ec;max-width:32em}
-.join p{margin-top:16px}.join h3{font-size:28px;margin-top:40px}
+.join p{margin-top:16px}.join h3{font-size:22px;margin-top:40px}
 .join ul{margin-top:16px;padding-left:1.1em}.join li{margin:6px 0}
 #join{display:grid;gap:22px}
 #join fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0 26px}
@@ -70,6 +69,8 @@ input[type=text],input[type=search]{display:block;width:100%;margin:6px 0 0;padd
 
 .bar{position:fixed;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--raksi);color:#0b1220;text-decoration:none;padding:15px 24px 12px;line-height:1.25;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,10px 100%)}
 .bar b{font-weight:600}
+.bar:focus-visible{outline:3px solid #0b1220;outline-offset:-8px}
+html{scroll-padding-bottom:110px}.has-bar footer{padding-bottom:124px} /* nothing ends up under the bar */
 #detail{border:0;margin:auto;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);padding:34px;background:#141c29;color:var(--raksi);overscroll-behavior:contain}
 #detail::backdrop{background:rgb(7 11 18/.8)}
 #detail h2{font-size:34px;padding-right:44px}
@@ -78,14 +79,21 @@ input[type=text],input[type=search]{display:block;width:100%;margin:6px 0 0;padd
 .close{position:absolute;right:14px;top:14px;width:46px;height:46px;border:0;background:none;font-size:1.6em;line-height:1;cursor:pointer}
 .close:hover{background:rgb(169 189 211/.18)}
 
+@media(max-width:1000px){.kind{grid-template-columns:26vw 1fr;gap:4vw}.drink{grid-template-columns:1fr auto 134px;gap:14px}}
+@media(max-width:1080px){.basket{grid-template-columns:1fr;gap:48px}}
 @media(max-width:760px){
   .tools>label{flex:1 1 100%}.tools select{max-width:none}
   .types{gap:2px 22px}
-  .kind{grid-template-columns:1fr;gap:26px;margin-top:64px}
-  .kind>img{min-height:0;height:auto;aspect-ratio:4/3}
+  .kind{grid-template-columns:1fr;gap:14px;margin-top:56px}
+  .kind>img{width:min(74vw,340px);margin-left:max(-14px,-3vw)}
   .drink{grid-template-columns:1fr auto;gap:2px 16px;padding:12px 0}
   .name{grid-row:span 2}.price{justify-self:end;padding-top:6px}
   .basket,.join{grid-template-columns:1fr;gap:48px;padding-top:96px}
   #map .pin text{font-size:25px}#map .cap{font-size:20px}
   .bar{width:calc(100% - 32px)}
+}
+@media(forced-colors:active){
+  .bar{clip-path:none;border:2px solid LinkText}.qty button{border:2px solid ButtonText}
+  #map .dot{fill:Canvas;stroke:CanvasText}#map [aria-checked=true] .dot{fill:Highlight;stroke:Highlight}
+  #map text{fill:CanvasText}#map .pin text{stroke:Canvas}
 }

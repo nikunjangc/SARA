@@ -1,26 +1,44 @@
 // Delivery page: the rules for one country, and which raksi reaches it.
-import { CONTACT, RANGE } from './data.js';
+import { CONTACT, COUNTRIES, RANGE } from './data.js';
 import { RULES } from './rules.js';
 import { sources } from './shelf.js';
 import { contactLink, inSentence, inWords, reach } from './store.js';
 import { fillCountries, onCountry, setCountry } from './site.js';
 
-const pick = document.querySelector('#rule-country'), answer = document.querySelector('#answer');
-const names = list => list.map(({ raksi }) => `<a href="/raksi/${raksi.id}/">${raksi.name}</a>`).join(', ');
+const pick = document.querySelector('#rule-country'), title = document.querySelector('#answer-title'), answer = document.querySelector('#answer');
+const cap = s => s[0].toUpperCase() + s.slice(1), join = (names, word) => names.join(', ').replace(/, ([^,]+)$/, ` ${word} $1`);
+
+/** Each raksi with the shops that send it there, and where they don’t. Raksi with the same shops and limits share a line. */
+function lines(found) {
+  const by = {};
+  for (const { raksi, offers } of found) {
+    const how = `, from ${join(offers.filter(o => o.sure === offers[0].sure).map(o => o.seller), 'or')}. ${offers[0].limit ?? ''}`;
+    (by[how] ??= []).push(`<a href="/raksi/${raksi.id}/">${raksi.name}</a>`);
+  }
+  return `<ul>${Object.entries(by).map(([how, names]) => `<li>${join(names, 'and')}${how}</li>`).join('')}</ul>`;
+}
+
+function headline(code, where, { sure, maybe }) {
+  if (COUNTRIES[code]?.closed) return `No, not to ${where}`;
+  if (sure.length) return `${sure.every(x => x.offers[0].limit) ? 'Yes, with limits' : 'Yes'}. ${cap(inWords(sure.length))} bottled raksi can be ordered in ${where}`;
+  return maybe.length ? `Perhaps. ${maybe[0].offers[0].seller} says it delivers to ${where}` : `Nobody we found sends raksi to ${where}`;
+}
 
 function show(code) {
   fillCountries(pick, code);
-  const rule = RULES.find(r => r.code === code), { sure, maybe } = reach(RANGE, code), where = inSentence(code);
-  const ask = contactLink(CONTACT, `Hello LocalRaksi, I’d like to buy raksi in ${where}. Can you help?`);
-  answer.innerHTML = `<h2>${sure.length ? `Yes, ${inWords(sure.length)} raksi ${sure.length > 1 ? 'reach' : 'reaches'} ${where}` : maybe.length ? `Perhaps. One shop lists ${where}` : `Nobody we found sends raksi to ${where}`}</h2>
-${sure.length ? `<p>From a shop that delivers there: ${names(sure)}.</p>` : ''}
-${maybe.length ? `<p>Ask the shop before you pay: ${names(maybe)}.</p>` : ''}
+  const rule = RULES.find(r => r.code === code), found = reach(RANGE, code), { sure, maybe } = found, where = inSentence(code);
+  const closed = COUNTRIES[code]?.closed, ask = !closed && !sure.length && contactLink(CONTACT, `Hello LocalRaksi, I’d like to buy raksi in ${where}. Can you help?`);
+  title.textContent = headline(code, where, found);
+  answer.innerHTML = `${sure.length ? lines(sure) : ''}
+${maybe.length ? `${lines(maybe)}<p>Enter your address there to see the cost before you pay.</p>` : ''}
 <dl>${rule ? `<div><dt>Age for spirits</dt><dd>${rule.ageText}</dd></div><div><dt>Delivery from a shop there</dt><dd>${rule.home}</dd></div><div><dt>Ordered from abroad</dt><dd>${rule.abroad}</dd></div>`
-    : `<div><dt>The rules</dt><dd>We haven’t checked the rules for ${where} yet. Ask its customs office before you order from abroad, and buy only from a licensed seller.</dd></div>`}</dl>
+    : `<div><dt>The rules</dt><dd>${closed ? `Selling alcohol is banned or tightly limited in ${where}. Please don’t order raksi there, or send it to anyone there.` : `We haven’t checked the rules for ${where} yet. Ask its customs office before you order from abroad, and buy only from a licensed seller.`}</dd></div>`}</dl>
 ${rule ? `<p class="fine">Read it at the source: ${sources(rule.sources)}.</p>` : ''}
-${ask && !sure.length ? `<p><a class="btn quiet" href="${ask}">Ask us about raksi in ${where}</a></p>` : ''}`;
+${ask ? `<p><a class="btn quiet" href="${ask}">Ask us about raksi in ${where}</a></p>` : ''}`;
 }
 onCountry(show);
 // Somebody may be asking for a friend, so a country with a higher age or a ban still gets its answer here.
 pick.addEventListener('change', () => { if (pick.value && !setCountry(pick.value, false)) show(pick.value); });
-if (matchMedia('(max-width:900px)').matches) document.querySelector('#all-rules').open = false; // ten screens long on a phone
+// All the rules are ten screens long on a phone, so they start folded there. A wide window has no button to open them.
+const narrow = matchMedia('(max-width:900px)'), fold = () => { document.querySelector('#all-rules').open = !narrow.matches; };
+fold(); narrow.addEventListener('change', fold);

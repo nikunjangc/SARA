@@ -21,11 +21,11 @@ test('a country sees what reaches it, what might, and what can’t', () => {
 test('a bottle is only ever compared with a number of waters that has a source', () => {
   assert.deepEqual([48.5, 43, 40, 38, 28, 17].map(watersFor), [3, 3, 3, 3, 5, 8]);
 });
-test('the raksi closest to the chosen strength is marked, and says so truthfully', () => {
+test('the raksi nearest to the chosen strength is marked, with its strength when it’s a long way off', () => {
   const list = [A, B, C].map(raksi => ({ raksi, offers: [] }));
-  assert.deepEqual(nearest(list, 3), { id: 'a', say: 'About as strong as your three waters' });
-  assert.deepEqual(nearest(list, 1), { id: 'a', say: 'Closest to your one water, but weaker' });
-  assert.deepEqual(nearest(list, 9), { id: 'b', say: 'Closest to your nine waters, but stronger' });
+  assert.deepEqual(nearest(list, 3), { id: 'a', off: null, say: 'About as strong as your three waters' });
+  assert.deepEqual(nearest(list, 1), { id: 'a', off: 'weaker', say: 'Not as strong as your one water: this one is 40%' });
+  assert.deepEqual(nearest(list, 9), { id: 'b', off: 'stronger', say: 'Stronger than your nine waters: this one is 28%' });
   assert.equal(nearest(list, 0), null);
   assert.equal(nearest([{ raksi: C }], 3), null);
 });
@@ -49,6 +49,7 @@ test('times, months, numbers and country names', () => {
   assert.equal(month('2026-10'), 'October 2026');
   assert.deepEqual([1, 8, 12, 38].map(inWords), ['one', 'eight', 'twelve', '38']);
   assert.deepEqual(['GB', 'JP', 'NL', 'HK', 'CV'].map(inSentence), ['the United Kingdom', 'Japan', 'the Netherlands', 'Hong Kong', 'Cape Verde']);
+  assert.deepEqual(['CG', 'CD', 'BQ', 'FK', 'VA'].map(inSentence), ['the Republic of the Congo', 'the Democratic Republic of the Congo', 'the Caribbean Netherlands', 'the Falkland Islands', 'Vatican City']);
   assert.equal(countryName('US'), 'United States');
 });
 test('the country is guessed from the clock first, then the language', () => {

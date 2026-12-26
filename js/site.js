@@ -2,7 +2,7 @@
 import { COUNTRIES, CODES } from './data.js';
 import { allowed, countryName, guessCountry, inSentence } from './store.js';
 
-const root = document.documentElement, $ = s => document.querySelector(s);
+const root = document.documentElement, $ = (s, e = document) => e.querySelector(s);
 const memory = {};
 export const saved = {
   get: k => { try { return localStorage.getItem('lr-' + k) ?? memory[k] ?? null; } catch { return memory[k] ?? null; } },
@@ -18,36 +18,44 @@ export function fillCountries(select, value) {
 export const country = () => saved.get('country');
 const confirmed = () => ({ age: saved.get('age'), legal: saved.get('legal') });
 const listeners = new Set();
+let shown = null; // the country this page was last drawn for
 /** Runs now if the visitor is already in, and again each time the country changes. */
 export function onCountry(fn) { listeners.add(fn); if (root.classList.contains('in')) fn(country()); }
 function show(code) {
+  shown = code;
   for (const el of document.querySelectorAll('[data-country]')) el.textContent = el.dataset.country === 'the' ? inSentence(code) : countryName(code);
   listeners.forEach(fn => fn(code));
 }
 
-const form = $('#gate-form'), pick = $('#gate-country'), yes = $('#gate-yes'), no = $('#gate-no'), title = $('#gate-title'), say = $('#gate-say'), site = $('#site');
-const words = { title: title.textContent, say: say.textContent };
+const form = $('#gate-form'), pick = $('#gate-country'), yes = $('#gate-yes'), no = $('#gate-no'), title = $('#gate-title'), say = $('#gate-say'), label = $('#gate-label'), site = $('#site');
+const words = { title: title.textContent, say: say.textContent, label: label.textContent, yes: yes.textContent };
+const put = (el, text) => { if (el.textContent !== text) el.textContent = text; }; // screen readers read out each change here
+let from = null; // where somebody was when they asked for another country. Null for a visitor who isn’t in yet.
 
 function ask() {
-  const rule = COUNTRIES[pick.value];
-  title.textContent = words.title; say.textContent = words.say;
-  pick.hidden = false; form.querySelector('label').hidden = false; no.hidden = false; yes.hidden = false;
-  no.textContent = "I’m not"; no.onclick = tooYoung;
-  yes.textContent = rule?.age ? `I’m ${rule.age} or older` : "I’m old enough to buy alcohol here";
+  const code = pick.value, rule = COUNTRIES[code];
+  put(title, from ? 'Where should it land?' : words.title);
+  put(say, from ? 'The age for alcohol changes from country to country, so we ask again when it’s higher.' : words.say);
+  label.textContent = from ? 'Country' : words.label;
+  pick.hidden = label.hidden = no.hidden = yes.hidden = false;
+  no.textContent = from ? `Back to ${inSentence(from.code)}` : 'I’m not'; no.onclick = from ? () => enter(from.code) : tooYoung;
+  yes.textContent = from && allowed(confirmed(), code, rule) ? `Show raksi for ${inSentence(code)}` : rule?.age ? `I’m ${rule.age} or older` : code ? `I’m old enough to buy alcohol ${from ? 'there' : 'here'}` : words.yes;
   if (rule?.closed) {
-    title.textContent = `We’re closed in ${inSentence(pick.value)}`;
-    say.textContent = 'Selling alcohol is banned or tightly limited there, so there is nothing we can show you. If you picked the wrong country, change it below.';
-    yes.hidden = no.hidden = true;
+    put(title, `We’re closed in ${inSentence(code)}`);
+    put(say, 'Selling alcohol is banned or tightly limited there, so there is nothing we can show you. If you picked the wrong country, change it below.');
+    yes.hidden = true; no.hidden = !from;
   }
 }
 function tooYoung() {
   const age = COUNTRIES[pick.value]?.age;
-  title.textContent = age ? `Come back when you’re ${age}` : "Come back when you’re old enough";
-  say.textContent = 'You can close this page now.';
-  pick.hidden = form.querySelector('label').hidden = yes.hidden = true;
+  put(title, age ? `Come back when you’re ${age}` : 'Come back when you’re old enough');
+  put(say, 'You can close this page now.');
+  pick.hidden = label.hidden = yes.hidden = true;
   no.textContent = 'I pressed the wrong button'; no.onclick = ask;
 }
-function openGate(code, move = true) {
+/** `at` is the button somebody pressed, and `then` is what they were on their way to when we had to ask. */
+function openGate(code, { move = true, at = document.activeElement, then } = {}) {
+  from = move && root.classList.contains('in') ? { code: country(), y: scrollY, at, then } : null; // on loading a page nobody is in yet, whatever an old visit saved
   root.classList.remove('in', 'first'); site.inert = true;
   fillCountries(pick, code); ask();
   if (move) { scrollTo(0, 0); title.focus(); }
@@ -55,27 +63,49 @@ function openGate(code, move = true) {
 function enter(code, first) {
   root.classList.add('in'); if (first) root.classList.add('first');
   site.inert = false; show(code);
-  if (first) site.focus({ preventScroll: true }); // so the keyboard starts at the top of the page, not in a gate that has gone
+  if (from) { // back to the same place on the page, with the keyboard where it was
+    const { code: old, y, at, then } = from; from = null;
+    scrollTo({ top: y, behavior: 'instant' });
+    if (then && code !== old) return then();
+    if (at?.isConnected && at !== document.body) return at.focus({ preventScroll: true });
+    const shelf = $('.shelf'); // the button was in the shelf, and the shelf has been drawn again
+    if (shelf && at !== document.body) { shelf.scrollIntoView({ behavior: 'instant' }); $('h2', shelf).focus({ preventScroll: true }); } else site.focus({ preventScroll: true });
+  } else if (first) {
+    site.focus({ preventScroll: true }); // so the keyboard starts at the top of the page, not in a gate that has gone
+    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView(); // the part a link asked for
+  }
 }
 
-/** Changes country from anywhere on the site. Asks again if the new country has a higher age, unless `gate` is off. */
-export function setCountry(code, gate = true) {
+/**
+ * Changes country from anywhere on the site. If the new country has a higher age it asks again, unless `gate` is off,
+ * and runs `then` once the answer is in.
+ */
+export function setCountry(code, gate = true, then) {
   if (!code) return false;
-  if (!allowed(confirmed(), code, COUNTRIES[code])) { if (gate) openGate(code); return false; }
+  if (!allowed(confirmed(), code, COUNTRIES[code])) { if (gate) openGate(code, { then }); return false; }
   saved.set('country', code); show(code); return true;
 }
 
 pick.addEventListener('change', ask);
 form.addEventListener('submit', e => {
   e.preventDefault();
-  if (!pick.value) { say.textContent = 'Choose your country first, so we know the right age.'; pick.focus(); return; }
+  if (!pick.value) { put(say, 'Choose a country first, so we know the right age.'); pick.focus(); return; }
   const rule = COUNTRIES[pick.value];
   if (rule?.closed) return;
   saved.set('country', pick.value);
   if (rule?.age) saved.set('age', Math.max(rule.age, Number(saved.get('age')) || 0)); else saved.set('legal', pick.value);
-  enter(pick.value, true);
+  enter(pick.value, !from);
 });
-document.addEventListener('click', e => { if (e.target.closest('[data-change]')) openGate(country()); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && from) enter(from.code); });
+document.addEventListener('click', e => { const at = e.target.closest('[data-change]'); if (at) openGate(country(), { at }); });
+
+/** The country may have changed on another page or in another tab since this page was drawn. */
+function sync() {
+  const code = country();
+  if (root.classList.contains('in') && code !== shown && allowed(confirmed(), code, COUNTRIES[code])) show(code);
+}
+addEventListener('pageshow', e => { if (e.persisted) sync(); }); // the Back button brings the page back as it was left
+addEventListener('storage', sync);
 
 const menu = $('#menu');
 $('#menu-open').addEventListener('click', () => menu.showModal());
@@ -84,7 +114,7 @@ menu.addEventListener('click', e => { if (e.target.closest('a,#menu-close')) men
 const here = country();
 if (allowed(confirmed(), here, COUNTRIES[here])) enter(here, false);
 else {
-  openGate(here, false);
+  openGate(here, { move: false });
   if (!here) import('./zones.js').then(({ ZONES }) => {
     const code = guessCountry(ZONES, Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.language);
     if (!pick.value && CODES.includes(code)) { pick.value = code; ask(); }
