@@ -38,7 +38,7 @@ function ask() {
   put(say, from ? 'The age for alcohol changes from country to country, so we ask again when it’s higher.' : words.say);
   label.textContent = from ? 'Country' : words.label;
   pick.hidden = label.hidden = no.hidden = yes.hidden = yes.disabled = false; // the page is built with it off, until there is a list to choose from
-  no.textContent = from ? `Back to ${inSentence(from.code)}` : 'I’m not'; no.onclick = from ? () => enter(from.code) : tooYoung;
+  no.textContent = from ? `Back to ${inSentence(from.code)}` : 'I’m not'; no.onclick = from ? () => enter(from.code, { back: true }) : tooYoung;
   yes.textContent = from && allowed(confirmed(), code, rule) ? `Find raksi for ${inSentence(code)}` : rule?.age ? `I’m ${rule.age} or older` : code ? `I’m old enough to buy alcohol ${from ? 'there' : 'here'}` : words.yes;
   if (rule?.closed) {
     put(title, `We’re closed in ${inSentence(code)}`);
@@ -60,10 +60,10 @@ function openGate(code, { move = true, at = document.activeElement, then } = {})
   fillCountries(pick, code); ask();
   if (move) { scrollTo(0, 0); title.focus(); }
 }
-function enter(code, first) {
+function enter(code, { first, back } = {}) {
   root.classList.add('in'); if (first) root.classList.add('first');
   site.inert = false;
-  if (code !== shown) show(code); // backing out draws nothing again: the page and the button pressed stay as they were
+  if (!back || code !== shown) show(code); // backing out draws nothing again: the page and the button pressed stay as they were
   if (from) { // back to the same place on the page, with the keyboard where it was
     const { code: old, y, at, then } = from; from = null;
     scrollTo({ top: y, behavior: 'instant' });
@@ -95,9 +95,9 @@ form.addEventListener('submit', e => {
   if (rule?.closed) return;
   saved.set('country', pick.value);
   if (rule?.age) saved.set('age', Math.max(rule.age, Number(saved.get('age')) || 0)); else saved.set('legal', pick.value);
-  enter(pick.value, !from);
+  enter(pick.value, { first: !from });
 });
-addEventListener('keydown', e => { if (e.key === 'Escape' && from) enter(from.code); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && from) enter(from.code, { back: true }); });
 document.addEventListener('click', e => { const at = e.target.closest('[data-change]'); if (at) openGate(country(), { at }); });
 
 /** The country may have changed on another page or in another tab since this page was drawn. */
@@ -115,7 +115,7 @@ $('#menu-open').addEventListener('click', () => menu.showModal());
 menu.addEventListener('click', e => { if (e.target.closest('a,#menu-close')) menu.close(); });
 
 const here = country();
-if (allowed(confirmed(), here, COUNTRIES[here])) enter(here, false);
+if (allowed(confirmed(), here, COUNTRIES[here])) enter(here);
 else {
   openGate(here, { move: false });
   if (!here) import('./zones.js').then(({ ZONES }) => {
